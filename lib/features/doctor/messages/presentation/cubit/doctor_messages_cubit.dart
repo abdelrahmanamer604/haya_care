@@ -14,6 +14,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
   String _query = '';
   DoctorChatMessageModel? _replyingTo;
   String _doctorId = '';
+  String _doctorInitials = 'DR';
   S? _lastS;
 
   DoctorMessagesCubit({DoctorMessagesRepository? repository})
@@ -32,6 +33,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
     final user = await LocalAuthStore.getCurrentUser();
     if (user == null || user.role != 'doctor') return;
     _doctorId = user.id;
+    _doctorInitials = user.initials;
     final allReqs = await LocalCareBridge.getAllRequests();
     final accepted = allReqs
         .where((r) => r.doctorId == _doctorId && r.status == 'accepted')
@@ -78,7 +80,13 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
     final filtered = q.isEmpty
         ? all
         : all.where((t) => t.patientName.toLowerCase().contains(q) || t.lastMessage.toLowerCase().contains(q)).toList();
-    emit(DoctorMessagesState(allThreads: all, filteredThreads: filtered, searchQuery: _query, replyingTo: _replyingTo));
+    emit(DoctorMessagesState(
+      allThreads: all,
+      filteredThreads: filtered,
+      searchQuery: _query,
+      replyingTo: _replyingTo,
+      doctorInitials: _doctorInitials,
+    ));
   }
 
   void loadDemoIncoming(S s) => syncLocalThreads(s);

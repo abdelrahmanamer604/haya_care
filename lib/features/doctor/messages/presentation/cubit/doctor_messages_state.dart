@@ -5,12 +5,14 @@ class DoctorMessagesState {
   final List<DoctorMessageThreadModel> filteredThreads;
   final String searchQuery;
   final DoctorChatMessageModel? replyingTo;
+  final String doctorInitials;
 
   const DoctorMessagesState({
     this.allThreads = const [],
     this.filteredThreads = const [],
     this.searchQuery = '',
     this.replyingTo,
+    this.doctorInitials = 'DR',
   });
 
   DoctorMessageThreadModel? findById(String id) {

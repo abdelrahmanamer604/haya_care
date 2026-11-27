@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/features/doctor/messages/data/models/doctor_message_models.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -8,8 +10,19 @@ import 'package:haya_care/l10n/app_localizations.dart';
 class DoctorChatBubble extends StatelessWidget {
   final DoctorChatMessageModel message;
   final VoidCallback onReplyTap;
+  final String senderInitials;
 
-  const DoctorChatBubble({super.key, required this.message, required this.onReplyTap});
+  const DoctorChatBubble({
+    super.key,
+    required this.message,
+    required this.onReplyTap,
+    this.senderInitials = 'HC',
+  });
+
+  void _copy(BuildContext context, S s) {
+    Clipboard.setData(ClipboardData(text: message.text));
+    AppFeedback.showSuccess(context, s.messageCopiedMsg);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +31,27 @@ class DoctorChatBubble extends StatelessWidget {
     final isDoc = message.isFromDoctor;
     final subColor = isDoc ? AppColors.splashSubtitleText : colors.secondaryText;
 
-    return Align(
-      alignment: isDoc ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+    final avatar = Container(
+      width: 28.r,
+      height: 28.r,
+      margin: EdgeInsets.only(bottom: 10.h),
+      decoration: BoxDecoration(
+        color: isDoc ? AppColors.splashBackground.withValues(alpha: 0.14) : colors.navySurface,
+        shape: BoxShape.circle,
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        senderInitials,
+        style: context.textTheme.labelSmall?.copyWith(fontSize: 10.sp, fontWeight: FontWeight.bold, color: colors.brandNavy),
+      ),
+    );
+
+    final bubble = GestureDetector(
+      onLongPress: () => _copy(context, s),
       child: Container(
         margin: EdgeInsets.only(bottom: 10.h),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-        constraints: BoxConstraints(maxWidth: 280.w),
+        constraints: BoxConstraints(maxWidth: 255.w),
         decoration: BoxDecoration(
           color: isDoc ? AppColors.splashBackground : colors.cardBackground,
           borderRadius: BorderRadius.circular(16.r),
@@ -57,6 +85,18 @@ class DoctorChatBubble extends StatelessWidget {
                 Text('${message.dayLabel} · ${message.timeLabel}', style: context.textTheme.labelSmall?.copyWith(color: subColor, fontSize: 9.5.sp)),
                 SizedBox(width: 8.w),
                 InkWell(
+                  onTap: () => _copy(context, s),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.copy_rounded, size: 12.sp, color: subColor),
+                      SizedBox(width: 2.w),
+                      Text(s.copyAction, style: context.textTheme.labelSmall?.copyWith(color: subColor, fontSize: 9.5.sp)),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                InkWell(
                   onTap: onReplyTap,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -72,6 +112,14 @@ class DoctorChatBubble extends StatelessWidget {
           ],
         ),
       ),
+    );
+
+    return Row(
+      mainAxisAlignment: isDoc ? MainAxisAlignment.end : MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: isDoc
+          ? [Flexible(child: bubble), SizedBox(width: 6.w), avatar]
+          : [avatar, SizedBox(width: 6.w), Flexible(child: bubble)],
     );
   }
 }

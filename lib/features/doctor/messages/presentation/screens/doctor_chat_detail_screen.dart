@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:haya_care/core/local_store/last_seen_formatter.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -10,6 +9,7 @@ import 'package:haya_care/features/doctor/messages/data/models/doctor_message_mo
 import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_cubit.dart';
 import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_state.dart';
 import 'package:haya_care/features/doctor/messages/presentation/widgets/chat/doctor_chat_bubble.dart';
+import 'package:haya_care/features/doctor/messages/presentation/widgets/chat/doctor_chat_detail_header.dart';
 import 'package:haya_care/features/doctor/messages/presentation/widgets/chat/doctor_chat_quick_replies.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -25,50 +25,36 @@ class DoctorChatDetailScreen extends StatefulWidget {
 
 class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
   final TextEditingController _inputCtrl = TextEditingController();
+  final ScrollController _scrollCtrl = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => widget.cubit.markRead(widget.threadId));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.cubit.markRead(widget.threadId);
+      _scrollToBottom();
+    });
   }
 
   @override
   void dispose() {
     _inputCtrl.dispose();
+    _scrollCtrl.dispose();
     super.dispose();
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollCtrl.hasClients) {
+        _scrollCtrl.animateTo(_scrollCtrl.position.maxScrollExtent, duration: const Duration(milliseconds: 240), curve: Curves.easeOut);
+      }
+    });
   }
 
   void _send(String text, S s) {
     widget.cubit.sendMessage(widget.threadId, text, s.localeName);
     _inputCtrl.clear();
-  }
-
-  Widget _buildHeader(BuildContext context, S s, String initials, String name, String lastSeenIso) {
-    final colors = context.appColors;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 8.h),
-      child: Row(
-        children: [
-          IconButton(onPressed: () => Navigator.of(context).pop(), icon: Icon(context.backChevron, color: colors.brandNavy)),
-          Container(width: 38.w, height: 38.w, decoration: BoxDecoration(color: colors.navySurface, borderRadius: BorderRadius.circular(12.r)), alignment: Alignment.center, child: Text(initials, style: context.textTheme.labelMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold))),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: context.textTheme.titleMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
-                Text(formatLastSeen(lastSeenIso, s), style: context.textTheme.labelSmall?.copyWith(color: colors.secondaryText, fontSize: 10.5.sp)),
-              ],
-            ),
-          ),
-          TextButton.icon(
-            onPressed: () { widget.cubit.clearChat(widget.threadId); AppFeedback.showInfo(context, s.chatClearedSuccess); },
-            icon: Icon(Icons.delete_sweep_outlined, color: AppColors.heartRateRed, size: 18.sp),
-            label: Text(s.clearChatAction, style: context.textTheme.labelSmall?.copyWith(color: AppColors.heartRateRed, fontWeight: FontWeight.bold)),
-          ),
-        ],
-      ),
-    );
+    _scrollToBottom();
   }
 
   Widget _buildReplyPreview(BuildContext context, S s, DoctorChatMessageModel? reply) {
@@ -98,21 +84,36 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
       body: SafeArea(
         child: AdaptiveScaffoldWrapper(
           maxContentWidth: 440,
-          child: BlocBuilder<DoctorMessagesCubit, DoctorMessagesState>(
+          child: BlocConsumer<DoctorMessagesCubit, DoctorMessagesState>(
             bloc: widget.cubit,
+            listenWhen: (p, c) => p.findById(widget.threadId)?.messages.length != c.findById(widget.threadId)?.messages.length,
+            listener: (_, _) => _scrollToBottom(),
             builder: (context, state) {
               final thread = state.findById(widget.threadId);
               if (thread == null) return const SizedBox.shrink();
               return Column(
                 children: [
-                  _buildHeader(context, s, thread.initials, thread.patientName, thread.peerLastSeenIso),
+                  DoctorChatDetailHeader(
+                    initials: thread.initials,
+                    name: thread.patientName,
+                    lastSeenIso: thread.peerLastSeenIso,
+                    onClearChat: () { widget.cubit.clearChat(widget.threadId); AppFeedback.showInfo(context, s.chatClearedSuccess); },
+                  ),
                   Divider(height: 1, color: colors.borderColor),
                   Expanded(
                     child: ListView.builder(
+                      controller: _scrollCtrl,
                       physics: const BouncingScrollPhysics(),
                       padding: EdgeInsets.all(16.w),
                       itemCount: thread.messages.length,
-                      itemBuilder: (_, i) => DoctorChatBubble(message: thread.messages[i], onReplyTap: () => widget.cubit.setReplyingTo(thread.messages[i])),
+                      itemBuilder: (_, i) {
+                        final msg = thread.messages[i];
+                        return DoctorChatBubble(
+                          message: msg,
+                          senderInitials: msg.isFromDoctor ? state.doctorInitials : thread.initials,
+                          onReplyTap: () => widget.cubit.setReplyingTo(msg),
+                        );
+                      },
                     ),
                   ),
                   _buildReplyPreview(context, s, state.replyingTo),
