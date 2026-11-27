@@ -19,6 +19,7 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
   final AuthCubit _authCubit = AuthCubit();
   bool _isDoctor = false;
 
@@ -49,9 +50,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _handleRegister() async {
     final s = S.of(context)!;
-    if (_nameController.text.trim().isEmpty ||
-        _emailController.text.trim().isEmpty ||
-        _passwordController.text.isEmpty) {
+    if (!(_formKey.currentState?.validate() ?? false)) {
       AppFeedback.showError(context, s.authFillRequiredFields);
       return;
     }
@@ -67,10 +66,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
     if (!mounted) return;
     AppFeedback.showSuccess(context, s.authRegisterSuccess);
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      _isDoctor ? Routes.doctorHome : Routes.patientHome,
-      (_) => false,
-    );
+    Navigator.of(context).pushReplacementNamed(Routes.login);
   }
 
   @override
@@ -94,19 +90,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     children: [
                       const AuthBrandHeader(),
                       SizedBox(height: 20.h),
-                      RegisterFormCard(
-                        isDoctor: _isDoctor,
-                        onTypeChanged: (v) => setState(() => _isDoctor = v),
-                        onRegisterPressed: _handleRegister,
-                        nameController: _nameController,
-                        phoneController: _phoneController,
-                        emailController: _emailController,
-                        passwordController: _passwordController,
-                        confirmPasswordController: _confirmPasswordController,
-                        specialtyController: _specialtyController,
-                        experienceController: _experienceController,
-                        licenseController: _licenseController,
-                        hospitalController: _hospitalController,
+                      Form(
+                        key: _formKey,
+                        child: RegisterFormCard(
+                          isDoctor: _isDoctor,
+                          onTypeChanged: (v) => setState(() => _isDoctor = v),
+                          onRegisterPressed: _handleRegister,
+                          nameController: _nameController,
+                          phoneController: _phoneController,
+                          emailController: _emailController,
+                          passwordController: _passwordController,
+                          confirmPasswordController: _confirmPasswordController,
+                          specialtyController: _specialtyController,
+                          experienceController: _experienceController,
+                          licenseController: _licenseController,
+                          hospitalController: _hospitalController,
+                        ),
                       ),
                       SizedBox(height: 20.h),
                       const AuthSecurityFooter(),

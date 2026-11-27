@@ -9,6 +9,7 @@ class RegisterLabeledField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType keyboardType;
   final bool isPassword;
+  final FormFieldValidator<String>? validator;
 
   const RegisterLabeledField({
     super.key,
@@ -17,6 +18,7 @@ class RegisterLabeledField extends StatelessWidget {
     required this.controller,
     this.keyboardType = TextInputType.text,
     this.isPassword = false,
+    this.validator,
   });
 
   @override
@@ -38,6 +40,7 @@ class RegisterLabeledField extends StatelessWidget {
           keyboardType: keyboardType,
           hintText: hint,
           obscureText: isPassword,
+          validator: validator,
         ),
       ],
     );
