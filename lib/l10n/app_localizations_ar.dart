@@ -2057,7 +2057,9 @@ class SAr extends S {
       'طلب اعتماد حسابك قيد المراجعة من الإدارة حالياً';
 
   @override
-  String get doctorNotifMsgTitle => 'رسالة جديدة من مريض';
+  String doctorNotifMsgTitle(String name) {
+    return 'رسالة جديدة من $name';
+  }
 
   @override
   String get doctorNotifMsgBody => 'أرسلت لك سارة محمد رسالة جديدة';
@@ -2472,4 +2474,26 @@ class SAr extends S {
 
   @override
   String get unavailableNowStatus => 'غير متاح حالياً';
+
+  @override
+  String get copyAction => 'نسخ';
+
+  @override
+  String get messageCopiedMsg => 'تم نسخ الرسالة';
+
+  @override
+  String get doctorNotifCareReqTitle => 'طلب متابعة جديد';
+
+  @override
+  String doctorNotifCareReqBody(String name) {
+    return 'أرسل $name طلب متابعة معك';
+  }
+
+  @override
+  String get doctorNotifSosTitle => 'تنبيه طوارئ SOS';
+
+  @override
+  String doctorNotifSosBody(String name) {
+    return 'أطلق $name تنبيه طوارئ عاجل';
+  }
 }
