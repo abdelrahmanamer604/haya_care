@@ -827,5 +827,13 @@
   "fastingTag": "صائم",
   "remindersEnabledMsg": "تم تفعيل تذكيرات الأدوية والقياسات",
   "remindersDisabledMsg": "تم إيقاف التذكيرات",
-  "lastSeenPrefix": "آخر ظهور:"
+  "lastSeenPrefix": "آخر ظهور:",
+  "noAvailabilitySet": "لم تُحدد أوقات التوفر بعد",
+  "editWorkHoursTitle": "تعديل ساعات العمل",
+  "workDayLabel": "اليوم أو الأيام (مثال: الأحد - الثلاثاء)",
+  "workTimeLabel": "الوقت (مثال: 9:00 ص - 4:00 م)",
+  "addSlotButton": "إضافة فترة",
+  "workHoursSavedMsg": "تم تحديث ساعات العمل",
+  "availableNowStatus": "متاح الآن",
+  "unavailableNowStatus": "غير متاح حالياً"
 }

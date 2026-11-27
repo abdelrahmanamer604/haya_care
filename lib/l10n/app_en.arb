@@ -869,5 +869,13 @@
   "fastingTag": "Fasting",
   "remindersEnabledMsg": "Medication & vital reminders enabled",
   "remindersDisabledMsg": "Reminders paused",
-  "lastSeenPrefix": "Last seen:"
+  "lastSeenPrefix": "Last seen:",
+  "noAvailabilitySet": "No availability hours set yet",
+  "editWorkHoursTitle": "Edit Work Hours",
+  "workDayLabel": "Day(s) (e.g. Sun - Tue)",
+  "workTimeLabel": "Time (e.g. 9:00 AM - 4:00 PM)",
+  "addSlotButton": "Add Slot",
+  "workHoursSavedMsg": "Work hours updated",
+  "availableNowStatus": "Available now",
+  "unavailableNowStatus": "Currently unavailable"
 }

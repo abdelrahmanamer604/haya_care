@@ -2448,4 +2448,28 @@ class SAr extends S {
 
   @override
   String get lastSeenPrefix => 'آخر ظهور:';
+
+  @override
+  String get noAvailabilitySet => 'لم تُحدد أوقات التوفر بعد';
+
+  @override
+  String get editWorkHoursTitle => 'تعديل ساعات العمل';
+
+  @override
+  String get workDayLabel => 'اليوم أو الأيام (مثال: الأحد - الثلاثاء)';
+
+  @override
+  String get workTimeLabel => 'الوقت (مثال: 9:00 ص - 4:00 م)';
+
+  @override
+  String get addSlotButton => 'إضافة فترة';
+
+  @override
+  String get workHoursSavedMsg => 'تم تحديث ساعات العمل';
+
+  @override
+  String get availableNowStatus => 'متاح الآن';
+
+  @override
+  String get unavailableNowStatus => 'غير متاح حالياً';
 }
