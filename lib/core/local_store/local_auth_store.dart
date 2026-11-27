@@ -49,6 +49,7 @@ class LocalAuthStore {
     String specialty = '',
     String hospital = '',
     String experience = '',
+    String licenseNumber = '',
   }) async {
     final users = await getAllUsers();
     final normalizedEmail = email.trim().toLowerCase();
@@ -63,6 +64,7 @@ class LocalAuthStore {
       specialty: specialty.trim(),
       hospital: hospital.trim(),
       experience: experience.trim(),
+      licenseNumber: licenseNumber.trim(),
       isAvailable: false,
     );
     users.add(user);

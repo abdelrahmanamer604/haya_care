@@ -51,6 +51,7 @@ class AuthCubit extends Cubit<AuthState> {
     String specialty = '',
     String hospital = '',
     String experience = '',
+    String licenseNumber = '',
   }) async {
     emit(const AuthLoading());
     final local = await LocalAuthStore.registerUser(
@@ -62,6 +63,7 @@ class AuthCubit extends Cubit<AuthState> {
       specialty: specialty,
       hospital: hospital,
       experience: experience,
+      licenseNumber: licenseNumber,
     );
     final entity = UserEntity(
       id: local.id,
