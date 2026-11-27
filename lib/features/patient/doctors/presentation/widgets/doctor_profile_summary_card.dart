@@ -7,8 +7,9 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorProfileSummaryCard extends StatelessWidget {
   final DoctorModel doctor;
+  final double? ratingOverride;
 
-  const DoctorProfileSummaryCard({super.key, required this.doctor});
+  const DoctorProfileSummaryCard({super.key, required this.doctor, this.ratingOverride});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +75,7 @@ class DoctorProfileSummaryCard extends StatelessWidget {
           Row(
             children: [
               _StatItem(
-                value: doctor.rating.toStringAsFixed(1),
+                value: (ratingOverride ?? doctor.rating).toStringAsFixed(1),
                 label: s.ratingLabel,
                 textTheme: textTheme,
                 colors: colors,

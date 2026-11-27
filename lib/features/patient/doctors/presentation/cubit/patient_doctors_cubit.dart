@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_care_models.dart';
+import 'package:haya_care/core/local_store/local_ratings_store.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 import 'package:haya_care/features/patient/doctors/presentation/cubit/patient_doctors_state.dart';
@@ -38,22 +39,24 @@ class PatientDoctorsCubit extends Cubit<PatientDoctorsState> {
       }
     }
 
-    final models = docs
-        .map((u) => DoctorModel(
-              id: u.id,
-              name: u.fullName,
-              initials: u.initials,
-              specialty: u.specialty.isEmpty ? s.familyMedicine : u.specialty,
-              specialtyTitle: u.specialty.isEmpty ? s.familyMedicine : u.specialty,
-              filter: DoctorSpecialtyFilter.all,
-              yearsExperience: int.tryParse(u.experience) ?? 5,
-              rating: 4.9,
-              patientsCount: '0',
-              availabilityStatus: s.docSamerAvailability,
-              bio: u.hospital.isNotEmpty ? u.hospital : s.docSamerAvailability,
-              slots: const [],
-            ))
-        .toList();
+    final models = <DoctorModel>[];
+    for (final u in docs) {
+      final rating = await LocalRatingsStore.getDoctorAverageRating(u.id);
+      models.add(DoctorModel(
+        id: u.id,
+        name: u.fullName,
+        initials: u.initials,
+        specialty: u.specialty.isEmpty ? s.familyMedicine : u.specialty,
+        specialtyTitle: u.specialty.isEmpty ? s.familyMedicine : u.specialty,
+        filter: DoctorSpecialtyFilter.all,
+        yearsExperience: int.tryParse(u.experience) ?? 0,
+        rating: rating,
+        patientsCount: '0',
+        availabilityStatus: s.docSamerAvailability,
+        bio: u.hospital.isNotEmpty ? u.hospital : '—',
+        slots: const [],
+      ));
+    }
 
     if (isClosed) return;
     emit(state.copyWith(
