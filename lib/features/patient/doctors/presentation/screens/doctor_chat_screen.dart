@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/local_store/last_seen_formatter.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -76,7 +77,12 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
           bloc: _cubit,
           builder: (context, state) => Column(
             children: [
-              DoctorChatHeader(doctor: widget.doctor, onBack: () => context.pop(), onClearChat: () => _confirmClear(s)),
+              DoctorChatHeader(
+                doctor: widget.doctor,
+                onBack: () => context.pop(),
+                onClearChat: () => _confirmClear(s),
+                statusText: formatLastSeen(state.peerLastSeenIso, s),
+              ),
               Expanded(
                 child: AdaptiveScaffoldWrapper(
                   maxContentWidth: 440,

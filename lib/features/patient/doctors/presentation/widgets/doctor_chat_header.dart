@@ -10,12 +10,14 @@ class DoctorChatHeader extends StatelessWidget {
   final DoctorModel doctor;
   final VoidCallback onBack;
   final VoidCallback? onClearChat;
+  final String? statusText;
 
   const DoctorChatHeader({
     super.key,
     required this.doctor,
     required this.onBack,
     this.onClearChat,
+    this.statusText,
   });
 
   @override
@@ -97,11 +99,15 @@ class DoctorChatHeader extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: 6.w),
-                        Text(
-                          s.onlineNow,
-                          style: textTheme.labelSmall?.copyWith(
-                            fontSize: 11.5.sp,
-                            color: AppColors.splashSubtitleText,
+                        Flexible(
+                          child: Text(
+                            statusText ?? s.onlineNow,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.labelSmall?.copyWith(
+                              fontSize: 11.5.sp,
+                              color: AppColors.splashSubtitleText,
+                            ),
                           ),
                         ),
                       ],

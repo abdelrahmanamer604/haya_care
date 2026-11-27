@@ -25,6 +25,7 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
     if (localeName != null) _localeName = localeName;
     final user = await LocalAuthStore.getCurrentUser();
     _patientId = user?.id ?? 'guest';
+    final docUser = await LocalAuthStore.getUserById(_doctorId);
     final raw = await LocalCareBridge.getMessages(_patientId, _doctorId);
     final mapped = raw.map((m) {
       final dt = DateTime.tryParse(m.timestampIso) ?? DateTime.now();
@@ -38,12 +39,22 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
         replyToText: m.replyToText,
       );
     }).toList();
-    if (!isClosed) emit(DoctorChatState(messages: mapped, replyingTo: _replyingTo));
+    if (!isClosed) {
+      emit(DoctorChatState(
+        messages: mapped,
+        replyingTo: _replyingTo,
+        peerLastSeenIso: docUser?.lastSeenIso ?? '',
+      ));
+    }
   }
 
   void setReplyingTo(ChatMessageModel? msg) {
     _replyingTo = msg;
-    emit(DoctorChatState(messages: state.messages, replyingTo: _replyingTo));
+    emit(DoctorChatState(
+      messages: state.messages,
+      replyingTo: _replyingTo,
+      peerLastSeenIso: state.peerLastSeenIso,
+    ));
   }
 
   Future<void> sendTextMessage(String text, String timeLabel) async {
@@ -53,6 +64,7 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
       final user = await LocalAuthStore.getCurrentUser();
       _patientId = user?.id ?? 'guest';
     }
+    await LocalAuthStore.touchLastSeen();
     final reply = _replyingTo?.text;
     _replyingTo = null;
     await LocalCareBridge.sendMessage(LocalChatMessage(

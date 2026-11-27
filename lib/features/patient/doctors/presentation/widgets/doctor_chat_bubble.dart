@@ -33,7 +33,7 @@ class DoctorChatBubble extends StatelessWidget {
               bottomStart: Radius.circular(isPatient ? 18.r : 4.r),
               bottomEnd: Radius.circular(isPatient ? 4.r : 18.r),
             ),
-            boxShadow: const [BoxShadow(color: AppColors.shadowColor, blurRadius: 10, offset: Offset(0, 2))],
+            border: isPatient ? null : Border.all(color: colors.borderColor),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

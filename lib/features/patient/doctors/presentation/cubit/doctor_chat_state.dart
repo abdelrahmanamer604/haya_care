@@ -3,9 +3,11 @@ import 'package:haya_care/features/patient/doctors/data/models/chat_message_mode
 class DoctorChatState {
   final List<ChatMessageModel> messages;
   final ChatMessageModel? replyingTo;
+  final String peerLastSeenIso;
 
   const DoctorChatState({
     this.messages = const [],
     this.replyingTo,
+    this.peerLastSeenIso = '',
   });
 }
