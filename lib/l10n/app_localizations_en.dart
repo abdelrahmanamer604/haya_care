@@ -2458,4 +2458,17 @@ class SEn extends S {
   @override
   String get clearChatConfirmMessage =>
       'All messages in this conversation will be deleted.';
+
+  @override
+  String get emergencyCardCopied =>
+      'Emergency card copied to clipboard for sharing';
+
+  @override
+  String get fastingTag => 'Fasting';
+
+  @override
+  String get remindersEnabledMsg => 'Medication & vital reminders enabled';
+
+  @override
+  String get remindersDisabledMsg => 'Reminders paused';
 }

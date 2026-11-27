@@ -4770,6 +4770,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'All messages in this conversation will be deleted.'**
   String get clearChatConfirmMessage;
+
+  /// No description provided for @emergencyCardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency card copied to clipboard for sharing'**
+  String get emergencyCardCopied;
+
+  /// No description provided for @fastingTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get fastingTag;
+
+  /// No description provided for @remindersEnabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication & vital reminders enabled'**
+  String get remindersEnabledMsg;
+
+  /// No description provided for @remindersDisabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders paused'**
+  String get remindersDisabledMsg;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

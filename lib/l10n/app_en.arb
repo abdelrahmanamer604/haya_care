@@ -864,5 +864,9 @@
   },
   "noEmergencyContactAdded": "No emergency contact added yet",
   "clearChatConfirmTitle": "Clear Chat?",
-  "clearChatConfirmMessage": "All messages in this conversation will be deleted."
+  "clearChatConfirmMessage": "All messages in this conversation will be deleted.",
+  "emergencyCardCopied": "Emergency card copied to clipboard for sharing",
+  "fastingTag": "Fasting",
+  "remindersEnabledMsg": "Medication & vital reminders enabled",
+  "remindersDisabledMsg": "Reminders paused"
 }

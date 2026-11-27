@@ -822,5 +822,9 @@
   "familyInviteSentSuccess": "تم إرسال دعوة المتابعة إلى {name}",
   "noEmergencyContactAdded": "لم تتم إضافة جهة طوارئ بعد",
   "clearChatConfirmTitle": "مسح المحادثة؟",
-  "clearChatConfirmMessage": "سيتم حذف جميع الرسائل في هذه المحادثة."
+  "clearChatConfirmMessage": "سيتم حذف جميع الرسائل في هذه المحادثة.",
+  "emergencyCardCopied": "تم نسخ بطاقة الطوارئ للمشاركة",
+  "fastingTag": "صائم",
+  "remindersEnabledMsg": "تم تفعيل تذكيرات الأدوية والقياسات",
+  "remindersDisabledMsg": "تم إيقاف التذكيرات"
 }

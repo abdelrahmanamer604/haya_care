@@ -85,6 +85,27 @@ class LocalPatientDataStore {
       saveList(_notifsKey(uid), items);
 
   static String _emergencyKey(String uid) => 'hc_emergency_${uid}_v1';
+  static String _prefsKey(String uid) => 'hc_prefs_${uid}_v1';
+
+  static Future<Map<String, bool>> loadPrivacyPrefs(String uid) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_prefsKey(uid));
+    if (raw == null || raw.isEmpty) {
+      return {'reminders': true, 'shareHealthData': false, 'assistantAccess': false};
+    }
+    final m = jsonDecode(raw) as Map<String, dynamic>;
+    return {
+      'reminders': m['reminders'] as bool? ?? true,
+      'shareHealthData': m['shareHealthData'] as bool? ?? false,
+      'assistantAccess': m['assistantAccess'] as bool? ?? false,
+    };
+  }
+
+  static Future<void> savePrivacyPrefs(String uid, Map<String, bool> data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_prefsKey(uid), jsonEncode(data));
+    revision.value++;
+  }
 
   static Future<Map<String, dynamic>> loadEmergencyInfo(String uid) async {
     final prefs = await SharedPreferences.getInstance();
