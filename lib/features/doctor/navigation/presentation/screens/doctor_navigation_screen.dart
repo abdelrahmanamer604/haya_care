@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:haya_care/features/doctor/appointments/presentation/screens/doctor_appointments_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
+import 'package:haya_care/features/doctor/dashboard/presentation/cubit/doctor_dashboard_cubit.dart';
 import 'package:haya_care/features/doctor/dashboard/presentation/screens/doctor_dashboard_screen.dart';
+import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_cubit.dart';
+import 'package:haya_care/features/doctor/messages/presentation/screens/doctor_messages_screen.dart';
 import 'package:haya_care/features/doctor/navigation/presentation/widgets/doctor_bottom_nav_bar.dart';
+import 'package:haya_care/features/doctor/notifications/data/repositories/doctor_notifications_repository_impl.dart';
+import 'package:haya_care/features/doctor/notifications/presentation/cubit/doctor_notifications_cubit.dart';
+import 'package:haya_care/features/doctor/notifications/presentation/screens/doctor_notifications_screen.dart';
+import 'package:haya_care/features/doctor/patients/data/repositories/doctor_patients_repository_impl.dart';
+import 'package:haya_care/features/doctor/patients/presentation/cubit/doctor_patients_cubit.dart';
 import 'package:haya_care/features/doctor/patients/presentation/screens/doctor_patients_screen.dart';
+import 'package:haya_care/features/doctor/profile/presentation/cubit/doctor_profile_cubit.dart';
 import 'package:haya_care/features/doctor/profile/presentation/screens/doctor_profile_screen.dart';
+import 'package:haya_care/features/doctor/shared/data/repositories/doctor_care_requests_repository_impl.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorNavigationScreen extends StatefulWidget {
   const DoctorNavigationScreen({super.key});
@@ -13,30 +26,103 @@ class DoctorNavigationScreen extends StatefulWidget {
 }
 
 class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
+  final _requestsRepo = DoctorCareRequestsRepositoryImpl();
+  final _patientsRepo = DoctorPatientsRepositoryImpl();
+  final _notifsRepo = DoctorNotificationsRepositoryImpl();
+  late final DoctorDashboardCubit _dashboardCubit;
+  late final DoctorPatientsCubit _patientsCubit;
+  late final DoctorNotificationsCubit _notifsCubit;
+  late final DoctorMessagesCubit _messagesCubit;
+  late final DoctorProfileCubit _profileCubit;
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [
-    DoctorDashboardScreen(),
-    DoctorPatientsScreen(),
-    DoctorAppointmentsScreen(),
-    DoctorProfileScreen(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _dashboardCubit = DoctorDashboardCubit(_requestsRepo, _patientsRepo, _notifsRepo, onPatientsChanged: () => _patientsCubit.refresh());
+    _patientsCubit = DoctorPatientsCubit(_patientsRepo, onPatientsChanged: () => _dashboardCubit.refresh());
+    _notifsCubit = DoctorNotificationsCubit(_notifsRepo, onChanged: () => _dashboardCubit.refresh());
+    _messagesCubit = DoctorMessagesCubit();
+    _profileCubit = DoctorProfileCubit(
+      onAvailabilityChanged: (val) {
+        _dashboardCubit.setAvailable(val);
+        final s = S.of(context)!;
+        AppFeedback.showInfo(context, val ? s.doctorAvailabilityOnMsg : s.doctorAvailabilityOffMsg);
+      },
+      onAlertsChanged: (val) {
+        if (!val) return;
+        final s = S.of(context)!;
+        _notifsCubit.pushReadingAlert(s);
+        AppFeedback.showSuccess(context, s.doctorNewReadingAlertPushed);
+      },
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final s = S.of(context)!;
+    _dashboardCubit.initIfNeeded(s);
+    _notifsCubit.initIfNeeded(s);
+    _profileCubit.initIfNeeded(s);
+    _messagesCubit.syncLocalThreads(s);
+  }
+
+  @override
+  void dispose() {
+    _dashboardCubit.close();
+    _patientsCubit.close();
+    _notifsCubit.close();
+    _messagesCubit.close();
+    _profileCubit.close();
+    super.dispose();
+  }
+
+  Future<void> _showExitDialog() async {
+    final s = S.of(context)!;
+    final exit = await AppFeedback.showConfirmDialog(
+      context,
+      title: s.exitAppTitle,
+      message: s.exitAppMessage,
+      confirmLabel: s.exitButton,
+      cancelLabel: s.stayButton,
+      confirmColor: AppColors.orangeBadge,
+    );
+    if (exit) await SystemNavigator.pop();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
+    final screens = [
+      DoctorDashboardScreen(
+        cubit: _dashboardCubit,
+        patientsCubit: _patientsCubit,
+        onViewAllPatients: () => setState(() => _currentIndex = 1),
+        onOpenNotifications: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorNotificationsScreen(cubit: _notifsCubit))),
       ),
-      bottomNavigationBar: DoctorBottomNavBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+      DoctorPatientsScreen(cubit: _patientsCubit),
+      DoctorMessagesScreen(cubit: _messagesCubit),
+      DoctorProfileScreen(cubit: _profileCubit),
+    ];
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_currentIndex != 0) {
+          setState(() => _currentIndex = 0);
+          return;
+        }
+        _showExitDialog();
+      },
+      child: Scaffold(
+        extendBody: true,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        body: IndexedStack(
+          index: _currentIndex,
+          children: List.generate(screens.length, (i) => TickerMode(enabled: _currentIndex == i, child: screens[i])),
+        ),
+        bottomNavigationBar: DoctorBottomNavBar(currentIndex: _currentIndex, onTap: (i) => setState(() => _currentIndex = i)),
       ),
     );
   }

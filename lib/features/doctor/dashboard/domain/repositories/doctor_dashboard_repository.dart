@@ -1,5 +1,6 @@
-import 'package:haya_care/core/utils/result.dart';
+import 'package:haya_care/features/doctor/dashboard/data/models/doctor_dashboard_models.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
 
 abstract class DoctorDashboardRepository {
-  Future<Result<Map<String, dynamic>>> fetchDashboardSummary();
+  DoctorDashboardSnapshot loadSnapshot(S s);
 }

@@ -1,0 +1,124 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
+import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/features/doctor/patients/data/models/doctor_patient_model.dart';
+import 'package:haya_care/features/doctor/patients/presentation/cubit/doctor_patients_cubit.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
+
+Future<void> showAddPrescriptionSheet(BuildContext context, DoctorPatientsCubit cubit, DoctorPatientModel patient) {
+  final s = S.of(context)!;
+  final medCtrl = TextEditingController();
+  final instCtrl = TextEditingController();
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.appColors.cardBackground,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24.r))),
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, MediaQuery.of(ctx).viewInsets.bottom + 20.h),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.doctorAddPrescriptionBtn, style: context.textTheme.titleMedium?.copyWith(color: context.appColors.brandNavy, fontWeight: FontWeight.bold)),
+          SizedBox(height: 12.h),
+          TextField(controller: medCtrl, decoration: InputDecoration(hintText: s.doctorPrescriptionNameHint)),
+          SizedBox(height: 10.h),
+          TextField(controller: instCtrl, decoration: InputDecoration(hintText: s.doctorPrescriptionInstHint)),
+          SizedBox(height: 16.h),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                if (medCtrl.text.trim().isEmpty) return;
+                cubit.addPrescription(patient.id, DoctorPrescriptionItem(medication: medCtrl.text.trim(), instructions: instCtrl.text.trim(), prescribedBy: s.doctorDemoName, dateLabel: s.doctorDemoPatient1Time));
+                Navigator.of(ctx).pop();
+                AppFeedback.showSuccess(context, s.doctorActionAttributedMsg);
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.splashBackground, foregroundColor: AppColors.white),
+              child: Text(s.saveChangesButton, style: context.textTheme.labelMedium?.copyWith(color: AppColors.white, fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Future<void> showDoctorThresholdsSheet(BuildContext context, DoctorPatientsCubit cubit, DoctorPatientModel patient) {
+  final s = S.of(context)!;
+  final bpCtrl = TextEditingController(text: '${patient.bpMaxThreshold}');
+  final sugarCtrl = TextEditingController(text: '${patient.sugarMaxThreshold}');
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.appColors.cardBackground,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24.r))),
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, MediaQuery.of(ctx).viewInsets.bottom + 20.h),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.doctorSetThresholdsBtn, style: context.textTheme.titleMedium?.copyWith(color: context.appColors.brandNavy, fontWeight: FontWeight.bold)),
+          SizedBox(height: 12.h),
+          TextField(controller: bpCtrl, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: s.maxBpThresholdLabel)),
+          SizedBox(height: 10.h),
+          TextField(controller: sugarCtrl, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: s.maxSugarThresholdLabel)),
+          SizedBox(height: 16.h),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                cubit.updateThresholds(patient.id, int.tryParse(bpCtrl.text.trim()) ?? patient.bpMaxThreshold, int.tryParse(sugarCtrl.text.trim()) ?? patient.sugarMaxThreshold);
+                Navigator.of(ctx).pop();
+                AppFeedback.showSuccess(context, s.doctorActionAttributedMsg);
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.splashBackground, foregroundColor: AppColors.white),
+              child: Text(s.saveChangesButton, style: context.textTheme.labelMedium?.copyWith(color: AppColors.white, fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Future<void> showPrivateNoteSheet(BuildContext context, DoctorPatientsCubit cubit, DoctorPatientModel patient) {
+  final s = S.of(context)!;
+  final noteCtrl = TextEditingController();
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.appColors.cardBackground,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24.r))),
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, MediaQuery.of(ctx).viewInsets.bottom + 20.h),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.doctorPrivateNotesBtn, style: context.textTheme.titleMedium?.copyWith(color: context.appColors.brandNavy, fontWeight: FontWeight.bold)),
+          SizedBox(height: 12.h),
+          TextField(controller: noteCtrl, maxLines: 3, decoration: InputDecoration(hintText: s.doctorPrivateNoteHint)),
+          SizedBox(height: 16.h),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                if (noteCtrl.text.trim().isEmpty) return;
+                cubit.addPrivateNote(patient.id, noteCtrl.text);
+                Navigator.of(ctx).pop();
+                AppFeedback.showSuccess(context, s.doctorPrivateNoteSavedMsg);
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.splashBackground, foregroundColor: AppColors.white),
+              child: Text(s.saveChangesButton, style: context.textTheme.labelMedium?.copyWith(color: AppColors.white, fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

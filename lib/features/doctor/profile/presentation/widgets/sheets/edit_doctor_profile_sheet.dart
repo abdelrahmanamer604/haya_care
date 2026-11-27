@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
+import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/features/doctor/profile/data/models/doctor_profile_model.dart';
+import 'package:haya_care/features/doctor/profile/presentation/cubit/doctor_profile_cubit.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
+
+Future<void> showEditDoctorProfileSheet(BuildContext context, DoctorProfileCubit cubit, DoctorProfileModel profile) {
+  final s = S.of(context)!;
+  final specCtrl = TextEditingController(text: profile.specialty);
+  final clinicCtrl = TextEditingController(text: profile.clinic);
+  final expCtrl = TextEditingController(text: profile.experience);
+  final bioCtrl = TextEditingController(text: profile.bio);
+
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.appColors.cardBackground,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24.r))),
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, MediaQuery.of(ctx).viewInsets.bottom + 20.h),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.doctorEditProfileTitle, style: context.textTheme.titleMedium?.copyWith(color: context.appColors.brandNavy, fontWeight: FontWeight.bold)),
+          SizedBox(height: 12.h),
+          TextField(controller: specCtrl, decoration: InputDecoration(labelText: s.doctorSpecialtyLabel)),
+          SizedBox(height: 8.h),
+          TextField(controller: clinicCtrl, decoration: InputDecoration(labelText: s.doctorClinicLabel)),
+          SizedBox(height: 8.h),
+          TextField(controller: expCtrl, decoration: InputDecoration(labelText: s.doctorExperienceLabel)),
+          SizedBox(height: 8.h),
+          TextField(controller: bioCtrl, maxLines: 2, decoration: InputDecoration(labelText: s.doctorBioLabel)),
+          SizedBox(height: 14.h),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                cubit.saveProfessionalInfo(specialty: specCtrl.text, clinic: clinicCtrl.text, experience: expCtrl.text, bio: bioCtrl.text);
+                Navigator.of(ctx).pop();
+                AppFeedback.showSuccess(context, s.doctorProfileSavedMsg);
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.splashBackground, foregroundColor: AppColors.white),
+              child: Text(s.saveChangesButton, style: context.textTheme.labelMedium?.copyWith(color: AppColors.white, fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
