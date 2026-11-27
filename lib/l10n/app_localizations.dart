@@ -4078,8 +4078,8 @@ abstract class S {
   /// No description provided for @doctorNotifMsgTitle.
   ///
   /// In en, this message translates to:
-  /// **'New Patient Message'**
-  String get doctorNotifMsgTitle;
+  /// **'New message from {name}'**
+  String doctorNotifMsgTitle(String name);
 
   /// No description provided for @doctorNotifMsgBody.
   ///
@@ -4848,6 +4848,42 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Currently unavailable'**
   String get unavailableNowStatus;
+
+  /// No description provided for @copyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyAction;
+
+  /// No description provided for @messageCopiedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get messageCopiedMsg;
+
+  /// No description provided for @doctorNotifCareReqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Care Request'**
+  String get doctorNotifCareReqTitle;
+
+  /// No description provided for @doctorNotifCareReqBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a care request'**
+  String doctorNotifCareReqBody(String name);
+
+  /// No description provided for @doctorNotifSosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency SOS Alert'**
+  String get doctorNotifSosTitle;
+
+  /// No description provided for @doctorNotifSosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} triggered an emergency SOS alert'**
+  String doctorNotifSosBody(String name);
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

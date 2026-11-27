@@ -835,5 +835,12 @@
   "addSlotButton": "إضافة فترة",
   "workHoursSavedMsg": "تم تحديث ساعات العمل",
   "availableNowStatus": "متاح الآن",
-  "unavailableNowStatus": "غير متاح حالياً"
+  "unavailableNowStatus": "غير متاح حالياً",
+  "copyAction": "نسخ",
+  "messageCopiedMsg": "تم نسخ الرسالة",
+  "doctorNotifCareReqTitle": "طلب متابعة جديد",
+  "doctorNotifCareReqBody": "أرسل {name} طلب متابعة معك",
+  "doctorNotifMsgTitle": "رسالة جديدة من {name}",
+  "doctorNotifSosTitle": "تنبيه طوارئ SOS",
+  "doctorNotifSosBody": "أطلق {name} تنبيه طوارئ عاجل"
 }

@@ -877,5 +877,27 @@
   "addSlotButton": "Add Slot",
   "workHoursSavedMsg": "Work hours updated",
   "availableNowStatus": "Available now",
-  "unavailableNowStatus": "Currently unavailable"
+  "unavailableNowStatus": "Currently unavailable",
+  "copyAction": "Copy",
+  "messageCopiedMsg": "Message copied",
+  "doctorNotifCareReqTitle": "New Care Request",
+  "doctorNotifCareReqBody": "{name} sent you a care request",
+  "@doctorNotifCareReqBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "doctorNotifMsgTitle": "New message from {name}",
+  "@doctorNotifMsgTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "doctorNotifSosTitle": "Emergency SOS Alert",
+  "doctorNotifSosBody": "{name} triggered an emergency SOS alert",
+  "@doctorNotifSosBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
 }

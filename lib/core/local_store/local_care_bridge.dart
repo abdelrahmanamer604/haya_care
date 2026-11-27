@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_models.dart';
+import 'package:haya_care/core/local_store/local_doctor_notifications_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -57,6 +59,13 @@ class LocalCareBridge {
       ),
     );
     await _saveRequests(all);
+    await LocalDoctorNotificationsStore.add(doctor.id, {
+      'id': 'dn_${DateTime.now().microsecondsSinceEpoch}',
+      'type': 'careRequest',
+      'patientName': patient.fullName,
+      'timestampIso': DateTime.now().toIso8601String(),
+      'isUnread': true,
+    });
   }
 
   static Future<void> cancelRequest({
@@ -138,6 +147,17 @@ class LocalCareBridge {
             .toList();
     list.add(message.toJson());
     await prefs.setString(_chatsKey, jsonEncode(list));
+    if (message.senderRole == 'patient') {
+      final sender = await LocalAuthStore.getUserById(message.patientId);
+      await LocalDoctorNotificationsStore.add(message.doctorId, {
+        'id': 'dn_${DateTime.now().microsecondsSinceEpoch}',
+        'type': 'patientMessage',
+        'patientName': sender?.fullName ?? '',
+        'body': message.text,
+        'timestampIso': message.timestampIso,
+        'isUnread': true,
+      });
+    }
     revision.value++;
   }
 

@@ -2076,7 +2076,9 @@ class SEn extends S {
       'Your account verification request is under admin review';
 
   @override
-  String get doctorNotifMsgTitle => 'New Patient Message';
+  String doctorNotifMsgTitle(String name) {
+    return 'New message from $name';
+  }
 
   @override
   String get doctorNotifMsgBody => 'Sara Mohammed sent you a new message';
@@ -2498,4 +2500,26 @@ class SEn extends S {
 
   @override
   String get unavailableNowStatus => 'Currently unavailable';
+
+  @override
+  String get copyAction => 'Copy';
+
+  @override
+  String get messageCopiedMsg => 'Message copied';
+
+  @override
+  String get doctorNotifCareReqTitle => 'New Care Request';
+
+  @override
+  String doctorNotifCareReqBody(String name) {
+    return '$name sent you a care request';
+  }
+
+  @override
+  String get doctorNotifSosTitle => 'Emergency SOS Alert';
+
+  @override
+  String doctorNotifSosBody(String name) {
+    return '$name triggered an emergency SOS alert';
+  }
 }
