@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -33,7 +34,7 @@ Future<void> showAddPrescriptionSheet(BuildContext context, DoctorPatientsCubit 
             child: ElevatedButton(
               onPressed: () {
                 if (medCtrl.text.trim().isEmpty) return;
-                cubit.addPrescription(patient.id, DoctorPrescriptionItem(medication: medCtrl.text.trim(), instructions: instCtrl.text.trim(), prescribedBy: s.doctorDemoName, dateLabel: s.doctorDemoPatient1Time));
+                cubit.addPrescription(patient.id, DoctorPrescriptionItem(medication: medCtrl.text.trim(), instructions: instCtrl.text.trim(), prescribedBy: s.doctorDemoName, dateLabel: DateFormat('h:mm a · d MMM', s.localeName).format(DateTime.now())));
                 Navigator.of(ctx).pop();
                 AppFeedback.showSuccess(context, s.doctorActionAttributedMsg);
               },
