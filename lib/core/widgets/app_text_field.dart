@@ -18,6 +18,7 @@ class AppTextField extends StatelessWidget {
   final Color? hintColor;
   final Color? textColor;
   final VoidCallback? onTap;
+  final FormFieldValidator<String>? validator;
 
   const AppTextField({
     super.key,
@@ -36,6 +37,7 @@ class AppTextField extends StatelessWidget {
     this.hintColor,
     this.textColor,
     this.onTap,
+    this.validator,
   });
 
   @override
@@ -58,11 +60,12 @@ class AppTextField extends StatelessWidget {
       );
     }
 
-    return TextField(
+    return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
       obscureText: obscureText,
       onTap: onTap,
+      validator: validator,
       style: textTheme.bodyMedium?.copyWith(
         fontSize: fontSize?.sp,
         color: textColor,

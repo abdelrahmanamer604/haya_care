@@ -9,6 +9,7 @@ class LocalUser {
   final String hospital;
   final String experience;
   final bool isAvailable;
+  final bool isApproved;
 
   const LocalUser({
     required this.id,
@@ -21,6 +22,7 @@ class LocalUser {
     this.hospital = '',
     this.experience = '',
     this.isAvailable = false,
+    this.isApproved = false,
   });
 
   String get initials {
@@ -48,6 +50,7 @@ class LocalUser {
     String? hospital,
     String? experience,
     bool? isAvailable,
+    bool? isApproved,
   }) {
     return LocalUser(
       id: id,
@@ -60,6 +63,7 @@ class LocalUser {
       hospital: hospital ?? this.hospital,
       experience: experience ?? this.experience,
       isAvailable: isAvailable ?? this.isAvailable,
+      isApproved: isApproved ?? this.isApproved,
     );
   }
 
@@ -74,6 +78,7 @@ class LocalUser {
         'hospital': hospital,
         'experience': experience,
         'isAvailable': isAvailable,
+        'isApproved': isApproved,
       };
 
   factory LocalUser.fromJson(Map<String, dynamic> json) => LocalUser(
@@ -87,5 +92,6 @@ class LocalUser {
         hospital: json['hospital'] as String? ?? '',
         experience: json['experience'] as String? ?? '',
         isAvailable: json['isAvailable'] as bool? ?? false,
+        isApproved: json['isApproved'] as bool? ?? false,
       );
 }
