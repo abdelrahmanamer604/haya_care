@@ -7,6 +7,7 @@ import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
+import 'package:haya_care/core/widgets/profile_photo_actions.dart';
 import 'package:haya_care/core/widgets/sticky_pull_header_scroll_view.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctors_brand_header.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_cubit.dart';
@@ -87,7 +88,14 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                     name: state.userName,
                     email: state.userEmail,
                     initials: state.userInitials,
+                    avatarPath: state.avatarPath,
                     onEditTap: _cubit.startEditingPersonalInfo,
+                    onAvatarTap: () => openProfilePhotoManager(
+                      context: context,
+                      avatarPath: state.avatarPath,
+                      onPick: _cubit.updateAvatar,
+                      onDelete: _cubit.removeAvatar,
+                    ),
                   ),
                   if (state.isEditingPersonalInfo) ...[
                     SizedBox(height: 12.h),

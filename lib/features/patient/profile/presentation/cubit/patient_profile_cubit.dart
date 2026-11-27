@@ -3,8 +3,10 @@ import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
+import 'package:haya_care/core/services/profile_image_service.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
+import 'package:image_picker/image_picker.dart';
 
 class PatientProfileCubit extends Cubit<PatientProfileState> {
   LocalUser? _currentUser;
@@ -28,6 +30,7 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
       userName: name,
       userEmail: email,
       userInitials: initials,
+      avatarPath: _currentUser?.avatarPath ?? '',
       remindersEnabled: prefs['reminders'] ?? true,
       shareHealthData: prefs['shareHealthData'] ?? false,
       assistantAccess: prefs['assistantAccess'] ?? false,
@@ -93,6 +96,29 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
   Future<void> setAssistantAccess(bool value) async {
     emit(state.copyWith(assistantAccess: value));
     await _savePrefs(assistant: value);
+  }
+
+  Future<PickImageResult> updateAvatar(ImageSource source) async {
+    final uid = _currentUser?.id ?? 'guest';
+    final res = await ProfileImageService.pickAndSave(source: source, userId: uid);
+    if (res.status == PickImageStatus.success && res.path != null) {
+      await ProfileImageService.deleteFile(state.avatarPath);
+      if (_currentUser != null) {
+        _currentUser = _currentUser!.copyWith(avatarPath: res.path);
+        await LocalAuthStore.updateUser(_currentUser!);
+      }
+      if (!isClosed) emit(state.copyWith(avatarPath: res.path));
+    }
+    return res;
+  }
+
+  Future<void> removeAvatar() async {
+    await ProfileImageService.deleteFile(state.avatarPath);
+    if (_currentUser != null) {
+      _currentUser = _currentUser!.copyWith(avatarPath: '');
+      await LocalAuthStore.updateUser(_currentUser!);
+    }
+    if (!isClosed) emit(state.copyWith(avatarPath: ''));
   }
 
   Future<void> loadProfile() async {

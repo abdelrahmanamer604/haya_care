@@ -2,6 +2,7 @@ class PatientProfileState {
   final String userName;
   final String userEmail;
   final String userInitials;
+  final String avatarPath;
   final bool isEditingPersonalInfo;
   final bool remindersEnabled;
   final bool shareHealthData;
@@ -14,6 +15,7 @@ class PatientProfileState {
     this.userName = '',
     this.userEmail = '',
     this.userInitials = '',
+    this.avatarPath = '',
     this.isEditingPersonalInfo = false,
     this.remindersEnabled = true,
     this.shareHealthData = false,
@@ -27,6 +29,7 @@ class PatientProfileState {
     String? userName,
     String? userEmail,
     String? userInitials,
+    String? avatarPath,
     bool? isEditingPersonalInfo,
     bool? remindersEnabled,
     bool? shareHealthData,
@@ -39,6 +42,7 @@ class PatientProfileState {
       userName: userName ?? this.userName,
       userEmail: userEmail ?? this.userEmail,
       userInitials: userInitials ?? this.userInitials,
+      avatarPath: avatarPath ?? this.avatarPath,
       isEditingPersonalInfo: isEditingPersonalInfo ?? this.isEditingPersonalInfo,
       remindersEnabled: remindersEnabled ?? this.remindersEnabled,
       shareHealthData: shareHealthData ?? this.shareHealthData,

@@ -26,14 +26,20 @@ List<String> getVitalContextOptions(S s, VitalCategory category) => switch (cate
     if (systolic.trim().isEmpty || diastolic.trim().isEmpty) return (null, note, s.fieldRequired);
     final sys = double.tryParse(systolic.trim());
     final dia = double.tryParse(diastolic.trim());
-    if (sys == null || dia == null || sys < 60 || sys > 250 || dia < 40 || dia > 150) {
-      return (null, note, s.invalidRangeError);
+    if (sys == null || dia == null) return (null, note, s.invalidNumberError);
+    if (sys < 60 || sys > 250 || dia < 40 || dia > 150) return (null, note, s.invalidRangeError);
+    if (sys <= dia) return (null, note, s.invalidBpOrderError);
+    if (pulse.trim().isNotEmpty) {
+      final p = double.tryParse(pulse.trim());
+      if (p == null) return (null, note, s.invalidNumberError);
+      if (p < 30 || p > 220) return (null, note, s.invalidRangeError);
+      if (note.isEmpty) note = '${s.pulseLabel} ${pulse.trim()}';
     }
-    if (note.isEmpty && pulse.trim().isNotEmpty) note = '${s.pulseLabel} ${pulse.trim()}';
     return ('${systolic.trim()}/${diastolic.trim()}', note, null);
   }
   if (singleValue.trim().isEmpty) return (null, note, s.fieldRequired);
   final val = double.tryParse(singleValue.trim());
+  if (val == null) return (null, note, s.invalidNumberError);
   final (min, max) = switch (category) {
     VitalCategory.bloodSugar => (20.0, 600.0),
     VitalCategory.weight => (20.0, 300.0),
@@ -42,7 +48,7 @@ List<String> getVitalContextOptions(S s, VitalCategory category) => switch (cate
     VitalCategory.temperature => (30.0, 45.0),
     VitalCategory.bloodPressure => (0.0, 300.0),
   };
-  if (val == null || val < min || val > max) return (null, note, s.invalidRangeError);
+  if (val < min || val > max) return (null, note, s.invalidRangeError);
   final options = getVitalContextOptions(s, category);
   if (note.isEmpty && options.isNotEmpty) note = options[contextIndex.clamp(0, options.length - 1)];
   return (singleValue.trim(), note, null);

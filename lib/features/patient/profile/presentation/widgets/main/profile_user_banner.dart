@@ -2,20 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class ProfileUserBanner extends StatelessWidget {
   final String name;
   final String email;
   final String initials;
+  final String avatarPath;
   final VoidCallback? onEditTap;
+  final VoidCallback? onAvatarTap;
 
   const ProfileUserBanner({
     super.key,
     required this.name,
     required this.email,
     required this.initials,
+    this.avatarPath = '',
     this.onEditTap,
+    this.onAvatarTap,
   });
 
   @override
@@ -34,12 +39,14 @@ class ProfileUserBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 58.r,
-            height: 58.r,
-            decoration: BoxDecoration(color: AppColors.onboardingPeach, borderRadius: BorderRadius.circular(16.r)),
-            alignment: Alignment.center,
-            child: Text(initials, style: textTheme.titleLarge?.copyWith(fontSize: 19.sp, fontWeight: FontWeight.bold, color: AppColors.splashBackground)),
+          UserAvatarWidget(
+            avatarPath: avatarPath,
+            initials: initials,
+            size: 58,
+            showEditBadge: true,
+            backgroundColor: AppColors.onboardingPeach,
+            textColor: AppColors.splashBackground,
+            onTap: onAvatarTap,
           ),
           SizedBox(width: 14.w),
           Expanded(
