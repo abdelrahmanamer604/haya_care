@@ -1,8 +1,8 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/utils/local_image_helper.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 Future<void> showProfilePhotoSheet({
@@ -14,7 +14,7 @@ Future<void> showProfilePhotoSheet({
 }) {
   final s = S.of(context)!;
   final colors = context.appColors;
-  final hasPhoto = avatarPath.isNotEmpty && File(avatarPath).existsSync();
+  final hasPhoto = localImageExists(avatarPath);
 
   return showModalBottomSheet<void>(
     context: context,
@@ -78,7 +78,7 @@ void _showFullPhoto(BuildContext context, String path) {
       insetPadding: EdgeInsets.all(16.w),
       child: Stack(
         children: [
-          InteractiveViewer(child: Image.file(File(path), fit: BoxFit.contain)),
+          InteractiveViewer(child: buildLocalImageWidget(path)),
           PositionedDirectional(
             top: 8,
             end: 8,

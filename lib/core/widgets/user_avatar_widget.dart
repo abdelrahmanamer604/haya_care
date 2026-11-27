@@ -1,8 +1,8 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/utils/local_image_helper.dart';
 
 class UserAvatarWidget extends StatelessWidget {
   final String avatarPath;
@@ -27,14 +27,14 @@ class UserAvatarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
-    final hasFile = avatarPath.isNotEmpty && File(avatarPath).existsSync();
+    final provider = buildLocalImageProvider(avatarPath);
     final radius = size.r / 2;
 
     Widget avatar = CircleAvatar(
       radius: radius,
       backgroundColor: backgroundColor ?? colors.navySurface,
-      backgroundImage: hasFile ? FileImage(File(avatarPath)) : null,
-      child: hasFile
+      backgroundImage: provider,
+      child: provider != null
           ? null
           : Text(
               initials,
