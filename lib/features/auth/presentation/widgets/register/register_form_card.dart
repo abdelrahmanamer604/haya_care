@@ -22,6 +22,8 @@ class RegisterFormCard extends StatelessWidget {
   final TextEditingController experienceController;
   final TextEditingController licenseController;
   final TextEditingController hospitalController;
+  final String doctorAvatarPath;
+  final VoidCallback? onPickDoctorAvatar;
 
   const RegisterFormCard({
     super.key,
@@ -37,6 +39,8 @@ class RegisterFormCard extends StatelessWidget {
     required this.experienceController,
     required this.licenseController,
     required this.hospitalController,
+    this.doctorAvatarPath = '',
+    this.onPickDoctorAvatar,
   });
 
   @override
@@ -112,6 +116,8 @@ class RegisterFormCard extends StatelessWidget {
                       experienceController: experienceController,
                       licenseController: licenseController,
                       hospitalController: hospitalController,
+                      avatarPath: doctorAvatarPath,
+                      onPickAvatar: onPickDoctorAvatar,
                     ),
             ),
           ),

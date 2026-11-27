@@ -50,6 +50,7 @@ class LocalAuthStore {
     String hospital = '',
     String experience = '',
     String licenseNumber = '',
+    String avatarPath = '',
   }) async {
     final users = await getAllUsers();
     final normalizedEmail = email.trim().toLowerCase();
@@ -65,6 +66,7 @@ class LocalAuthStore {
       hospital: hospital.trim(),
       experience: experience.trim(),
       licenseNumber: licenseNumber.trim(),
+      avatarPath: avatarPath,
       lastSeenIso: DateTime.now().toIso8601String(),
       isAvailable: false,
     );

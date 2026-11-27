@@ -12,6 +12,8 @@ class RegisterDoctorExtraSection extends StatefulWidget {
   final TextEditingController experienceController;
   final TextEditingController licenseController;
   final TextEditingController hospitalController;
+  final String avatarPath;
+  final VoidCallback? onPickAvatar;
 
   const RegisterDoctorExtraSection({
     super.key,
@@ -19,6 +21,8 @@ class RegisterDoctorExtraSection extends StatefulWidget {
     required this.experienceController,
     required this.licenseController,
     required this.hospitalController,
+    this.avatarPath = '',
+    this.onPickAvatar,
   });
 
   @override
@@ -107,6 +111,13 @@ class _RegisterDoctorExtraSectionState
             controller: widget.hospitalController,
           ),
           SizedBox(height: 14.h),
+          RegisterFileUploadCard(
+            title: s.profilePhotoOptionalLabel,
+            hint: widget.avatarPath.isNotEmpty ? s.photoSelectedHint : s.fileFormatHint,
+            buttonText: s.chooseFile,
+            onTap: widget.onPickAvatar,
+          ),
+          SizedBox(height: 10.h),
           RegisterFileUploadCard(
             title: s.medicalLicenseFile,
             hint: s.fileFormatHint,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/utils/app_validators.dart';
 import 'package:haya_care/features/auth/presentation/widgets/register/register_doctor_extra_section.dart';
 import 'package:haya_care/features/auth/presentation/widgets/register/register_labeled_field.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -14,6 +15,8 @@ class RegisterDoctorFields extends StatelessWidget {
   final TextEditingController experienceController;
   final TextEditingController licenseController;
   final TextEditingController hospitalController;
+  final String avatarPath;
+  final VoidCallback? onPickAvatar;
 
   const RegisterDoctorFields({
     super.key,
@@ -26,6 +29,8 @@ class RegisterDoctorFields extends StatelessWidget {
     required this.experienceController,
     required this.licenseController,
     required this.hospitalController,
+    this.avatarPath = '',
+    this.onPickAvatar,
   });
 
   @override
@@ -39,7 +44,7 @@ class RegisterDoctorFields extends StatelessWidget {
           label: s.fullName,
           hint: s.fullNameNewHint,
           controller: nameController,
-          validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null,
+          validator: (v) => AppValidators.fullName(v, s),
         ),
         SizedBox(height: 12.h),
         Row(
@@ -50,7 +55,7 @@ class RegisterDoctorFields extends StatelessWidget {
                 hint: s.phoneNewHint,
                 controller: phoneController,
                 keyboardType: TextInputType.phone,
-                validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null,
+                validator: (v) => AppValidators.phone(v, s),
               ),
             ),
             SizedBox(width: 10.w),
@@ -60,7 +65,7 @@ class RegisterDoctorFields extends StatelessWidget {
                 hint: s.emailNewHint,
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
-                validator: (v) => (v == null || !v.contains('@')) ? s.fieldRequiredError : null,
+                validator: (v) => AppValidators.email(v, s),
               ),
             ),
           ],
@@ -74,7 +79,7 @@ class RegisterDoctorFields extends StatelessWidget {
                 hint: s.passwordNewHint,
                 controller: passwordController,
                 isPassword: true,
-                validator: (v) => (v == null || v.length < 6) ? s.fieldRequiredError : null,
+                validator: (v) => AppValidators.password(v, s),
               ),
             ),
             SizedBox(width: 10.w),
@@ -84,7 +89,7 @@ class RegisterDoctorFields extends StatelessWidget {
                 hint: s.confirmPasswordNewHint,
                 controller: confirmPasswordController,
                 isPassword: true,
-                validator: (v) => (v == null || v != passwordController.text) ? s.fieldRequiredError : null,
+                validator: (v) => AppValidators.confirmPassword(v, passwordController.text, s),
               ),
             ),
           ],
@@ -95,6 +100,8 @@ class RegisterDoctorFields extends StatelessWidget {
           experienceController: experienceController,
           licenseController: licenseController,
           hospitalController: hospitalController,
+          avatarPath: avatarPath,
+          onPickAvatar: onPickAvatar,
         ),
       ],
     );
