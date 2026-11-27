@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/family_emergency_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/screens/caregiver_patient_summary_screen.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/add_family_member_sheet.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_consent_and_qr.dart';
@@ -24,17 +26,17 @@ class PatientFamilyEmergencyScreen extends StatefulWidget {
 
 class _PatientFamilyEmergencyScreenState
     extends State<PatientFamilyEmergencyScreen> {
-  final FamilyEmergencyController _controller = FamilyEmergencyController();
+  final FamilyEmergencyCubit _cubit = FamilyEmergencyCubit();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _controller.initIfNeeded(S.of(context)!);
+    _cubit.initIfNeeded(S.of(context)!);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -50,9 +52,9 @@ class _PatientFamilyEmergencyScreenState
           bottom: false,
           child: AdaptiveScaffoldWrapper(
             maxContentWidth: 440,
-            child: ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) => SingleChildScrollView(
+            child: BlocBuilder<FamilyEmergencyCubit, FamilyEmergencyState>(
+              bloc: _cubit,
+              builder: (context, state) => SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),
                 child: Column(
@@ -64,59 +66,59 @@ class _PatientFamilyEmergencyScreenState
                     ),
                     SizedBox(height: 18.h),
                     EmergencyMedicalCard(
-                      allergy: _controller.allergy,
-                      contactName: _controller.contactName,
-                      phone: _controller.phone,
-                      onViewFullCard: () => showEmergencyFullCardDialog(context, _controller),
+                      allergy: state.allergy,
+                      contactName: state.contactName,
+                      phone: state.phone,
+                      onViewFullCard: () => showEmergencyFullCardDialog(context, _cubit),
                       onShareTap: () => AppFeedback.showInfo(context, s.comingSoon),
-                      onEditTap: _controller.startEditing,
+                      onEditTap: _cubit.startEditing,
                     ),
                     SizedBox(height: 14.h),
                     EmergencyConsentCard(
-                      consentEnabled: _controller.consentEnabled,
-                      onChanged: _controller.setConsent,
+                      consentEnabled: state.consentEnabled,
+                      onChanged: _cubit.setConsent,
                     ),
                     SizedBox(height: 14.h),
                     EmergencyQrBanner(
-                      secretToken: _controller.secretToken,
-                      onEnlargeTap: () => showEmergencyFullCardDialog(context, _controller),
+                      secretToken: state.secretToken,
+                      onEnlargeTap: () => showEmergencyFullCardDialog(context, _cubit),
                       onRegenerateTap: () {
-                        _controller.regenerateSecretLink();
+                        _cubit.regenerateSecretLink();
                         AppFeedback.showSuccess(context, s.linkRegeneratedSuccess);
                       },
                     ),
                     SizedBox(height: 20.h),
                     EmergencyInfoSection(
-                      controller: _controller,
+                      cubit: _cubit,
                       onSaved: () => AppFeedback.showSuccess(context, s.emergencyUpdatedSuccess),
                     ),
                     SizedBox(height: 20.h),
                     FamilyMembersSection(
-                      members: _controller.members,
-                      onAddTap: () => showAddFamilyMemberSheet(context, _controller),
+                      members: state.members,
+                      onAddTap: () => showAddFamilyMemberSheet(context, _cubit),
                       onEndLink: (i) {
-                        _controller.removeFamilyMember(i);
+                        _cubit.removeFamilyMember(i);
                         AppFeedback.showInfo(context, s.linkEndedSuccess);
                       },
                     ),
                     SizedBox(height: 20.h),
                     MonitoredPeopleSection(
-                      people: _controller.monitoredPeople,
+                      people: state.monitoredPeople,
                       onAccept: (i) {
-                        _controller.acceptMonitoredInvite(i);
+                        _cubit.acceptMonitoredInvite(i);
                         AppFeedback.showSuccess(context, s.inviteAcceptedSuccess);
                       },
                       onDeclineOrEnd: (i) {
-                        final wasPending = _controller.monitoredPeople[i].isPending;
-                        _controller.removeMonitoredPerson(i);
+                        final wasPending = state.monitoredPeople[i].isPending;
+                        _cubit.removeMonitoredPerson(i);
                         AppFeedback.showInfo(context, wasPending ? s.inviteDeclinedInfo : s.linkEndedSuccess);
                       },
                       onViewSummary: (i) async {
                         final ended = await Navigator.of(context).push<bool>(
-                          MaterialPageRoute(builder: (_) => CaregiverPatientSummaryScreen(patient: _controller.monitoredPeople[i])),
+                          MaterialPageRoute(builder: (_) => CaregiverPatientSummaryScreen(patient: state.monitoredPeople[i])),
                         );
                         if (ended == true && context.mounted) {
-                          _controller.removeMonitoredPerson(i);
+                          _cubit.removeMonitoredPerson(i);
                           AppFeedback.showInfo(context, s.linkEndedSuccess);
                         }
                       },

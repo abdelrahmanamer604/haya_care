@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
-import 'package:haya_care/features/patient/doctors/data/doctor_chat_demo_data.dart';
 import 'package:haya_care/features/patient/doctors/data/models/chat_message_model.dart';
 import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
-import 'package:haya_care/features/patient/doctors/presentation/controllers/doctor_chat_controller.dart';
+import 'package:haya_care/features/patient/doctors/presentation/cubit/doctor_chat_cubit.dart';
+import 'package:haya_care/features/patient/doctors/presentation/cubit/doctor_chat_state.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_bubble.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_header.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_input_bar.dart';
@@ -22,15 +23,21 @@ class DoctorChatScreen extends StatefulWidget {
 }
 
 class _DoctorChatScreenState extends State<DoctorChatScreen> {
-  final DoctorChatController _controller = DoctorChatController();
+  final DoctorChatCubit _cubit = DoctorChatCubit();
   final TextEditingController _textController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit.loadMessages(widget.doctor.id);
+  }
 
   @override
   void dispose() {
     _textController.dispose();
     _scrollController.dispose();
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -49,13 +56,13 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
   void _handleSend(S s) {
     final text = _textController.text.trim();
     if (text.isEmpty) return;
-    _controller.sendTextMessage(text, s.chatJustNow);
+    _cubit.sendTextMessage(text, s.chatJustNow);
     _textController.clear();
     _scrollToBottom();
   }
 
   void _handleAttachVital(S s) {
-    _controller.sendVitalCard(
+    _cubit.sendVitalCard(
       title: s.bloodPressure,
       value: s.chatReadingValue,
       status: s.normalStatus,
@@ -70,7 +77,6 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
     final theme = context.theme;
     final colors = context.appColors;
     final textTheme = context.textTheme;
-    _controller.initIfNeeded(getDemoDoctorChatMessages(s));
 
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -85,10 +91,10 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
             Expanded(
               child: AdaptiveScaffoldWrapper(
                 maxContentWidth: 440,
-                child: ListenableBuilder(
-                  listenable: _controller,
-                  builder: (context, _) {
-                    final messages = _controller.messages;
+                child: BlocBuilder<DoctorChatCubit, DoctorChatState>(
+                  bloc: _cubit,
+                  builder: (context, state) {
+                    final messages = state.messages;
                     return ListView.separated(
                       controller: _scrollController,
                       physics: const BouncingScrollPhysics(),

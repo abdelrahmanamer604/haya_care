@@ -1,34 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/add_medication_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
-enum MealTimingOption {
-  beforeBreakfast,
-  afterBreakfast,
-  beforeLunch,
-  afterLunch,
-  beforeDinner,
-  afterDinner,
-}
+class AddMedicationCubit extends Cubit<AddMedicationState> {
+  AddMedicationCubit() : super(const AddMedicationState());
 
-class AddMedicationController extends ChangeNotifier {
-  TimeOfDay? selectedTime;
-  MealTimingOption? selectedMeal;
-  bool reminderEnabled = true;
-
-  void setTime(TimeOfDay time) {
-    selectedTime = time;
-    notifyListeners();
-  }
+  void setTime(TimeOfDay time) => emit(state.copyWith(selectedTime: time));
 
   void toggleMeal(MealTimingOption option) {
-    selectedMeal = selectedMeal == option ? null : option;
-    notifyListeners();
+    if (state.selectedMeal == option) {
+      emit(state.copyWith(clearMeal: true));
+    } else {
+      emit(state.copyWith(selectedMeal: option));
+    }
   }
 
-  void setReminder(bool value) {
-    reminderEnabled = value;
-    notifyListeners();
-  }
+  void setReminder(bool value) => emit(state.copyWith(reminderEnabled: value));
 
   bool validate(String name, String dosage) =>
       name.trim().isNotEmpty && dosage.trim().isNotEmpty;
@@ -49,7 +37,7 @@ class AddMedicationController extends ChangeNotifier {
   }) {
     final parts = <String>[
       if (formattedTime != null && formattedTime.isNotEmpty) formattedTime,
-      if (selectedMeal != null) mealLabels(s)[selectedMeal]!,
+      if (state.selectedMeal != null) mealLabels(s)[state.selectedMeal]!,
       frequency,
     ];
     return parts.join(' · ');

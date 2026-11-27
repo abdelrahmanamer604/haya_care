@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/add_medication_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/add_medication_state.dart';
 
 class AddMedicationMealChips extends StatelessWidget {
   final String label;

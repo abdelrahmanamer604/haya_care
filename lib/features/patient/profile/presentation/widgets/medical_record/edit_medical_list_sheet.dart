@@ -1,37 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_button.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/medical_record_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/medical_record_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/medical_record_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 Future<void> showEditMedicalListSheet(
   BuildContext context, {
   required String title,
   required MedicalRecordCategory category,
-  required MedicalRecordController controller,
+  required MedicalRecordCubit cubit,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: AppColors.transparent,
-    builder: (_) => EditMedicalListSheet(title: title, category: category, controller: controller),
+    builder: (_) => EditMedicalListSheet(title: title, category: category, cubit: cubit),
   );
 }
 
 class EditMedicalListSheet extends StatefulWidget {
   final String title;
   final MedicalRecordCategory category;
-  final MedicalRecordController controller;
+  final MedicalRecordCubit cubit;
 
   const EditMedicalListSheet({
     super.key,
     required this.title,
     required this.category,
-    required this.controller,
+    required this.cubit,
   });
 
   @override
@@ -50,7 +52,7 @@ class _EditMedicalListSheetState extends State<EditMedicalListSheet> {
   void _addItem() {
     if (_inputController.text.trim().isEmpty) return;
     HapticFeedback.selectionClick();
-    widget.controller.addItem(widget.category, _inputController.text);
+    widget.cubit.addItem(widget.category, _inputController.text);
     _inputController.clear();
   }
 
@@ -69,10 +71,10 @@ class _EditMedicalListSheetState extends State<EditMedicalListSheet> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
         ),
         padding: EdgeInsets.fromLTRB(22.w, 12.h, 22.w, 24.h + bottomInset),
-        child: ListenableBuilder(
-          listenable: widget.controller,
-          builder: (context, _) {
-            final items = widget.controller.itemsFor(widget.category);
+        child: BlocBuilder<MedicalRecordCubit, MedicalRecordState>(
+          bloc: widget.cubit,
+          builder: (context, state) {
+            final items = state.itemsFor(widget.category);
             return SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -123,7 +125,7 @@ class _EditMedicalListSheetState extends State<EditMedicalListSheet> {
                       decoration: BoxDecoration(color: colors.cardBackground, borderRadius: BorderRadius.circular(12.r), border: Border.all(color: colors.borderColor.withValues(alpha: 0.6))),
                       child: Row(children: [
                         Expanded(child: Text(items[i], style: textTheme.bodySmall?.copyWith(fontSize: 13.sp, color: colors.brandNavy))),
-                        InkWell(onTap: () => widget.controller.removeItem(widget.category, i), child: Icon(Icons.close_rounded, size: 18.sp, color: AppColors.heartRateRed)),
+                        InkWell(onTap: () => widget.cubit.removeItem(widget.category, i), child: Icon(Icons.close_rounded, size: 18.sp, color: AppColors.heartRateRed)),
                       ]),
                     )),
                   SizedBox(height: 12.h),

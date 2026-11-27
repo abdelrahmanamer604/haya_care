@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
@@ -6,15 +7,16 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_button.dart';
 import 'package:haya_care/core/widgets/app_delete_outline_button.dart';
 import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/add_medication_controller.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/profile_sub_controllers.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/add_medication_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/add_medication_state.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_medications_cubit.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medications/add_medication_fields.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medications/add_medication_meal_chips.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 Future<void> showAddMedicationBottomSheet(
   BuildContext context,
-  PatientMedicationsController medicationsController, {
+  PatientMedicationsCubit medicationsCubit, {
   MedicationDoseModel? existingDose,
 }) {
   return showModalBottomSheet<void>(
@@ -22,19 +24,19 @@ Future<void> showAddMedicationBottomSheet(
     isScrollControlled: true,
     backgroundColor: AppColors.transparent,
     builder: (_) => AddMedicationBottomSheet(
-      medicationsController: medicationsController,
+      medicationsCubit: medicationsCubit,
       existingDose: existingDose,
     ),
   );
 }
 
 class AddMedicationBottomSheet extends StatefulWidget {
-  final PatientMedicationsController medicationsController;
+  final PatientMedicationsCubit medicationsCubit;
   final MedicationDoseModel? existingDose;
 
   const AddMedicationBottomSheet({
     super.key,
-    required this.medicationsController,
+    required this.medicationsCubit,
     this.existingDose,
   });
 
@@ -45,7 +47,7 @@ class AddMedicationBottomSheet extends StatefulWidget {
 
 class _AddMedicationBottomSheetState extends State<AddMedicationBottomSheet> {
   final _formKey = GlobalKey<FormState>();
-  final AddMedicationController _formController = AddMedicationController();
+  final AddMedicationCubit _formCubit = AddMedicationCubit();
   late final TextEditingController _nameController;
   late final TextEditingController _dosageController;
   late final TextEditingController _frequencyController;
@@ -64,7 +66,7 @@ class _AddMedicationBottomSheetState extends State<AddMedicationBottomSheet> {
 
   @override
   void dispose() {
-    _formController.dispose();
+    _formCubit.close();
     _nameController.dispose();
     _dosageController.dispose();
     _frequencyController.dispose();
@@ -72,20 +74,20 @@ class _AddMedicationBottomSheetState extends State<AddMedicationBottomSheet> {
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(context: context, initialTime: _formController.selectedTime ?? TimeOfDay.now());
-    if (picked != null) _formController.setTime(picked);
+    final picked = await showTimePicker(context: context, initialTime: _formCubit.state.selectedTime ?? TimeOfDay.now());
+    if (picked != null) _formCubit.setTime(picked);
   }
 
   void _save(S s) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final freq = _frequencyController.text.trim().isEmpty ? s.frequencyHint : _frequencyController.text.trim();
-    final schedule = _formController.buildSchedule(s: s, frequency: freq, formattedTime: _formController.selectedTime?.format(context));
+    final schedule = _formCubit.buildSchedule(s: s, frequency: freq, formattedTime: _formCubit.state.selectedTime?.format(context));
     if (_isEditing) {
-      widget.medicationsController.updateMedication(id: widget.existingDose!.id, name: _nameController.text, dosage: _dosageController.text.trim(), frequency: freq, schedule: schedule);
+      widget.medicationsCubit.updateMedication(id: widget.existingDose!.id, name: _nameController.text, dosage: _dosageController.text.trim(), frequency: freq, schedule: schedule);
       context.pop();
       AppFeedback.showSuccess(context, s.medicationUpdatedSuccess);
     } else {
-      widget.medicationsController.addMedication(name: _nameController.text, dosage: _dosageController.text.trim(), frequency: freq, schedule: schedule);
+      widget.medicationsCubit.addMedication(name: _nameController.text, dosage: _dosageController.text.trim(), frequency: freq, schedule: schedule);
       context.pop();
       AppFeedback.showSuccess(context, s.medicationAddedSuccess);
     }
@@ -103,9 +105,9 @@ class _AddMedicationBottomSheetState extends State<AddMedicationBottomSheet> {
       child: Container(
         decoration: BoxDecoration(color: context.theme.scaffoldBackgroundColor, borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
         padding: EdgeInsets.fromLTRB(22.w, 12.h, 22.w, 24.h + bottomInset),
-        child: ListenableBuilder(
-          listenable: _formController,
-          builder: (context, _) => SingleChildScrollView(
+        child: BlocBuilder<AddMedicationCubit, AddMedicationState>(
+          bloc: _formCubit,
+          builder: (context, state) => SingleChildScrollView(
             child: Form(
               key: _formKey,
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -123,16 +125,16 @@ class _AddMedicationBottomSheetState extends State<AddMedicationBottomSheet> {
                   Expanded(child: AddMedicationField(label: s.frequencyLabel, hint: s.frequencyHint, controller: _frequencyController, textInputAction: TextInputAction.done)),
                 ]),
                 SizedBox(height: 14.h),
-                AddMedicationTimeField(label: s.doseTimeLabel, displayValue: _formController.selectedTime?.format(context) ?? s.doseTimeHint, hasValue: _formController.selectedTime != null, onTap: _pickTime),
+                AddMedicationTimeField(label: s.doseTimeLabel, displayValue: state.selectedTime?.format(context) ?? s.doseTimeHint, hasValue: state.selectedTime != null, onTap: _pickTime),
                 SizedBox(height: 14.h),
-                AddMedicationMealChips(label: s.mealTimingLabel, options: _formController.mealLabels(s), selected: _formController.selectedMeal, onSelected: _formController.toggleMeal),
+                AddMedicationMealChips(label: s.mealTimingLabel, options: _formCubit.mealLabels(s), selected: state.selectedMeal, onSelected: _formCubit.toggleMeal),
                 SizedBox(height: 12.h),
-                AddMedicationReminderRow(title: s.doseReminderTitle, subtitle: s.doseReminderSubtitle, value: _formController.reminderEnabled, onChanged: _formController.setReminder),
+                AddMedicationReminderRow(title: s.doseReminderTitle, subtitle: s.doseReminderSubtitle, value: state.reminderEnabled, onChanged: _formCubit.setReminder),
                 SizedBox(height: 16.h),
                 AppButton(text: _isEditing ? s.updateButton : s.saveMedicationButton, leadingIcon: Icons.check_rounded, onPressed: () => _save(s)),
                 if (_isEditing) ...[
                   SizedBox(height: 10.h),
-                  AppDeleteOutlineButton(label: s.deleteButton, borderRadius: 14, onPressed: () { widget.medicationsController.deleteMedication(widget.existingDose!.id); context.pop(); AppFeedback.showSuccess(context, s.medicationDeletedSuccess); }),
+                  AppDeleteOutlineButton(label: s.deleteButton, borderRadius: 14, onPressed: () { widget.medicationsCubit.deleteMedication(widget.existingDose!.id); context.pop(); AppFeedback.showSuccess(context, s.medicationDeletedSuccess); }),
                 ],
               ]),
             ),

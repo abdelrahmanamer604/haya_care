@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -6,7 +7,8 @@ import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/features/patient/doctors/data/doctors_demo_data.dart';
 import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/profile_sub_controllers.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_messages_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_messages_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/messages/message_thread_tile.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/shared/profile_sub_header.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -19,13 +21,13 @@ class PatientMessagesScreen extends StatefulWidget {
 }
 
 class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
-  final PatientMessagesController _controller = PatientMessagesController();
+  final PatientMessagesCubit _cubit = PatientMessagesCubit();
   final TextEditingController _searchController = TextEditingController();
 
   @override
   void dispose() {
     _searchController.dispose();
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -45,10 +47,10 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
           bottom: false,
           child: AdaptiveScaffoldWrapper(
             maxContentWidth: 440,
-            child: ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) {
-                final threads = _controller.filterThreads(allThreads);
+            child: BlocBuilder<PatientMessagesCubit, PatientMessagesState>(
+              bloc: _cubit,
+              builder: (context, state) {
+                final threads = _cubit.filterThreads(allThreads);
                 return SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),
@@ -59,17 +61,17 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
                       SizedBox(height: 18.h),
                       TextField(
                         controller: _searchController,
-                        onChanged: _controller.setSearchQuery,
+                        onChanged: _cubit.setSearchQuery,
                         style: textTheme.bodyMedium?.copyWith(fontSize: 13.sp),
                         decoration: InputDecoration(
                           hintText: s.searchConversationsHint,
                           prefixIcon: Icon(Icons.mail_outline_rounded, size: 19.sp, color: colors.secondaryText),
-                          suffixIcon: _controller.searchQuery.isNotEmpty
+                          suffixIcon: state.searchQuery.isNotEmpty
                               ? IconButton(
                                   icon: Icon(Icons.close_rounded, size: 18.sp, color: colors.secondaryText),
                                   onPressed: () {
                                     _searchController.clear();
-                                    _controller.clearSearch();
+                                    _cubit.clearSearch();
                                   },
                                 )
                               : null,
@@ -89,7 +91,7 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
                           actionLabel: s.resetSearchAction,
                           onAction: () {
                             _searchController.clear();
-                            _controller.clearSearch();
+                            _cubit.clearSearch();
                           },
                         )
                       else

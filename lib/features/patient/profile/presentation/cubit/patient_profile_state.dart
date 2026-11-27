@@ -1,0 +1,51 @@
+class PatientProfileState {
+  final String userName;
+  final String userEmail;
+  final String userInitials;
+  final bool isEditingPersonalInfo;
+  final bool remindersEnabled;
+  final bool shareHealthData;
+  final bool assistantAccess;
+  final bool isLoading;
+  final String? errorMessage;
+  final bool initialized;
+
+  const PatientProfileState({
+    this.userName = '',
+    this.userEmail = '',
+    this.userInitials = '',
+    this.isEditingPersonalInfo = false,
+    this.remindersEnabled = true,
+    this.shareHealthData = false,
+    this.assistantAccess = false,
+    this.isLoading = false,
+    this.errorMessage,
+    this.initialized = false,
+  });
+
+  PatientProfileState copyWith({
+    String? userName,
+    String? userEmail,
+    String? userInitials,
+    bool? isEditingPersonalInfo,
+    bool? remindersEnabled,
+    bool? shareHealthData,
+    bool? assistantAccess,
+    bool? isLoading,
+    String? errorMessage,
+    bool? initialized,
+  }) {
+    return PatientProfileState(
+      userName: userName ?? this.userName,
+      userEmail: userEmail ?? this.userEmail,
+      userInitials: userInitials ?? this.userInitials,
+      isEditingPersonalInfo: isEditingPersonalInfo ?? this.isEditingPersonalInfo,
+      remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+      shareHealthData: shareHealthData ?? this.shareHealthData,
+      assistantAccess: assistantAccess ?? this.assistantAccess,
+      isLoading: isLoading ?? this.isLoading,
+      errorMessage: errorMessage,
+      initialized: initialized ?? this.initialized,
+    );
+  }
+}

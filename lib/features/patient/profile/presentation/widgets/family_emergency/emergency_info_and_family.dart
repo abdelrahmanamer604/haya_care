@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/family_emergency_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_edit_info_card.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class EmergencyInfoSection extends StatelessWidget {
-  final FamilyEmergencyController controller;
+  final FamilyEmergencyCubit cubit;
   final VoidCallback onSaved;
 
-  const EmergencyInfoSection({super.key, required this.controller, required this.onSaved});
+  const EmergencyInfoSection({super.key, required this.cubit, required this.onSaved});
 
   @override
   Widget build(BuildContext context) {
@@ -18,24 +19,25 @@ class EmergencyInfoSection extends StatelessWidget {
     final colors = context.appColors;
     final textTheme = context.textTheme;
     final divider = Divider(height: 1, color: colors.borderColor.withValues(alpha: 0.5));
+    final state = cubit.state;
 
     return Column(
       children: [
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text(s.emergencyInfoSectionTitle, style: textTheme.titleMedium?.copyWith(fontSize: 16.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
-          if (!controller.isEditingInfo)
-            GestureDetector(onTap: controller.startEditing, child: Text(s.editAction, style: textTheme.labelMedium?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge))),
+          if (!state.isEditingInfo)
+            GestureDetector(onTap: cubit.startEditing, child: Text(s.editAction, style: textTheme.labelMedium?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge))),
         ]),
         SizedBox(height: 10.h),
-        if (controller.isEditingInfo)
+        if (state.isEditingInfo)
           EmergencyEditInfoCard(
-            initialName: controller.contactName,
-            initialRelation: controller.relationship,
-            initialPhone: controller.phone,
-            initialAllergy: controller.allergy,
-            onCancel: controller.cancelEditing,
+            initialName: state.contactName,
+            initialRelation: state.relationship,
+            initialPhone: state.phone,
+            initialAllergy: state.allergy,
+            onCancel: cubit.cancelEditing,
             onSave: (name, rel, phone, allergy) {
-              controller.saveEmergencyInfo(name: name, relation: rel, phoneNumber: phone, allergyText: allergy);
+              cubit.saveEmergencyInfo(name: name, relation: rel, phoneNumber: phone, allergyText: allergy);
               onSaved();
             },
           )
@@ -44,11 +46,11 @@ class EmergencyInfoSection extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
             decoration: BoxDecoration(color: colors.cardBackground, borderRadius: BorderRadius.circular(18.r), boxShadow: const [BoxShadow(color: AppColors.shadowColor, blurRadius: 10, offset: Offset(0, 3))]),
             child: Column(children: [
-              _InfoLine(label: s.contactPersonLabel, value: controller.contactName),
+              _InfoLine(label: s.contactPersonLabel, value: state.contactName),
               divider,
-              _InfoLine(label: s.relationshipLabel, value: controller.relationship),
+              _InfoLine(label: s.relationshipLabel, value: state.relationship),
               divider,
-              _InfoLine(label: s.phoneLabel, value: controller.phone, isLtr: true),
+              _InfoLine(label: s.phoneLabel, value: state.phone, isLtr: true),
             ]),
           ),
       ],

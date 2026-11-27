@@ -5,11 +5,13 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class HomeWelcomeBanner extends StatelessWidget {
+  final String? userName;
   final int healthScore;
   final int streakDays;
 
   const HomeWelcomeBanner({
     super.key,
+    this.userName,
     this.healthScore = 92,
     this.streakDays = 7,
   });
@@ -52,7 +54,11 @@ class HomeWelcomeBanner extends StatelessWidget {
                 Text(s.goodMorning, style: textTheme.bodySmall?.copyWith(fontSize: 12.sp, color: AppColors.splashSubtitleText)),
                 SizedBox(height: 4.h),
                 Text(
-                  s.welcomeUser(s.defaultUserName.split(' ').first),
+                  s.welcomeUser(
+                    (userName != null && userName!.trim().isNotEmpty)
+                        ? userName!.trim().split(' ').first
+                        : s.defaultUserName.split(' ').first,
+                  ),
                   style: textTheme.headlineMedium?.copyWith(fontSize: 24.sp, fontWeight: FontWeight.bold, color: AppColors.white, height: 1.2),
                 ),
                 SizedBox(height: 6.h),

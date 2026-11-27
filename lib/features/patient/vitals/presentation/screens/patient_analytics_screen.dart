@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/tap_scale_widget.dart';
-import 'package:haya_care/features/patient/vitals/presentation/controllers/patient_analytics_controller.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_cubit.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_state.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/analytics/analytics_metric_cards_list.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/analytics/analytics_period_tabs.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/analytics/analytics_reading_log.dart';
@@ -18,11 +20,11 @@ class PatientAnalyticsScreen extends StatefulWidget {
 }
 
 class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
-  final PatientAnalyticsController _controller = PatientAnalyticsController();
+  final PatientAnalyticsCubit _cubit = PatientAnalyticsCubit();
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -34,10 +36,10 @@ class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
     final colors = context.appColors;
     final xLabels = [s.sat, s.mon, s.wed, s.fri];
 
-    return ListenableBuilder(
-      listenable: _controller,
-      builder: (context, _) {
-        final shift = switch (_controller.selectedPeriod) {
+    return BlocBuilder<PatientAnalyticsCubit, PatientAnalyticsState>(
+      bloc: _cubit,
+      builder: (context, state) {
+        final shift = switch (state.selectedPeriod) {
           AnalyticsPeriod.daily => -4.0,
           AnalyticsPeriod.weekly => 0.0,
           AnalyticsPeriod.monthly => 5.0,
@@ -98,8 +100,8 @@ class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
                     ),
                     SizedBox(height: 16.h),
                     AnalyticsPeriodTabs(
-                      selectedPeriod: _controller.selectedPeriod,
-                      onSelected: _controller.selectPeriod,
+                      selectedPeriod: state.selectedPeriod,
+                      onSelected: _cubit.selectPeriod,
                     ),
                     SizedBox(height: 18.h),
                     AnalyticsMetricCardsList(shift: shift, xLabels: xLabels),

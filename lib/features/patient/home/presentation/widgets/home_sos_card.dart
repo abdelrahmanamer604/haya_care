@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/tap_scale_widget.dart';
-import 'package:haya_care/features/patient/home/presentation/controllers/home_sos_controller.dart';
+import 'package:haya_care/features/patient/home/presentation/cubit/home_sos_cubit.dart';
+import 'package:haya_care/features/patient/home/presentation/cubit/home_sos_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class HomeSosCard extends StatefulWidget {
@@ -16,16 +18,16 @@ class HomeSosCard extends StatefulWidget {
 }
 
 class _HomeSosCardState extends State<HomeSosCard> {
-  final HomeSosController _controller = HomeSosController();
+  final HomeSosCubit _cubit = HomeSosCubit();
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
   Future<void> _onTapSos(S s) async {
-    if (_controller.isCoolingDown) return;
+    if (_cubit.state.isCoolingDown) return;
     HapticFeedback.heavyImpact();
     final confirmed = await AppFeedback.showConfirmDialog(
       context,
@@ -36,7 +38,7 @@ class _HomeSosCardState extends State<HomeSosCard> {
       confirmColor: AppColors.heartRateRed,
     );
     if (!confirmed || !mounted) return;
-    _controller.triggerSos();
+    _cubit.triggerSos();
     AppFeedback.showError(context, s.sosSentSuccess);
   }
 
@@ -46,10 +48,10 @@ class _HomeSosCardState extends State<HomeSosCard> {
     final colors = context.appColors;
     final textTheme = context.textTheme;
 
-    return ListenableBuilder(
-      listenable: _controller,
-      builder: (context, _) {
-        final cooling = _controller.isCoolingDown;
+    return BlocBuilder<HomeSosCubit, HomeSosState>(
+      bloc: _cubit,
+      builder: (context, state) {
+        final cooling = state.isCoolingDown;
         return Container(
           padding: EdgeInsets.all(14.r),
           decoration: BoxDecoration(
@@ -93,7 +95,7 @@ class _HomeSosCardState extends State<HomeSosCard> {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
-                    cooling ? s.sosCooldownLabel(_controller.cooldownSeconds) : s.sosButton,
+                    cooling ? s.sosCooldownLabel(state.cooldownSeconds) : s.sosButton,
                     style: textTheme.labelSmall?.copyWith(
                       fontSize: 11.5.sp,
                       fontWeight: FontWeight.bold,

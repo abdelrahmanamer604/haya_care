@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
@@ -7,7 +8,8 @@ import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/app_button.dart';
 import 'package:haya_care/core/widgets/sticky_pull_header_scroll_view.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
-import 'package:haya_care/features/patient/vitals/presentation/controllers/patient_vitals_controller.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_cubit.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_state.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/add_reading/add_vital_reading_sheet.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/main/vitals_date_dropdown.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/main/vitals_header.dart';
@@ -16,28 +18,28 @@ import 'package:haya_care/features/patient/vitals/presentation/widgets/main/vita
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class PatientVitalsScreen extends StatefulWidget {
-  final PatientVitalsController? controller;
+  final PatientVitalsCubit? cubit;
 
-  const PatientVitalsScreen({super.key, this.controller});
+  const PatientVitalsScreen({super.key, this.cubit});
 
   @override
   State<PatientVitalsScreen> createState() => _PatientVitalsScreenState();
 }
 
 class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
-  late final PatientVitalsController _controller;
-  late final bool _ownsController;
+  late final PatientVitalsCubit _cubit;
+  late final bool _ownsCubit;
 
   @override
   void initState() {
     super.initState();
-    _ownsController = widget.controller == null;
-    _controller = widget.controller ?? PatientVitalsController();
+    _ownsCubit = widget.cubit == null;
+    _cubit = widget.cubit ?? PatientVitalsCubit();
   }
 
   @override
   void dispose() {
-    if (_ownsController) _controller.dispose();
+    if (_ownsCubit) _cubit.close();
     super.dispose();
   }
 
@@ -48,18 +50,18 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
       backgroundColor: context.appColors.cardBackground,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24.r))),
       builder: (_) => AddVitalReadingSheet(
-        category: _controller.selectedCategory,
+        category: _cubit.state.selectedCategory,
         initialReading: initialReading,
         onSave: (value, note) {
           if (initialReading != null) {
-            _controller.updateReading(original: initialReading, value: value, note: note);
+            _cubit.updateReading(original: initialReading, value: value, note: note);
           } else {
-            _controller.addReading(s: s, value: value, note: note);
+            _cubit.addReading(s: s, value: value, note: note);
           }
         },
         onDelete: initialReading != null
             ? () {
-                _controller.deleteReading(initialReading.id);
+                _cubit.deleteReading(initialReading.id);
                 Navigator.of(context).pop();
                 AppFeedback.showSuccess(context, s.readingDeletedSuccess);
               }
@@ -74,10 +76,10 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
     final textTheme = context.textTheme;
     final colors = context.appColors;
 
-    return ListenableBuilder(
-      listenable: _controller,
-      builder: (context, _) {
-        final readings = _controller.filteredReadings(s);
+    return BlocBuilder<PatientVitalsCubit, PatientVitalsState>(
+      bloc: _cubit,
+      builder: (context, state) {
+        final readings = _cubit.filteredReadings(s);
         return Scaffold(
           backgroundColor: context.theme.scaffoldBackgroundColor,
           body: SafeArea(
@@ -95,20 +97,20 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
                   SizedBox(height: 2.h),
                   Text(s.readingsHistorySubtitle, style: textTheme.bodySmall?.copyWith(fontSize: 12.5.sp, color: colors.secondaryText)),
                   SizedBox(height: 16.h),
-                  VitalsTabBar(selectedCategory: _controller.selectedCategory, onChanged: _controller.selectCategory),
+                  VitalsTabBar(selectedCategory: state.selectedCategory, onChanged: _cubit.selectCategory),
                   SizedBox(height: 14.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(s.readingsCount(readings.length), style: textTheme.labelSmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText)),
-                      VitalsDateDropdown(selectedFilter: _controller.selectedFilter, onChanged: _controller.selectFilter),
+                      VitalsDateDropdown(selectedFilter: state.selectedFilter, onChanged: _cubit.selectFilter),
                     ],
                   ),
                   SizedBox(height: 12.h),
                   VitalsReadingsList(
                     readings: readings,
-                    category: _controller.selectedCategory,
-                    filter: _controller.selectedFilter,
+                    category: state.selectedCategory,
+                    filter: state.selectedFilter,
                     onReadingTap: (r) => _openAddReadingSheet(s, initialReading: r),
                   ),
                   SizedBox(height: 18.h),

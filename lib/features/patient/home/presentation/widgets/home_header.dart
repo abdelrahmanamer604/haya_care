@@ -5,12 +5,14 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class HomeHeader extends StatelessWidget {
+  final String? userInitials;
   final VoidCallback? onMessagesTap;
   final VoidCallback? onNotificationTap;
   final VoidCallback? onProfileTap;
 
   const HomeHeader({
     super.key,
+    this.userInitials,
     this.onMessagesTap,
     this.onNotificationTap,
     this.onProfileTap,
@@ -57,7 +59,10 @@ class HomeHeader extends StatelessWidget {
                   height: 38.r,
                   decoration: BoxDecoration(color: colors.orangeSurface, shape: BoxShape.circle),
                   alignment: Alignment.center,
-                  child: Text(s.defaultUserInitials, style: textTheme.labelMedium?.copyWith(fontSize: 12.5.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge)),
+                  child: Text(
+                    (userInitials != null && userInitials!.isNotEmpty) ? userInitials! : s.defaultUserInitials,
+                    style: textTheme.labelMedium?.copyWith(fontSize: 12.5.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge),
+                  ),
                 ),
               ),
             ],

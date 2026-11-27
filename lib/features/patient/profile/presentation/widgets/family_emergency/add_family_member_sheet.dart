@@ -4,22 +4,22 @@ import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_button.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/family_emergency_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_cubit.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medications/add_medication_fields.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
-Future<void> showAddFamilyMemberSheet(BuildContext context, FamilyEmergencyController controller) {
+Future<void> showAddFamilyMemberSheet(BuildContext context, FamilyEmergencyCubit cubit) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: AppColors.transparent,
-    builder: (_) => AddFamilyMemberSheet(controller: controller),
+    builder: (_) => AddFamilyMemberSheet(cubit: cubit),
   );
 }
 
 class AddFamilyMemberSheet extends StatefulWidget {
-  final FamilyEmergencyController controller;
-  const AddFamilyMemberSheet({super.key, required this.controller});
+  final FamilyEmergencyCubit cubit;
+  const AddFamilyMemberSheet({super.key, required this.cubit});
 
   @override
   State<AddFamilyMemberSheet> createState() => _AddFamilyMemberSheetState();
@@ -41,7 +41,7 @@ class _AddFamilyMemberSheetState extends State<AddFamilyMemberSheet> {
 
   void _save(S s) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    widget.controller.addFamilyMember(
+    widget.cubit.addFamilyMember(
       name: _nameController.text,
       relation: _relationController.text,
       email: _emailController.text,

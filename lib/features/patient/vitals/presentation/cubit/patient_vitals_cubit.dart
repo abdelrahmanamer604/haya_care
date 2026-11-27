@@ -1,0 +1,152 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_patient_data_store.dart';
+import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_state.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
+
+class PatientVitalsCubit extends Cubit<PatientVitalsState> {
+  final List<VitalReadingModel> _readings = [];
+  String _uid = 'guest';
+  bool _loaded = false;
+
+  PatientVitalsCubit() : super(const PatientVitalsState()) {
+    _loadInitial();
+  }
+
+  Future<void> _loadInitial() async {
+    final user = await LocalAuthStore.getCurrentUser();
+    _uid = user?.id ?? 'guest';
+    final raw = await LocalPatientDataStore.loadVitals(_uid);
+    _readings
+      ..clear()
+      ..addAll(raw.map(_fromJson));
+    _loaded = true;
+    if (!isClosed) _emitUpdated();
+  }
+
+  Future<void> _persist() async {
+    if (!_loaded) {
+      final user = await LocalAuthStore.getCurrentUser();
+      _uid = user?.id ?? 'guest';
+      _loaded = true;
+    }
+    await LocalPatientDataStore.saveVitals(
+      _uid,
+      _readings.map(_toJson).toList(),
+    );
+  }
+
+  void _emitUpdated({VitalCategory? cat, VitalDateFilter? filter}) {
+    emit(PatientVitalsState(
+      selectedCategory: cat ?? state.selectedCategory,
+      selectedFilter: filter ?? state.selectedFilter,
+      version: state.version + 1,
+    ));
+  }
+
+  void selectCategory(VitalCategory category) {
+    if (state.selectedCategory == category) return;
+    _emitUpdated(cat: category);
+  }
+
+  void selectFilter(VitalDateFilter filter) {
+    if (state.selectedFilter == filter) return;
+    _emitUpdated(filter: filter);
+  }
+
+  void addReading({required S s, required String value, required String note}) {
+    final cat = state.selectedCategory;
+    _readings.insert(
+      0,
+      VitalReadingModel(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        category: cat,
+        value: value,
+        unit: _unitForCategory(s, cat),
+        timeLabel: s.justNow,
+        note: note,
+        status: VitalStatus.normal,
+        daysAgo: 0,
+      ),
+    );
+    _emitUpdated();
+    _persist();
+  }
+
+  void updateReading({
+    required VitalReadingModel original,
+    required String value,
+    required String note,
+  }) {
+    final idx = _readings.indexWhere((r) => r.id == original.id);
+    if (idx == -1) return;
+    _readings[idx] = VitalReadingModel(
+      id: original.id,
+      category: original.category,
+      value: value,
+      unit: original.unit,
+      timeLabel: original.timeLabel,
+      note: note,
+      status: original.status,
+      daysAgo: original.daysAgo,
+    );
+    _emitUpdated();
+    _persist();
+  }
+
+  void deleteReading(String id) {
+    _readings.removeWhere((r) => r.id == id);
+    _emitUpdated();
+    _persist();
+  }
+
+  List<VitalReadingModel> filteredReadings(S s) {
+    final allForCategory =
+        _readings.where((r) => r.category == state.selectedCategory).toList();
+    return switch (state.selectedFilter) {
+      VitalDateFilter.last7Days =>
+        allForCategory.where((r) => r.daysAgo <= 7).toList(),
+      VitalDateFilter.last30Days =>
+        allForCategory.where((r) => r.daysAgo <= 30).toList(),
+      VitalDateFilter.all => allForCategory,
+    };
+  }
+
+  Map<String, dynamic> _toJson(VitalReadingModel r) => {
+        'id': r.id,
+        'category': r.category.name,
+        'value': r.value,
+        'unit': r.unit,
+        'timeLabel': r.timeLabel,
+        'note': r.note,
+        'status': r.status.name,
+        'daysAgo': r.daysAgo,
+      };
+
+  VitalReadingModel _fromJson(Map<String, dynamic> j) => VitalReadingModel(
+        id: j['id'] as String? ?? '',
+        category: VitalCategory.values.firstWhere(
+          (c) => c.name == j['category'],
+          orElse: () => VitalCategory.bloodPressure,
+        ),
+        value: j['value'] as String? ?? '',
+        unit: j['unit'] as String? ?? '',
+        timeLabel: j['timeLabel'] as String? ?? '',
+        note: j['note'] as String? ?? '',
+        status: VitalStatus.values.firstWhere(
+          (s) => s.name == j['status'],
+          orElse: () => VitalStatus.normal,
+        ),
+        daysAgo: j['daysAgo'] as int? ?? 0,
+      );
+
+  String _unitForCategory(S s, VitalCategory category) => switch (category) {
+        VitalCategory.bloodPressure => s.bloodPressureUnit,
+        VitalCategory.bloodSugar => s.bloodSugarUnit,
+        VitalCategory.weight => s.weightUnit,
+        VitalCategory.heartRate => s.heartRateUnit,
+        VitalCategory.oxygen => s.oxygenUnit,
+        VitalCategory.temperature => s.temperatureUnit,
+      };
+}

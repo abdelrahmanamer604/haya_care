@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
@@ -7,7 +9,8 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/sticky_pull_header_scroll_view.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctors_brand_header.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/patient_profile_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_edit_personal_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_logout_button.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_menu_card.dart';
@@ -25,17 +28,17 @@ class PatientProfileScreen extends StatefulWidget {
 }
 
 class _PatientProfileScreenState extends State<PatientProfileScreen> {
-  final PatientProfileController _controller = PatientProfileController();
+  final PatientProfileCubit _cubit = PatientProfileCubit();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _controller.initIfNeeded(S.of(context)!);
+    _cubit.initIfNeeded(S.of(context)!);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -49,6 +52,8 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
       confirmColor: AppColors.heartRateRed,
     );
     if (confirmed && context.mounted) {
+      await LocalAuthStore.logout();
+      if (!context.mounted) return;
       Navigator.of(context).pushNamedAndRemoveUntil(Routes.login, (_) => false);
     }
   }
@@ -67,9 +72,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
           bottom: false,
           child: AdaptiveScaffoldWrapper(
             maxContentWidth: 440,
-            child: ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) => StickyPullHeaderScrollView(
+            child: BlocBuilder<PatientProfileCubit, PatientProfileState>(
+              bloc: _cubit,
+              builder: (context, state) => StickyPullHeaderScrollView(
                 headerHeight: 48,
                 header: const DoctorsBrandHeader(),
                 children: [
@@ -79,19 +84,19 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                   Text(s.profileSubtitle, style: textTheme.bodySmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText)),
                   SizedBox(height: 16.h),
                   ProfileUserBanner(
-                    name: _controller.userName,
-                    email: _controller.userEmail,
-                    initials: _controller.userInitials,
-                    onEditTap: _controller.startEditingPersonalInfo,
+                    name: state.userName,
+                    email: state.userEmail,
+                    initials: state.userInitials,
+                    onEditTap: _cubit.startEditingPersonalInfo,
                   ),
-                  if (_controller.isEditingPersonalInfo) ...[
+                  if (state.isEditingPersonalInfo) ...[
                     SizedBox(height: 12.h),
                     ProfileEditPersonalCard(
-                      initialName: _controller.userName,
-                      initialEmail: _controller.userEmail,
-                      onCancel: _controller.cancelEditingPersonalInfo,
+                      initialName: state.userName,
+                      initialEmail: state.userEmail,
+                      onCancel: _cubit.cancelEditingPersonalInfo,
                       onSave: (name, email) {
-                        _controller.savePersonalInfo(name, email);
+                        _cubit.savePersonalInfo(name, email);
                         AppFeedback.showSuccess(context, s.personalInfoUpdatedSuccess);
                       },
                     ),
@@ -108,9 +113,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                     ],
                   ),
                   SizedBox(height: 16.h),
-                  ProfilePreferencesCard(remindersEnabled: _controller.remindersEnabled, onRemindersChanged: _controller.setReminders),
+                  ProfilePreferencesCard(remindersEnabled: state.remindersEnabled, onRemindersChanged: _cubit.setReminders),
                   SizedBox(height: 16.h),
-                  ProfilePrivacyCard(shareHealthData: _controller.shareHealthData, assistantAccess: _controller.assistantAccess, onShareHealthChanged: _controller.setShareHealthData, onAssistantAccessChanged: _controller.setAssistantAccess),
+                  ProfilePrivacyCard(shareHealthData: state.shareHealthData, assistantAccess: state.assistantAccess, onShareHealthChanged: _cubit.setShareHealthData, onAssistantAccessChanged: _cubit.setAssistantAccess),
                   SizedBox(height: 16.h),
                   ProfileLogoutButton(onPressed: () => _confirmSignOut(context, s)),
                 ],

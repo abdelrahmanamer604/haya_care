@@ -11,7 +11,7 @@ import 'package:haya_care/features/patient/navigation/presentation/widgets/patie
 import 'package:haya_care/features/patient/profile/presentation/screens/patient_medications_screen.dart';
 import 'package:haya_care/features/patient/profile/presentation/screens/patient_profile_screen.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
-import 'package:haya_care/features/patient/vitals/presentation/controllers/patient_vitals_controller.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_cubit.dart';
 import 'package:haya_care/features/patient/vitals/presentation/screens/patient_vitals_screen.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -25,17 +25,17 @@ class PatientNavigationScreen extends StatefulWidget {
 
 class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
   int _currentIndex = 0;
-  final PatientVitalsController _vitalsController = PatientVitalsController();
+  final PatientVitalsCubit _vitalsCubit = PatientVitalsCubit();
 
   @override
   void dispose() {
-    _vitalsController.dispose();
+    _vitalsCubit.close();
     super.dispose();
   }
 
   void _openVitals(VitalCategory? category) {
     if (category != null) {
-      _vitalsController.selectCategory(category);
+      _vitalsCubit.selectCategory(category);
     }
     setState(() => _currentIndex = 1);
   }
@@ -104,7 +104,7 @@ class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
         onOpenVitals: _openVitals,
         onOpenProfile: () => setState(() => _currentIndex = 4),
       ),
-      PatientVitalsScreen(controller: _vitalsController),
+      PatientVitalsScreen(cubit: _vitalsCubit),
       const PatientMedicationsScreen(),
       const PatientDoctorsScreen(),
       const PatientProfileScreen(),

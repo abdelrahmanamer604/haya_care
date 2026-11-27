@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/app_segmented_toggle.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/profile_sub_controllers.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_health_tips_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_health_tips_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/health_tips/health_tip_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/shared/profile_sub_header.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -19,11 +21,11 @@ class PatientHealthTipsScreen extends StatefulWidget {
 }
 
 class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
-  final PatientHealthTipsController _controller = PatientHealthTipsController();
+  final PatientHealthTipsCubit _cubit = PatientHealthTipsCubit();
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -40,10 +42,10 @@ class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
         bottom: false,
         child: AdaptiveScaffoldWrapper(
           maxContentWidth: 440,
-          child: ListenableBuilder(
-            listenable: _controller,
-            builder: (context, _) {
-              final tips = _controller.filterTips(allTips);
+          child: BlocBuilder<PatientHealthTipsCubit, PatientHealthTipsState>(
+            bloc: _cubit,
+            builder: (context, state) {
+              final tips = _cubit.filterTips(allTips);
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),
@@ -56,8 +58,8 @@ class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
                       height: 42.h,
                       borderRadius: 14.0,
                       fontSize: 11.5,
-                      selectedValue: _controller.selectedFilter,
-                      onChanged: _controller.selectFilter,
+                      selectedValue: state.selectedFilter,
+                      onChanged: _cubit.selectFilter,
                       options: [
                         AppToggleOption(value: 0, label: s.tipCategoryAll),
                         AppToggleOption(value: 1, label: s.tipCategoryHeart),
@@ -72,7 +74,7 @@ class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
                         title: s.noTipsFound,
                         subtitle: s.noTipsFoundSub,
                         actionLabel: s.resetSearchAction,
-                        onAction: () => _controller.selectFilter(0),
+                        onAction: () => _cubit.selectFilter(0),
                       )
                     else
                       ...tips.map(

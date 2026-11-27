@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
-import 'package:haya_care/features/patient/ai_assistant/presentation/controllers/ai_assistant_controller.dart';
+import 'package:haya_care/features/patient/ai_assistant/presentation/cubit/ai_assistant_cubit.dart';
+import 'package:haya_care/features/patient/ai_assistant/presentation/cubit/ai_assistant_state.dart';
 import 'package:haya_care/features/patient/ai_assistant/presentation/widgets/ai_assistant_header.dart';
 import 'package:haya_care/features/patient/ai_assistant/presentation/widgets/ai_assistant_input_area.dart';
 import 'package:haya_care/features/patient/ai_assistant/presentation/widgets/ai_assistant_messages.dart';
@@ -25,26 +27,26 @@ class PatientAiAssistantDialog extends StatefulWidget {
 }
 
 class _PatientAiAssistantDialogState extends State<PatientAiAssistantDialog> {
-  final AiAssistantController _controller = AiAssistantController();
+  final AiAssistantCubit _cubit = AiAssistantCubit();
   final TextEditingController _textController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _controller.initIfNeeded(S.of(context)!);
+    _cubit.initIfNeeded(S.of(context)!);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     _textController.dispose();
     _scrollController.dispose();
     super.dispose();
   }
 
   void _handleSend(String rawText) {
-    if (!_controller.sendPrompt(rawText, S.of(context)!)) return;
+    if (!_cubit.sendPrompt(rawText, S.of(context)!)) return;
     _textController.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -77,7 +79,7 @@ class _PatientAiAssistantDialogState extends State<PatientAiAssistantDialog> {
             children: [
               AiAssistantHeader(
                 onClose: () => context.pop(),
-                onClear: () => _controller.clearChat(s),
+                onClear: () => _cubit.clearChat(s),
               ),
               Container(
                 width: double.infinity,
@@ -89,9 +91,9 @@ class _PatientAiAssistantDialogState extends State<PatientAiAssistantDialog> {
                   style: context.textTheme.labelSmall?.copyWith(fontSize: 9.5.sp, color: context.appColors.brandNavy),
                 ),
               ),
-              ListenableBuilder(
-                listenable: _controller,
-                builder: (_, _) => Container(
+              BlocBuilder<AiAssistantCubit, AiAssistantState>(
+                bloc: _cubit,
+                builder: (_, state) => Container(
                   padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
                   decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.appColors.borderColor))),
                   child: Row(
@@ -105,16 +107,16 @@ class _PatientAiAssistantDialogState extends State<PatientAiAssistantDialog> {
                           ],
                         ),
                       ),
-                      Switch.adaptive(value: _controller.shareHealthData, onChanged: _controller.setShareHealthData),
+                      Switch.adaptive(value: state.shareHealthData, onChanged: _cubit.setShareHealthData),
                     ],
                   ),
                 ),
               ),
               Expanded(
-                child: ListenableBuilder(
-                  listenable: _controller,
-                  builder: (_, _) => AiAssistantMessages(
-                    messages: _controller.messages,
+                child: BlocBuilder<AiAssistantCubit, AiAssistantState>(
+                  bloc: _cubit,
+                  builder: (_, state) => AiAssistantMessages(
+                    messages: state.messages,
                     scrollController: _scrollController,
                   ),
                 ),

@@ -2,24 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/family_emergency_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_cubit.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 Future<void> showEmergencyFullCardDialog(
   BuildContext context,
-  FamilyEmergencyController controller,
+  FamilyEmergencyCubit cubit,
 ) {
   return showDialog<void>(
     context: context,
     barrierColor: AppColors.black.withValues(alpha: 0.45),
-    builder: (_) => EmergencyFullCardDialog(controller: controller),
+    builder: (_) => EmergencyFullCardDialog(cubit: cubit),
   );
 }
 
 class EmergencyFullCardDialog extends StatelessWidget {
-  final FamilyEmergencyController controller;
+  final FamilyEmergencyCubit cubit;
 
-  const EmergencyFullCardDialog({super.key, required this.controller});
+  const EmergencyFullCardDialog({super.key, required this.cubit});
 
   @override
   Widget build(BuildContext context) {
@@ -94,11 +94,11 @@ class EmergencyFullCardDialog extends StatelessWidget {
             SizedBox(height: 14.h),
             _FullCardRow(label: s.conditionsShortLabel, value: s.knownConditionsValue),
             divider,
-            _FullCardRow(label: s.allergiesTitle, value: controller.allergy),
+            _FullCardRow(label: s.allergiesTitle, value: cubit.state.allergy),
             divider,
             _FullCardRow(label: s.medicationsShortLabel, value: s.importantMedsValue),
             divider,
-            _FullCardRow(label: s.emergencyShortLabel, value: '${controller.contactName}\n${controller.phone}', isLtrValue: true),
+            _FullCardRow(label: s.emergencyShortLabel, value: '${cubit.state.contactName}\n${cubit.state.phone}', isLtrValue: true),
             SizedBox(height: 14.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

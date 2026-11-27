@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -6,7 +7,8 @@ import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/app_button.dart';
 import 'package:haya_care/core/widgets/app_segmented_toggle.dart';
 import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/profile_sub_controllers.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_medical_reports_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_medical_reports_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/shared/profile_sub_header.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/reports/report_metric_cards.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/reports/report_summary_banner.dart';
@@ -22,11 +24,11 @@ class PatientMedicalReportsScreen extends StatefulWidget {
 
 class _PatientMedicalReportsScreenState
     extends State<PatientMedicalReportsScreen> {
-  final PatientReportsController _controller = PatientReportsController();
+  final PatientMedicalReportsCubit _cubit = PatientMedicalReportsCubit();
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -41,10 +43,10 @@ class _PatientMedicalReportsScreenState
         bottom: false,
         child: AdaptiveScaffoldWrapper(
           maxContentWidth: 440,
-          child: ListenableBuilder(
-            listenable: _controller,
-            builder: (context, _) {
-              final current = summaries[_controller.selectedPeriod];
+          child: BlocBuilder<PatientMedicalReportsCubit, PatientMedicalReportsState>(
+            bloc: _cubit,
+            builder: (context, state) {
+              final current = summaries[state.selectedPeriod];
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),
@@ -57,8 +59,8 @@ class _PatientMedicalReportsScreenState
                       height: 42.h,
                       borderRadius: 14.0,
                       fontSize: 12.0,
-                      selectedValue: _controller.selectedPeriod,
-                      onChanged: _controller.selectPeriod,
+                      selectedValue: state.selectedPeriod,
+                      onChanged: _cubit.selectPeriod,
                       options: [
                         AppToggleOption(value: 0, label: s.periodThisWeek),
                         AppToggleOption(value: 1, label: s.periodThisMonth),
@@ -90,9 +92,9 @@ class _PatientMedicalReportsScreenState
                     AppButton(
                       text: s.exportPdfButton,
                       leadingIcon: Icons.description_outlined,
-                      isLoading: _controller.isExporting,
+                      isLoading: state.isExporting,
                       onPressed: () async {
-                        final ok = await _controller.exportPdf(current, s);
+                        final ok = await _cubit.exportPdf(current, s);
                         if (!context.mounted) return;
                         if (ok) {
                           AppFeedback.showSuccess(context, s.exportPdfSuccess);

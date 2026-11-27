@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/medical_record_controller.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/medical_record_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/medical_record_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medical_record/edit_medical_list_sheet.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medical_record/medical_record_section_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/shared/profile_sub_header.dart';
@@ -19,17 +21,17 @@ class PatientMedicalRecordScreen extends StatefulWidget {
 
 class _PatientMedicalRecordScreenState
     extends State<PatientMedicalRecordScreen> {
-  final MedicalRecordController _controller = MedicalRecordController();
+  final MedicalRecordCubit _cubit = MedicalRecordCubit();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _controller.initIfNeeded(S.of(context)!);
+    _cubit.initIfNeeded(S.of(context)!);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -45,9 +47,9 @@ class _PatientMedicalRecordScreenState
         bottom: false,
         child: AdaptiveScaffoldWrapper(
           maxContentWidth: 440,
-          child: ListenableBuilder(
-            listenable: _controller,
-            builder: (context, _) => SingleChildScrollView(
+          child: BlocBuilder<MedicalRecordCubit, MedicalRecordState>(
+            bloc: _cubit,
+            builder: (context, state) => SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),
               child: Column(
@@ -59,24 +61,24 @@ class _PatientMedicalRecordScreenState
                     icon: Icons.favorite_border_rounded,
                     title: s.healthConditionsTitle,
                     actionLabel: s.editAction,
-                    onActionTap: () => showEditMedicalListSheet(context, title: s.healthConditionsTitle, category: MedicalRecordCategory.conditions, controller: _controller),
-                    child: _BulletList(items: _controller.conditions, emptyText: s.noItemsAddedYet),
+                    onActionTap: () => showEditMedicalListSheet(context, title: s.healthConditionsTitle, category: MedicalRecordCategory.conditions, cubit: _cubit),
+                    child: _BulletList(items: state.conditions, emptyText: s.noItemsAddedYet),
                   ),
                   SizedBox(height: 14.h),
                   MedicalRecordSectionCard(
                     icon: Icons.monitor_heart_outlined,
                     title: s.allergiesTitle,
                     actionLabel: s.editAction,
-                    onActionTap: () => showEditMedicalListSheet(context, title: s.allergiesTitle, category: MedicalRecordCategory.allergies, controller: _controller),
-                    child: _BulletList(items: _controller.allergies, emptyText: s.noItemsAddedYet),
+                    onActionTap: () => showEditMedicalListSheet(context, title: s.allergiesTitle, category: MedicalRecordCategory.allergies, cubit: _cubit),
+                    child: _BulletList(items: state.allergies, emptyText: s.noItemsAddedYet),
                   ),
                   SizedBox(height: 14.h),
                   MedicalRecordSectionCard(
                     icon: Icons.medication_outlined,
                     title: s.currentMedicationsTitle,
                     actionLabel: s.editAction,
-                    onActionTap: () => showEditMedicalListSheet(context, title: s.currentMedicationsTitle, category: MedicalRecordCategory.medications, controller: _controller),
-                    child: _BulletList(items: _controller.medications, emptyText: s.noItemsAddedYet),
+                    onActionTap: () => showEditMedicalListSheet(context, title: s.currentMedicationsTitle, category: MedicalRecordCategory.medications, cubit: _cubit),
+                    child: _BulletList(items: state.medications, emptyText: s.noItemsAddedYet),
                   ),
                   SizedBox(height: 14.h),
                   MedicalRecordSectionCard(

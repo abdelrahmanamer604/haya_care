@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
-import 'package:haya_care/features/patient/vitals/presentation/controllers/patient_analytics_controller.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class AnalyticsPeriodTabs extends StatelessWidget {

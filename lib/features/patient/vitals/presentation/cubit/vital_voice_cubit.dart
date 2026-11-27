@@ -1,22 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:haya_care/features/patient/vitals/presentation/cubit/vital_voice_state.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
-class VitalVoiceController extends ChangeNotifier {
+class VitalVoiceCubit extends Cubit<VitalVoiceState> {
   final SpeechToText _speech = SpeechToText();
   final TextEditingController textController = TextEditingController();
-
   bool _available = false;
-  bool isListening = false;
-  bool initFailed = false;
   String? _localeId;
   String _committedText = '';
   String _currentSegment = '';
 
+  VitalVoiceCubit() : super(const VitalVoiceState());
+
   String _join(String a, String b) {
-    final left = a.trim();
-    final right = b.trim();
+    final left = a.trim(), right = b.trim();
     if (left.isEmpty) return right;
     if (right.isEmpty) return left;
     return '$left $right';
@@ -30,35 +30,28 @@ class VitalVoiceController extends ChangeNotifier {
   }
 
   Future<void> initAndListen() async {
-    final granted = await _ensureMicPermission();
-    if (!granted) {
-      initFailed = true;
-      notifyListeners();
+    if (!await _ensureMicPermission()) {
+      emit(const VitalVoiceState(initFailed: true));
       return;
     }
     try {
       final ok = await _speech.initialize(
         onStatus: (status) {
           final active = status == 'listening';
-          if (!active && isListening) _commitCurrentSegment();
-          isListening = active;
-          notifyListeners();
+          if (!active && state.isListening) _commitCurrentSegment();
+          emit(VitalVoiceState(isListening: active, initFailed: state.initFailed));
         },
         onError: (_) {
           _commitCurrentSegment();
-          isListening = false;
-          initFailed = true;
-          notifyListeners();
+          emit(const VitalVoiceState(isListening: false, initFailed: true));
         },
       );
       if (ok) _localeId = (await _speech.systemLocale())?.localeId;
       _available = ok;
-      initFailed = !ok;
-      notifyListeners();
+      emit(VitalVoiceState(isListening: state.isListening, initFailed: !ok));
       if (ok) await startListening();
     } catch (_) {
-      initFailed = true;
-      notifyListeners();
+      emit(const VitalVoiceState(initFailed: true));
     }
   }
 
@@ -77,18 +70,9 @@ class VitalVoiceController extends ChangeNotifier {
     if (!_available) return;
     _committedText = textController.text.trim();
     _currentSegment = '';
-    isListening = true;
-    initFailed = false;
-    notifyListeners();
+    emit(const VitalVoiceState(isListening: true, initFailed: false));
     await _speech.listen(
-      listenOptions: SpeechListenOptions(
-        localeId: _localeId,
-        partialResults: true,
-        cancelOnError: false,
-        listenMode: ListenMode.dictation,
-        listenFor: const Duration(seconds: 30),
-        pauseFor: const Duration(seconds: 5),
-      ),
+      listenOptions: SpeechListenOptions(localeId: _localeId, partialResults: true, cancelOnError: false, listenMode: ListenMode.dictation, listenFor: const Duration(seconds: 30), pauseFor: const Duration(seconds: 5)),
       onResult: (res) {
         final spoken = res.recognizedWords.trim();
         if (spoken.isEmpty) return;
@@ -100,20 +84,19 @@ class VitalVoiceController extends ChangeNotifier {
   }
 
   Future<void> toggleListening() async {
-    if (isListening) {
+    if (state.isListening) {
       await _speech.stop();
       _commitCurrentSegment();
-      isListening = false;
-      notifyListeners();
+      emit(const VitalVoiceState(isListening: false));
       return;
     }
     _available ? await startListening() : await initAndListen();
   }
 
   @override
-  void dispose() {
+  Future<void> close() {
     _speech.stop();
     textController.dispose();
-    super.dispose();
+    return super.close();
   }
 }

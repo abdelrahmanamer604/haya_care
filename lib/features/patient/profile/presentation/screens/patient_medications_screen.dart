@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -7,7 +8,8 @@ import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/core/widgets/sticky_pull_header_scroll_view.dart';
 import 'package:haya_care/core/widgets/tap_scale_widget.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctors_brand_header.dart';
-import 'package:haya_care/features/patient/profile/presentation/controllers/profile_sub_controllers.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_medications_cubit.dart';
+import 'package:haya_care/features/patient/profile/presentation/cubit/patient_medications_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medications/add_medication_bottom_sheet.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medications/medication_dose_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/medications/medications_summary_banner.dart';
@@ -22,18 +24,17 @@ class PatientMedicationsScreen extends StatefulWidget {
 }
 
 class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
-  final PatientMedicationsController _controller =
-      PatientMedicationsController();
+  final PatientMedicationsCubit _cubit = PatientMedicationsCubit();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _controller.initIfNeeded(S.of(context)!);
+    _cubit.initIfNeeded(S.of(context)!);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _cubit.close();
     super.dispose();
   }
 
@@ -49,10 +50,10 @@ class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
         bottom: false,
         child: AdaptiveScaffoldWrapper(
           maxContentWidth: 440,
-          child: ListenableBuilder(
-            listenable: _controller,
-            builder: (context, _) {
-              final doses = _controller.doses;
+          child: BlocBuilder<PatientMedicationsCubit, PatientMedicationsState>(
+            bloc: _cubit,
+            builder: (context, state) {
+              final doses = state.doses;
               return StickyPullHeaderScrollView(
                 headerHeight: 54,
                 header: Row(
@@ -61,7 +62,7 @@ class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
                     const DoctorsBrandHeader(),
                     TapScaleWidget(
                       scale: 0.94,
-                      onTap: () => showAddMedicationBottomSheet(context, _controller),
+                      onTap: () => showAddMedicationBottomSheet(context, _cubit),
                       child: Container(
                         width: 40.r,
                         height: 40.r,
@@ -105,11 +106,11 @@ class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
                         name: dose.name,
                         dosage: dose.dosage,
                         schedule: dose.schedule,
-                        isTaken: _controller.isTaken(dose),
-                        onToggleTaken: () => _controller.toggleDose(dose),
+                        isTaken: state.isTaken(dose),
+                        onToggleTaken: () => _cubit.toggleDose(dose),
                         onEditTap: () => showAddMedicationBottomSheet(
                           context,
-                          _controller,
+                          _cubit,
                           existingDose: dose,
                         ),
                       ),
