@@ -2474,4 +2474,28 @@ class SEn extends S {
 
   @override
   String get lastSeenPrefix => 'Last seen:';
+
+  @override
+  String get noAvailabilitySet => 'No availability hours set yet';
+
+  @override
+  String get editWorkHoursTitle => 'Edit Work Hours';
+
+  @override
+  String get workDayLabel => 'Day(s) (e.g. Sun - Tue)';
+
+  @override
+  String get workTimeLabel => 'Time (e.g. 9:00 AM - 4:00 PM)';
+
+  @override
+  String get addSlotButton => 'Add Slot';
+
+  @override
+  String get workHoursSavedMsg => 'Work hours updated';
+
+  @override
+  String get availableNowStatus => 'Available now';
+
+  @override
+  String get unavailableNowStatus => 'Currently unavailable';
 }

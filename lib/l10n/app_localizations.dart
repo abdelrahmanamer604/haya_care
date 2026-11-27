@@ -4800,6 +4800,54 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Last seen:'**
   String get lastSeenPrefix;
+
+  /// No description provided for @noAvailabilitySet.
+  ///
+  /// In en, this message translates to:
+  /// **'No availability hours set yet'**
+  String get noAvailabilitySet;
+
+  /// No description provided for @editWorkHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Work Hours'**
+  String get editWorkHoursTitle;
+
+  /// No description provided for @workDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day(s) (e.g. Sun - Tue)'**
+  String get workDayLabel;
+
+  /// No description provided for @workTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (e.g. 9:00 AM - 4:00 PM)'**
+  String get workTimeLabel;
+
+  /// No description provided for @addSlotButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Slot'**
+  String get addSlotButton;
+
+  /// No description provided for @workHoursSavedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Work hours updated'**
+  String get workHoursSavedMsg;
+
+  /// No description provided for @availableNowStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now'**
+  String get availableNowStatus;
+
+  /// No description provided for @unavailableNowStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable'**
+  String get unavailableNowStatus;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
