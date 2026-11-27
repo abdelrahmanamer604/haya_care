@@ -82,7 +82,16 @@ class DoctorProfileInfoCards extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 10.h),
-              for (int i = 0; i < doctor.slots.length; i++) ...[
+              if (doctor.slots.isEmpty)
+                Text(
+                  s.noAvailabilitySet,
+                  style: textTheme.bodySmall?.copyWith(
+                    fontSize: 13.sp,
+                    color: colors.secondaryText,
+                  ),
+                )
+              else
+                for (int i = 0; i < doctor.slots.length; i++) ...[
                 if (i > 0) Divider(color: colors.borderColor, height: 18.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

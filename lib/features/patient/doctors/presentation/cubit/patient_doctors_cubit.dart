@@ -52,9 +52,16 @@ class PatientDoctorsCubit extends Cubit<PatientDoctorsState> {
         yearsExperience: int.tryParse(u.experience) ?? 0,
         rating: rating,
         patientsCount: '0',
-        availabilityStatus: s.docSamerAvailability,
-        bio: u.hospital.isNotEmpty ? u.hospital : '—',
-        slots: const [],
+        availabilityStatus:
+            u.isAvailable ? s.availableNowStatus : s.unavailableNowStatus,
+        bio: u.bio.isNotEmpty ? u.bio : '—',
+        slots: u.availabilitySlots
+            .map((slot) => DoctorAvailabilitySlot(
+                  day: slot['day'] ?? '',
+                  time: slot['time'] ?? '',
+                ))
+            .where((slot) => slot.day.isNotEmpty || slot.time.isNotEmpty)
+            .toList(),
       ));
     }
 
