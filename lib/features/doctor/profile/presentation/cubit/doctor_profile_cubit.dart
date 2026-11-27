@@ -39,6 +39,9 @@ class DoctorProfileCubit extends Cubit<DoctorProfileState> {
         experience: _currentUser!.experience.isNotEmpty
             ? _currentUser!.experience
             : '—',
+        licenseNumber: _currentUser!.licenseNumber.isNotEmpty
+            ? _currentUser!.licenseNumber
+            : '—',
         bio: '—',
         isAvailable: _currentUser!.isAvailable,
       );
