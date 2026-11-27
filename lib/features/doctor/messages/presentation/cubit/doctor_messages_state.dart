@@ -6,6 +6,7 @@ class DoctorMessagesState {
   final String searchQuery;
   final DoctorChatMessageModel? replyingTo;
   final String doctorInitials;
+  final String doctorAvatarPath;
 
   const DoctorMessagesState({
     this.allThreads = const [],
@@ -13,6 +14,7 @@ class DoctorMessagesState {
     this.searchQuery = '',
     this.replyingTo,
     this.doctorInitials = 'DR',
+    this.doctorAvatarPath = '',
   });
 
   DoctorMessageThreadModel? findById(String id) {

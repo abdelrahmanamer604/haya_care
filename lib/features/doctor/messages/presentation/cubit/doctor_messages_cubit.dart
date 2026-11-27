@@ -15,6 +15,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
   DoctorChatMessageModel? _replyingTo;
   String _doctorId = '';
   String _doctorInitials = 'DR';
+  String _doctorAvatarPath = '';
   S? _lastS;
 
   DoctorMessagesCubit({DoctorMessagesRepository? repository})
@@ -34,6 +35,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
     if (user == null || user.role != 'doctor') return;
     _doctorId = user.id;
     _doctorInitials = user.initials;
+    _doctorAvatarPath = user.avatarPath;
     final allReqs = await LocalCareBridge.getAllRequests();
     final accepted = allReqs
         .where((r) => r.doctorId == _doctorId && r.status == 'accepted')
@@ -62,6 +64,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
         timeAgo: last?.timeLabel ?? '',
         unreadCount: 0,
         peerLastSeenIso: patientUser?.lastSeenIso ?? '',
+        peerAvatarPath: patientUser?.avatarPath ?? '',
         messages: mapped,
       ));
     }
@@ -81,11 +84,8 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
         ? all
         : all.where((t) => t.patientName.toLowerCase().contains(q) || t.lastMessage.toLowerCase().contains(q)).toList();
     emit(DoctorMessagesState(
-      allThreads: all,
-      filteredThreads: filtered,
-      searchQuery: _query,
-      replyingTo: _replyingTo,
-      doctorInitials: _doctorInitials,
+      allThreads: all, filteredThreads: filtered, searchQuery: _query,
+      replyingTo: _replyingTo, doctorInitials: _doctorInitials, doctorAvatarPath: _doctorAvatarPath,
     ));
   }
 

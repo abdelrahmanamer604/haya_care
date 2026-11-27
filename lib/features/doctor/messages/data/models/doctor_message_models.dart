@@ -24,6 +24,7 @@ class DoctorMessageThreadModel {
   final String timeAgo;
   final int unreadCount;
   final String peerLastSeenIso;
+  final String peerAvatarPath;
   final List<DoctorChatMessageModel> messages;
 
   const DoctorMessageThreadModel({
@@ -34,6 +35,7 @@ class DoctorMessageThreadModel {
     required this.timeAgo,
     required this.unreadCount,
     this.peerLastSeenIso = '',
+    this.peerAvatarPath = '',
     required this.messages,
   });
 
@@ -42,6 +44,7 @@ class DoctorMessageThreadModel {
     String? timeAgo,
     int? unreadCount,
     String? peerLastSeenIso,
+    String? peerAvatarPath,
     List<DoctorChatMessageModel>? messages,
   }) =>
       DoctorMessageThreadModel(
@@ -52,6 +55,7 @@ class DoctorMessageThreadModel {
         timeAgo: timeAgo ?? this.timeAgo,
         unreadCount: unreadCount ?? this.unreadCount,
         peerLastSeenIso: peerLastSeenIso ?? this.peerLastSeenIso,
+        peerAvatarPath: peerAvatarPath ?? this.peerAvatarPath,
         messages: messages ?? this.messages,
       );
 }

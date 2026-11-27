@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/doctor/messages/data/models/doctor_message_models.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -11,12 +12,14 @@ class DoctorChatBubble extends StatelessWidget {
   final DoctorChatMessageModel message;
   final VoidCallback onReplyTap;
   final String senderInitials;
+  final String senderAvatarPath;
 
   const DoctorChatBubble({
     super.key,
     required this.message,
     required this.onReplyTap,
     this.senderInitials = 'HC',
+    this.senderAvatarPath = '',
   });
 
   void _copy(BuildContext context, S s) {
@@ -31,18 +34,14 @@ class DoctorChatBubble extends StatelessWidget {
     final isDoc = message.isFromDoctor;
     final subColor = isDoc ? AppColors.splashSubtitleText : colors.secondaryText;
 
-    final avatar = Container(
-      width: 28.r,
-      height: 28.r,
-      margin: EdgeInsets.only(bottom: 10.h),
-      decoration: BoxDecoration(
-        color: isDoc ? AppColors.splashBackground.withValues(alpha: 0.14) : colors.navySurface,
-        shape: BoxShape.circle,
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        senderInitials,
-        style: context.textTheme.labelSmall?.copyWith(fontSize: 10.sp, fontWeight: FontWeight.bold, color: colors.brandNavy),
+    final avatar = Padding(
+      padding: EdgeInsets.only(bottom: 10.h),
+      child: UserAvatarWidget(
+        avatarPath: senderAvatarPath,
+        initials: senderInitials,
+        size: 28,
+        backgroundColor: isDoc ? AppColors.splashBackground.withValues(alpha: 0.14) : colors.navySurface,
+        textColor: colors.brandNavy,
       ),
     );
 

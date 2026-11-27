@@ -95,6 +95,7 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
                 children: [
                   DoctorChatDetailHeader(
                     initials: thread.initials,
+                    avatarPath: thread.peerAvatarPath,
                     name: thread.patientName,
                     lastSeenIso: thread.peerLastSeenIso,
                     onClearChat: () { widget.cubit.clearChat(widget.threadId); AppFeedback.showInfo(context, s.chatClearedSuccess); },
@@ -111,6 +112,7 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
                         return DoctorChatBubble(
                           message: msg,
                           senderInitials: msg.isFromDoctor ? state.doctorInitials : thread.initials,
+                          senderAvatarPath: msg.isFromDoctor ? state.doctorAvatarPath : thread.peerAvatarPath,
                           onReplyTap: () => widget.cubit.setReplyingTo(msg),
                         );
                       },

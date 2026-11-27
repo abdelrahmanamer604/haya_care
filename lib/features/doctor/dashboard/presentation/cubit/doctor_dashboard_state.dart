@@ -2,6 +2,8 @@ import 'package:haya_care/features/doctor/dashboard/data/models/doctor_dashboard
 
 class DoctorDashboardState {
   final String doctorName;
+  final String doctorInitials;
+  final String avatarPath;
   final String specialty;
   final bool isUnderReview;
   final bool isAvailableForFollowUp;
@@ -12,6 +14,8 @@ class DoctorDashboardState {
 
   const DoctorDashboardState({
     this.doctorName = '',
+    this.doctorInitials = 'DR',
+    this.avatarPath = '',
     this.specialty = '',
     this.isUnderReview = true,
     this.isAvailableForFollowUp = true,

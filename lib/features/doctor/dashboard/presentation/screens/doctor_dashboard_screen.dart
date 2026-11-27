@@ -42,6 +42,8 @@ class DoctorDashboardScreen extends StatelessWidget {
             children: [
               DoctorDashboardHeader(
                 doctorName: state.doctorName,
+                doctorInitials: state.doctorInitials,
+                avatarPath: state.avatarPath,
                 specialty: state.specialty,
                 unreadCount: state.unreadNotifications,
                 onNotificationsTap: onOpenNotifications,

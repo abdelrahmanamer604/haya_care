@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorDashboardHeader extends StatelessWidget {
   final String doctorName;
+  final String doctorInitials;
+  final String avatarPath;
   final String specialty;
   final int unreadCount;
   final VoidCallback onNotificationsTap;
@@ -13,6 +16,8 @@ class DoctorDashboardHeader extends StatelessWidget {
   const DoctorDashboardHeader({
     super.key,
     required this.doctorName,
+    this.doctorInitials = 'DR',
+    this.avatarPath = '',
     required this.specialty,
     required this.unreadCount,
     required this.onNotificationsTap,
@@ -62,16 +67,12 @@ class DoctorDashboardHeader extends StatelessWidget {
           SizedBox(height: 18.h),
           Row(
             children: [
-              Container(
-                width: 54.w,
-                height: 54.w,
-                decoration: BoxDecoration(
-                  color: AppColors.white.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(color: AppColors.white.withValues(alpha: 0.25), width: 1.5),
-                ),
-                alignment: Alignment.center,
-                child: Icon(Icons.medical_services_outlined, color: AppColors.white, size: 26.sp),
+              UserAvatarWidget(
+                avatarPath: avatarPath,
+                initials: doctorInitials,
+                size: 54,
+                backgroundColor: AppColors.white.withValues(alpha: 0.14),
+                textColor: AppColors.white,
               ),
               SizedBox(width: 12.w),
               Expanded(

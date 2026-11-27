@@ -23,6 +23,8 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
   bool _initialized = false;
   String _doctorId = '';
   String _doctorName = '';
+  String _doctorInitials = 'DR';
+  String _avatarPath = '';
   String _specialty = '';
   bool _isUnderReview = true;
   bool _isAvailable = false;
@@ -61,6 +63,8 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
     if (user != null && user.role == 'doctor') {
       _doctorId = user.id;
       _doctorName = user.fullName;
+      _doctorInitials = user.initials;
+      _avatarPath = user.avatarPath;
       _specialty = user.specialty.isNotEmpty ? user.specialty : _specialty;
       _isAvailable = user.isAvailable;
       _isUnderReview = !user.isApproved;
@@ -123,7 +127,8 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
             ))
         .toList();
     emit(DoctorDashboardState(
-      doctorName: _doctorName, specialty: _specialty, isUnderReview: _isUnderReview,
+      doctorName: _doctorName, doctorInitials: _doctorInitials, avatarPath: _avatarPath,
+      specialty: _specialty, isUnderReview: _isUnderReview,
       isAvailableForFollowUp: _isAvailable, unreadNotifications: _notifsRepo.unreadCount,
       totalPatients: _patientsRepo.getPatients().length, triagePatients: triage,
       requests: _isAvailable ? _localPending : const [],

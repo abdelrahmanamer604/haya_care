@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/local_store/last_seen_formatter.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorChatDetailHeader extends StatelessWidget {
   final String initials;
+  final String avatarPath;
   final String name;
   final String lastSeenIso;
   final VoidCallback onClearChat;
@@ -14,6 +16,7 @@ class DoctorChatDetailHeader extends StatelessWidget {
   const DoctorChatDetailHeader({
     super.key,
     required this.initials,
+    this.avatarPath = '',
     required this.name,
     required this.lastSeenIso,
     required this.onClearChat,
@@ -28,13 +31,7 @@ class DoctorChatDetailHeader extends StatelessWidget {
       child: Row(
         children: [
           IconButton(onPressed: () => Navigator.of(context).pop(), icon: Icon(context.backChevron, color: colors.brandNavy)),
-          Container(
-            width: 38.w,
-            height: 38.w,
-            decoration: BoxDecoration(color: colors.navySurface, borderRadius: BorderRadius.circular(12.r)),
-            alignment: Alignment.center,
-            child: Text(initials, style: context.textTheme.labelMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
-          ),
+          UserAvatarWidget(avatarPath: avatarPath, initials: initials, size: 38),
           SizedBox(width: 10.w),
           Expanded(
             child: Column(
