@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
@@ -9,7 +10,6 @@ import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart
 import 'package:haya_care/features/patient/doctors/presentation/cubit/patient_doctors_cubit.dart';
 import 'package:haya_care/features/patient/doctors/presentation/cubit/patient_doctors_state.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_list_card.dart';
-import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_request_sheet.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctors_brand_header.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctors_search_and_filters.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -104,12 +104,7 @@ class _PatientDoctorsScreenState extends State<PatientDoctorsScreen> {
                           final doctor = filtered[index];
                           return DoctorListCard(
                             doctor: doctor,
-                            onTap: () => showDoctorRequestSheet(
-                              context,
-                              doctor: doctor,
-                              existingRequest: state.requestsByDoctorId[doctor.id],
-                              cubit: _cubit,
-                            ),
+                            onTap: () => context.pushNamed(Routes.doctorProfile, arguments: doctor),
                           );
                         },
                       ),

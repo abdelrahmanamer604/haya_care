@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -60,7 +61,16 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
 
   void setReminders(bool value) => emit(state.copyWith(remindersEnabled: value));
 
-  void setShareHealthData(bool value) => emit(state.copyWith(shareHealthData: value));
+  Future<void> setShareHealthData(bool value) async {
+    emit(state.copyWith(shareHealthData: value));
+    final user = _currentUser ?? await LocalAuthStore.getCurrentUser();
+    if (user != null) {
+      await LocalCareBridge.updateAllPatientShare(
+        patientId: user.id,
+        shareHealthData: value,
+      );
+    }
+  }
 
   void setAssistantAccess(bool value) => emit(state.copyWith(assistantAccess: value));
 

@@ -5,8 +5,6 @@ import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
-import 'package:haya_care/features/patient/doctors/data/doctors_demo_data.dart';
-import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_messages_cubit.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_messages_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/messages/message_thread_tile.dart';
@@ -25,6 +23,12 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cubit.loadThreads(S.of(context)!);
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     _cubit.close();
@@ -36,8 +40,6 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
     final s = S.of(context)!;
     final colors = context.appColors;
     final textTheme = context.textTheme;
-    final samer = getDemoDoctors(s).first;
-    final allThreads = getDemoMessageThreads(s, samer.initials);
 
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -50,7 +52,7 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
             child: BlocBuilder<PatientMessagesCubit, PatientMessagesState>(
               bloc: _cubit,
               builder: (context, state) {
-                final threads = _cubit.filterThreads(allThreads);
+                final entries = _cubit.filteredEntries();
                 return SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),
@@ -83,20 +85,23 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
                         ),
                       ),
                       SizedBox(height: 16.h),
-                      if (threads.isEmpty)
+                      if (entries.isEmpty)
                         EmptyStateWidget(
                           icon: Icons.chat_bubble_outline_rounded,
                           title: s.noMessagesFound,
                           subtitle: s.noMessagesFoundSub,
-                          actionLabel: s.resetSearchAction,
-                          onAction: () {
-                            _searchController.clear();
-                            _cubit.clearSearch();
-                          },
+                          actionLabel: state.searchQuery.isEmpty ? null : s.resetSearchAction,
+                          onAction: state.searchQuery.isEmpty
+                              ? null
+                              : () {
+                                  _searchController.clear();
+                                  _cubit.clearSearch();
+                                },
                         )
                       else
-                        ...List.generate(threads.length, (i) {
-                          final item = threads[i];
+                        ...List.generate(entries.length, (i) {
+                          final entry = entries[i];
+                          final item = entry.thread;
                           return Column(
                             children: [
                               MessageThreadTile(
@@ -105,9 +110,9 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
                                 time: item.time,
                                 unreadCount: item.unreadCount,
                                 initials: item.initials,
-                                onTap: () => context.pushNamed(Routes.doctorChat, arguments: samer),
+                                onTap: () => context.pushNamed(Routes.doctorChat, arguments: entry.doctor),
                               ),
-                              if (i < threads.length - 1)
+                              if (i < entries.length - 1)
                                 Divider(height: 1, color: colors.borderColor.withValues(alpha: 0.5)),
                             ],
                           );
