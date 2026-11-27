@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
@@ -32,7 +33,11 @@ class DoctorProfileScreen extends StatelessWidget {
       cancelLabel: s.cancelButton,
       confirmColor: AppColors.heartRateRed,
     );
-    if (confirmed && context.mounted) Navigator.of(context).pushNamedAndRemoveUntil(Routes.login, (_) => false);
+    if (confirmed && context.mounted) {
+      await LocalAuthStore.logout();
+      if (!context.mounted) return;
+      Navigator.of(context).pushNamedAndRemoveUntil(Routes.login, (_) => false);
+    }
   }
 
   @override

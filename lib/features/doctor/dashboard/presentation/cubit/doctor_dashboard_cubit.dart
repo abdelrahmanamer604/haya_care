@@ -24,7 +24,7 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
   String _doctorId = '';
   String _doctorName = '';
   String _specialty = '';
-  bool _isUnderReview = false;
+  bool _isUnderReview = true;
   bool _isAvailable = false;
   List<DoctorPatientRequestModel> _localPending = [];
   S? _lastS;
@@ -63,6 +63,7 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
       _doctorName = user.fullName;
       _specialty = user.specialty.isNotEmpty ? user.specialty : _specialty;
       _isAvailable = user.isAvailable;
+      _isUnderReview = !user.isApproved;
     }
     final allReqs = await LocalCareBridge.getAllRequests();
     final forDoc = allReqs.where((r) => r.doctorId == _doctorId).toList();
@@ -134,9 +135,13 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
     refresh();
   }
 
-  void simulateAdminApproval(S s) {
+  Future<void> simulateAdminApproval(S s) async {
     _isUnderReview = false;
-    refresh();
+    final user = await LocalAuthStore.getCurrentUser();
+    if (user != null && user.role == 'doctor') {
+      await LocalAuthStore.updateUser(user.copyWith(isApproved: true));
+    }
+    if (!isClosed) refresh();
   }
 
   Future<void> acceptRequest(String id, S s) async {

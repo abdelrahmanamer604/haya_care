@@ -16,7 +16,6 @@ class DoctorNotificationsCubit extends Cubit<DoctorNotificationsState> {
   }
 
   void initIfNeeded(S s) {
-    _repository.initIfNeeded(s);
     _emitState();
   }
 
