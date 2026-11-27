@@ -65,6 +65,7 @@ class LocalAuthStore {
       hospital: hospital.trim(),
       experience: experience.trim(),
       licenseNumber: licenseNumber.trim(),
+      lastSeenIso: DateTime.now().toIso8601String(),
       isAvailable: false,
     );
     users.add(user);
@@ -81,16 +82,32 @@ class LocalAuthStore {
   }) async {
     final normalized = email.trim().toLowerCase();
     final users = await getAllUsers();
-    for (final u in users) {
+    for (var i = 0; i < users.length; i++) {
+      final u = users[i];
       if (u.email.toLowerCase() == normalized &&
           (u.password.isEmpty || u.password == password)) {
+        final updated = u.copyWith(lastSeenIso: DateTime.now().toIso8601String());
+        users[i] = updated;
+        await _saveUsers(users);
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(_currentUserIdKey, u.id);
+        await prefs.setString(_currentUserIdKey, updated.id);
         revision.value++;
-        return u;
+        return updated;
       }
     }
     return null;
+  }
+
+  static Future<LocalUser?> getUserById(String id) async {
+    final users = await getAllUsers();
+    return users.where((u) => u.id == id).firstOrNull;
+  }
+
+  static Future<void> touchLastSeen() async {
+    final current = await getCurrentUser();
+    if (current != null) {
+      await updateUser(current.copyWith(lastSeenIso: DateTime.now().toIso8601String()));
+    }
   }
 
   static Future<void> updateUser(LocalUser updated) async {

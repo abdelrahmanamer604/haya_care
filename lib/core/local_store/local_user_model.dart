@@ -9,6 +9,7 @@ class LocalUser {
   final String hospital;
   final String experience;
   final String licenseNumber;
+  final String lastSeenIso;
   final bool isAvailable;
   final bool isApproved;
 
@@ -23,6 +24,7 @@ class LocalUser {
     this.hospital = '',
     this.experience = '',
     this.licenseNumber = '',
+    this.lastSeenIso = '',
     this.isAvailable = false,
     this.isApproved = false,
   });
@@ -52,6 +54,7 @@ class LocalUser {
     String? hospital,
     String? experience,
     String? licenseNumber,
+    String? lastSeenIso,
     bool? isAvailable,
     bool? isApproved,
   }) {
@@ -66,6 +69,7 @@ class LocalUser {
       hospital: hospital ?? this.hospital,
       experience: experience ?? this.experience,
       licenseNumber: licenseNumber ?? this.licenseNumber,
+      lastSeenIso: lastSeenIso ?? this.lastSeenIso,
       isAvailable: isAvailable ?? this.isAvailable,
       isApproved: isApproved ?? this.isApproved,
     );
@@ -82,6 +86,7 @@ class LocalUser {
         'hospital': hospital,
         'experience': experience,
         'licenseNumber': licenseNumber,
+        'lastSeenIso': lastSeenIso,
         'isAvailable': isAvailable,
         'isApproved': isApproved,
       };
@@ -97,6 +102,7 @@ class LocalUser {
         hospital: json['hospital'] as String? ?? '',
         experience: json['experience'] as String? ?? '',
         licenseNumber: json['licenseNumber'] as String? ?? '',
+        lastSeenIso: json['lastSeenIso'] as String? ?? '',
         isAvailable: json['isAvailable'] as bool? ?? false,
         isApproved: json['isApproved'] as bool? ?? false,
       );

@@ -2445,4 +2445,7 @@ class SAr extends S {
 
   @override
   String get remindersDisabledMsg => 'تم إيقاف التذكيرات';
+
+  @override
+  String get lastSeenPrefix => 'آخر ظهور:';
 }

@@ -4794,6 +4794,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Reminders paused'**
   String get remindersDisabledMsg;
+
+  /// No description provided for @lastSeenPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen:'**
+  String get lastSeenPrefix;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

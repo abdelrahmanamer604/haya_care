@@ -826,5 +826,6 @@
   "emergencyCardCopied": "تم نسخ بطاقة الطوارئ للمشاركة",
   "fastingTag": "صائم",
   "remindersEnabledMsg": "تم تفعيل تذكيرات الأدوية والقياسات",
-  "remindersDisabledMsg": "تم إيقاف التذكيرات"
+  "remindersDisabledMsg": "تم إيقاف التذكيرات",
+  "lastSeenPrefix": "آخر ظهور:"
 }
