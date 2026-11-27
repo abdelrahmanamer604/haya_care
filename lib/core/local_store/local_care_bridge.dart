@@ -68,6 +68,33 @@ class LocalCareBridge {
     await _saveRequests(all);
   }
 
+  static Future<void> updateShareHealthData({
+    required String patientId,
+    required String doctorId,
+    required bool shareHealthData,
+  }) async {
+    final all = await getAllRequests();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].patientId == patientId && all[i].doctorId == doctorId) {
+        all[i] = all[i].copyWith(shareHealthData: shareHealthData);
+      }
+    }
+    await _saveRequests(all);
+  }
+
+  static Future<void> updateAllPatientShare({
+    required String patientId,
+    required bool shareHealthData,
+  }) async {
+    final all = await getAllRequests();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].patientId == patientId) {
+        all[i] = all[i].copyWith(shareHealthData: shareHealthData);
+      }
+    }
+    await _saveRequests(all);
+  }
+
   static Future<void> respondToRequest({
     required String requestId,
     required bool accept,
