@@ -12,6 +12,7 @@ import 'package:haya_care/features/auth/presentation/widgets/register/register_u
 class RegisterFormCard extends StatelessWidget {
   final bool isDoctor;
   final ValueChanged<bool> onTypeChanged;
+  final VoidCallback onRegisterPressed;
   final TextEditingController nameController;
   final TextEditingController phoneController;
   final TextEditingController emailController;
@@ -26,6 +27,7 @@ class RegisterFormCard extends StatelessWidget {
     super.key,
     required this.isDoctor,
     required this.onTypeChanged,
+    required this.onRegisterPressed,
     required this.nameController,
     required this.phoneController,
     required this.emailController,
@@ -116,7 +118,7 @@ class RegisterFormCard extends StatelessWidget {
           SizedBox(height: 22.h),
           RegisterActions(
             isDoctor: isDoctor,
-            onRegisterPressed: () {},
+            onRegisterPressed: onRegisterPressed,
             onLoginPressed: () =>
                 Navigator.of(context).pushReplacementNamed(Routes.login),
           ),

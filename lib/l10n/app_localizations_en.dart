@@ -889,7 +889,7 @@ class SEn extends S {
   String get patientsLabel => 'Patients';
 
   @override
-  String get doctorProfileTitle => 'Doctor Profile';
+  String get doctorProfileTitle => 'Professional Profile';
 
   @override
   String get aboutDoctorTitle => 'About Doctor';
@@ -1914,4 +1914,529 @@ class SEn extends S {
   @override
   String get aiNoDataSharedReply =>
       'Health data sharing is currently off, so I cannot see your readings or medications. Enable \"Share my health data\" above if you would like me to review them.';
+
+  @override
+  String get doctorMessagesNav => 'Messages';
+
+  @override
+  String get doctorNotificationsNav => 'Notifications';
+
+  @override
+  String get doctorWelcomeBack => 'Welcome back';
+
+  @override
+  String get doctorDemoName => 'Dr. Samer Al-Harbi';
+
+  @override
+  String get doctorDemoSpecialty => 'Family Medicine Consultant';
+
+  @override
+  String get doctorUnderReviewTitle => 'Your account is under review';
+
+  @override
+  String get doctorUnderReviewSubtitle =>
+      'You can explore your clinical tools, but your profile is not visible to patients until approved by admin.';
+
+  @override
+  String get doctorStatTotalPatients => 'Total Patients';
+
+  @override
+  String get doctorStatPendingRequests => 'Pending Requests';
+
+  @override
+  String get doctorStatNeedsFollowUp => 'Needs Follow-up';
+
+  @override
+  String get doctorTriageTitle => 'Patients Needing Follow-up';
+
+  @override
+  String get doctorTriageSubtitle => 'Sorted by follow-up priority';
+
+  @override
+  String get doctorViewAll => 'View All';
+
+  @override
+  String get doctorPriorityHigh => 'High Priority';
+
+  @override
+  String get doctorPriorityMedium => 'Medium';
+
+  @override
+  String get doctorSilent3DaysBadge => 'Silent 3+ days';
+
+  @override
+  String get doctorLastBpShort => 'Last BP';
+
+  @override
+  String get doctorLastSugarShort => 'Last Sugar';
+
+  @override
+  String get doctorFollowUpToday => 'Follow up today';
+
+  @override
+  String get doctorAwaitingReply => 'Awaiting reply';
+
+  @override
+  String get doctorNoReading3Days => 'No reading logged for 3 days';
+
+  @override
+  String get doctorNewRequestsTitle => 'New Patient Requests';
+
+  @override
+  String get doctorNewRequestsSubtitle => 'Data sharing & follow-up requests';
+
+  @override
+  String get doctorAcceptBtn => 'Accept';
+
+  @override
+  String get doctorRejectBtn => 'Decline';
+
+  @override
+  String get doctorDataSharedApproved => 'Approved data sharing';
+
+  @override
+  String get doctorDataNotSharedYet => 'Has not shared data yet';
+
+  @override
+  String get doctorRecentActivityTitle => 'Recent Activity';
+
+  @override
+  String get doctorRequestAcceptedMsg => 'Patient request accepted';
+
+  @override
+  String get doctorRequestRejectedMsg => 'Patient request declined';
+
+  @override
+  String get doctorNoPendingRequests => 'No pending patient requests';
+
+  @override
+  String get doctorDemoPatient1 => 'Ahmed Khaled';
+
+  @override
+  String get doctorDemoPatient1Time => '1 hour ago';
+
+  @override
+  String get doctorDemoPatient2 => 'Noura Mohammed';
+
+  @override
+  String get doctorDemoPatient2Time => '3 hours ago';
+
+  @override
+  String get doctorDemoPatient3 => 'Khaled Mansour';
+
+  @override
+  String get doctorDemoPatient3Time => '3 days ago';
+
+  @override
+  String get doctorDemoReq1 => 'Sara Mohammed';
+
+  @override
+  String get doctorDemoReq1Time => 'Requested 2 hours ago';
+
+  @override
+  String get doctorDemoReq2 => 'Omar Ali';
+
+  @override
+  String get doctorDemoReq2Time => 'Requested 1 day ago';
+
+  @override
+  String get doctorDemoAct1 => 'New reading from Ahmed Khaled';
+
+  @override
+  String get doctorDemoAct2 => 'New message from Sara Mohammed';
+
+  @override
+  String get doctorDemoAct3 => 'Completed follow-up for Noura Mohammed';
+
+  @override
+  String get doctorDemoAct3Time => 'Yesterday';
+
+  @override
+  String get doctorNotifSubtitle => 'Patient alerts, requests & account status';
+
+  @override
+  String get doctorNotifUrgentTitle => 'Urgent Reading Alert';
+
+  @override
+  String get doctorNotifUrgentBody =>
+      'Ahmed Khaled logged blood pressure 148/94 mmHg';
+
+  @override
+  String get doctorNotifRequestTitle => 'New Follow-up Request';
+
+  @override
+  String get doctorNotifRequestBody =>
+      'Sara Mohammed requested to share data and follow up';
+
+  @override
+  String get doctorNotifApprovalTitle => 'Account Review Status';
+
+  @override
+  String get doctorNotifApprovalBody =>
+      'Your account verification request is under admin review';
+
+  @override
+  String get doctorNotifMsgTitle => 'New Patient Message';
+
+  @override
+  String get doctorNotifMsgBody => 'Sara Mohammed sent you a new message';
+
+  @override
+  String get doctorNotifEmptyTitle => 'No notifications';
+
+  @override
+  String get doctorNotifEmptySubtitle =>
+      'All caught up! New patient alerts and updates will appear here.';
+
+  @override
+  String get doctorNotifBadgeUrgent => 'Urgent';
+
+  @override
+  String get doctorNotifBadgeFollowUp => 'Follow-up';
+
+  @override
+  String get doctorNotifBadgeInfo => 'Info';
+
+  @override
+  String get doctorEmptyTriageTitle => 'No patients need follow-up';
+
+  @override
+  String get doctorEmptyTriageSub =>
+      'Patients with abnormal readings or 3-day silence will appear here.';
+
+  @override
+  String get doctorEmptyPatientsTitle => 'No patients yet';
+
+  @override
+  String get doctorEmptyPatientsSub =>
+      'Accepted patients will appear here once your account is approved.';
+
+  @override
+  String get doctorEmptySearchTitle => 'No matching patient';
+
+  @override
+  String get doctorEmptySearchSub =>
+      'No patient found with this name. Try another search.';
+
+  @override
+  String get doctorPatientsSubtitle => 'Follow-up & care management';
+
+  @override
+  String get doctorSearchPatientHint => 'Search by patient name';
+
+  @override
+  String get doctorFilterAll => 'All';
+
+  @override
+  String get doctorFilterFollowUp => 'Needs Follow-up';
+
+  @override
+  String get doctorFilterStable => 'Stable';
+
+  @override
+  String get doctorStatusHigh => 'High';
+
+  @override
+  String get doctorStatusMedium => 'Medium';
+
+  @override
+  String get doctorStatusNormal => 'Normal';
+
+  @override
+  String get doctorStatusRestricted => 'Restricted';
+
+  @override
+  String get doctorNoSharedData => 'No shared data';
+
+  @override
+  String get doctorRestrictedAccess => 'Restricted access';
+
+  @override
+  String get doctorTriageSafetyNote =>
+      'Readings are used only to prioritize follow-up and do not constitute an automated diagnosis.';
+
+  @override
+  String get doctorPatientDetailTitle => 'Patient File';
+
+  @override
+  String get doctorLatestReadingsTitle => 'Latest Readings';
+
+  @override
+  String get doctorRestrictedBanner =>
+      'This patient has not shared their health data yet. Clinical tools unlock after consent.';
+
+  @override
+  String get doctorClinicalToolsTitle => 'Clinical Tools';
+
+  @override
+  String get doctorAddPrescriptionBtn => 'Write Prescription';
+
+  @override
+  String get doctorSetThresholdsBtn => 'Alert Thresholds';
+
+  @override
+  String get doctorPrivateNotesBtn => 'Private Notes';
+
+  @override
+  String get doctorQuickReplyBtn => 'Quick Reply';
+
+  @override
+  String get doctorEndCareBtn => 'End Care Relationship';
+
+  @override
+  String get doctorPrescriptionsTitle => 'Prescriptions';
+
+  @override
+  String get doctorThresholdsSummary => 'Alert Limits (set by you)';
+
+  @override
+  String get doctorPrivateNotesTitle => 'Private Doctor Notes';
+
+  @override
+  String get doctorPrescriptionNameHint =>
+      'Medication & dosage (e.g. Amlodipine 5mg)';
+
+  @override
+  String get doctorPrescriptionInstHint =>
+      'Instructions (e.g. Once daily after breakfast)';
+
+  @override
+  String get doctorPrivateNoteHint =>
+      'Private clinical note (visible only to you)...';
+
+  @override
+  String get doctorActionAttributedMsg =>
+      'Saved, attributed to you, and patient notified';
+
+  @override
+  String get doctorPrivateNoteSavedMsg => 'Private note saved';
+
+  @override
+  String get doctorCareEndedMsg =>
+      'Care relationship ended — tools disabled, log kept';
+
+  @override
+  String get doctorDemoPatient4 => 'Sara Abdullah';
+
+  @override
+  String get doctorDemoPatient5 => 'Omar Ali';
+
+  @override
+  String get doctorQuickReplySample =>
+      'Please rest 5 minutes and retake your reading today.';
+
+  @override
+  String get doctorSimulateApprovalBtn => 'Simulate Admin Approval';
+
+  @override
+  String get doctorAccountApprovedMsg =>
+      'Account approved! Patient requests are now arriving.';
+
+  @override
+  String get doctorEmptyRequestsTitle => 'No pending requests';
+
+  @override
+  String get doctorEmptyRequestsSub =>
+      'New patient follow-up requests will appear here.';
+
+  @override
+  String get doctorMessagesSubtitle =>
+      'Secure communication with your patients';
+
+  @override
+  String get doctorSearchMessagesHint => 'Search conversations';
+
+  @override
+  String get doctorEmptyMessagesTitle => 'No conversations yet';
+
+  @override
+  String get doctorEmptyMessagesSub =>
+      'Patient messages will appear here once care links are active.';
+
+  @override
+  String get doctorQuickRepliesLabel => 'Quick Replies';
+
+  @override
+  String get doctorQuickReply1 => 'Rest 5 mins and recheck';
+
+  @override
+  String get doctorQuickReply2 => 'Keep taking your dose as prescribed';
+
+  @override
+  String get doctorQuickReply3 => 'Please book a clinic visit soon';
+
+  @override
+  String get doctorChatInputHint => 'Write a message to your patient...';
+
+  @override
+  String get doctorDemoMsg1 => 'I just logged my new blood pressure reading.';
+
+  @override
+  String get doctorDemoMsg2 => 'Thank you doctor, I will follow the plan.';
+
+  @override
+  String get doctorDemoMsg3 => 'Can we adjust the follow-up appointment?';
+
+  @override
+  String get doctorDemoTime1024 => '10:24 AM';
+
+  @override
+  String get doctorDemoTimeSunday => 'Sunday';
+
+  @override
+  String get doctorReplyAction => 'Reply';
+
+  @override
+  String get doctorReplyingToLabel => 'Replying to';
+
+  @override
+  String get doctorProfileSubtitle => 'Your credentials & work preferences';
+
+  @override
+  String get doctorVerifiedBadge => 'Account Verified';
+
+  @override
+  String get doctorProfessionalInfoTitle => 'Professional Information';
+
+  @override
+  String get doctorSpecialtyLabel => 'Specialty';
+
+  @override
+  String get doctorClinicLabel => 'Clinic';
+
+  @override
+  String get doctorDemoClinic => 'Al-Shifa Medical Center';
+
+  @override
+  String get doctorExperienceLabel => 'Years of Experience';
+
+  @override
+  String get doctorDemoExperience => '12 years';
+
+  @override
+  String get doctorLicenseLabel => 'License Number';
+
+  @override
+  String get doctorBioLabel => 'Bio';
+
+  @override
+  String get doctorDemoBio =>
+      'Family medicine consultant focused on chronic hypertension and diabetes care.';
+
+  @override
+  String get doctorAvailabilityTitle => 'Availability & Alerts';
+
+  @override
+  String get doctorAvailableFollowUp => 'Available for follow-up';
+
+  @override
+  String get doctorAvailableFollowUpSub =>
+      'Receive new patient follow-up requests';
+
+  @override
+  String get doctorPatientAlertsTitle => 'Patient Alerts';
+
+  @override
+  String get doctorPatientAlertsSub =>
+      'Readings, messages & follow-up requests';
+
+  @override
+  String get doctorWorkHoursTitle => 'Working Hours';
+
+  @override
+  String get doctorWorkDaysSunTue => 'Sunday – Tuesday';
+
+  @override
+  String get doctorWorkHoursSunTueVal => '10:00 AM – 6:00 PM';
+
+  @override
+  String get doctorWorkDayThu => 'Thursday';
+
+  @override
+  String get doctorWorkHoursThuVal => '9:00 AM – 2:00 PM';
+
+  @override
+  String get doctorEditProfileTitle => 'Edit Professional Info';
+
+  @override
+  String get doctorProfileSavedMsg => 'Professional profile updated';
+
+  @override
+  String get doctorAvailabilityOnMsg =>
+      'You are now available for patient follow-up requests';
+
+  @override
+  String get doctorAvailabilityOffMsg =>
+      'New follow-up requests are now paused';
+
+  @override
+  String get doctorNewReadingAlertPushed =>
+      'Patient alerts enabled — new reading alert received';
+
+  @override
+  String get authInvalidCredentials =>
+      'Account not found or incorrect password. Please register first.';
+
+  @override
+  String get authFillRequiredFields => 'Please fill in all required fields';
+
+  @override
+  String get authRegisterSuccess => 'Account created successfully';
+
+  @override
+  String get noAvailableDoctorsTitle => 'No Available Doctors';
+
+  @override
+  String get noAvailableDoctorsSubtitle =>
+      'Doctors will appear here once they enable availability for follow-up';
+
+  @override
+  String get shareHealthDataOption => 'Share my health readings & medications';
+
+  @override
+  String get shareHealthDataOptionSub =>
+      'Allow this doctor to view your recorded vitals and medications';
+
+  @override
+  String get sendCareRequestButton => 'Send Follow-up Request';
+
+  @override
+  String get cancelCareRequestButton => 'Cancel Request';
+
+  @override
+  String get careRequestPendingBadge => 'Pending Approval';
+
+  @override
+  String get careRequestAcceptedBadge => 'Connected';
+
+  @override
+  String careRequestSentSuccess(String name) {
+    return 'Follow-up request sent to Dr. $name';
+  }
+
+  @override
+  String get careRequestCancelledInfo => 'Follow-up request cancelled';
+
+  @override
+  String get patientDataNotShared =>
+      'Patient chose not to share health readings';
+
+  @override
+  String get patientDataSharedLabel => 'Health readings shared';
+
+  @override
+  String get patientNotifAcceptedTitle => 'Request Accepted';
+
+  @override
+  String patientNotifAcceptedBody(String name) {
+    return 'Dr. $name accepted your follow-up request';
+  }
+
+  @override
+  String get patientNotifDeclinedTitle => 'Request Declined';
+
+  @override
+  String patientNotifDeclinedBody(String name) {
+    return 'Dr. $name declined your follow-up request';
+  }
 }

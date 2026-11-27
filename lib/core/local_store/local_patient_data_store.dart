@@ -1,0 +1,82 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class LocalPatientDataStore {
+  LocalPatientDataStore._();
+
+  static String _vitalsKey(String uid) => 'hc_vitals_${uid}_v1';
+  static String _medsKey(String uid) => 'hc_meds_${uid}_v1';
+  static String _recordKey(String uid, String cat) => 'hc_rec_${uid}_${cat}_v1';
+  static String _notifsKey(String uid) => 'hc_p_notifs_${uid}_v1';
+
+  static Future<List<Map<String, dynamic>>> loadList(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(key);
+    if (raw == null || raw.isEmpty) return [];
+    final decoded = jsonDecode(raw) as List<dynamic>;
+    return decoded.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  }
+
+  static Future<void> saveList(
+    String key,
+    List<Map<String, dynamic>> items,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, jsonEncode(items));
+  }
+
+  static Future<List<Map<String, dynamic>>> loadVitals(String uid) =>
+      loadList(_vitalsKey(uid));
+
+  static Future<void> saveVitals(
+    String uid,
+    List<Map<String, dynamic>> items,
+  ) =>
+      saveList(_vitalsKey(uid), items);
+
+  static Future<List<Map<String, dynamic>>> loadMeds(String uid) =>
+      loadList(_medsKey(uid));
+
+  static Future<void> saveMeds(
+    String uid,
+    List<Map<String, dynamic>> items,
+  ) =>
+      saveList(_medsKey(uid), items);
+
+  static Future<List<String>> loadRecordCategory(
+    String uid,
+    String category,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_recordKey(uid, category)) ?? [];
+  }
+
+  static Future<void> saveRecordCategory(
+    String uid,
+    String category,
+    List<String> items,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_recordKey(uid, category), items);
+  }
+
+  static Future<List<Map<String, dynamic>>> loadPatientNotifications(
+    String uid,
+  ) =>
+      loadList(_notifsKey(uid));
+
+  static Future<void> addPatientNotification(
+    String uid,
+    Map<String, dynamic> item,
+  ) async {
+    final list = await loadPatientNotifications(uid);
+    list.insert(0, item);
+    await saveList(_notifsKey(uid), list);
+  }
+
+  static Future<void> savePatientNotifications(
+    String uid,
+    List<Map<String, dynamic>> items,
+  ) =>
+      saveList(_notifsKey(uid), items);
+}
