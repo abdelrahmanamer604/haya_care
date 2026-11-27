@@ -4884,6 +4884,108 @@ abstract class S {
   /// In en, this message translates to:
   /// **'{name} triggered an emergency SOS alert'**
   String doctorNotifSosBody(String name);
+
+  /// No description provided for @invalidNumberError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get invalidNumberError;
+
+  /// No description provided for @invalidBpOrderError.
+  ///
+  /// In en, this message translates to:
+  /// **'Systolic must be higher than diastolic'**
+  String get invalidBpOrderError;
+
+  /// No description provided for @invalidEmailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get invalidEmailError;
+
+  /// No description provided for @invalidPhoneError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number'**
+  String get invalidPhoneError;
+
+  /// No description provided for @passwordTooShortError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get passwordTooShortError;
+
+  /// No description provided for @passwordsDoNotMatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatchError;
+
+  /// No description provided for @profilePhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Photo'**
+  String get profilePhotoTitle;
+
+  /// No description provided for @viewPhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View Photo'**
+  String get viewPhotoAction;
+
+  /// No description provided for @takePhotoCameraAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo (Camera)'**
+  String get takePhotoCameraAction;
+
+  /// No description provided for @chooseFromGalleryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGalleryAction;
+
+  /// No description provided for @removePhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Photo'**
+  String get removePhotoAction;
+
+  /// No description provided for @photoUpdatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated'**
+  String get photoUpdatedSuccess;
+
+  /// No description provided for @photoRemovedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo removed'**
+  String get photoRemovedSuccess;
+
+  /// No description provided for @permissionDeniedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Enable it in Settings.'**
+  String get permissionDeniedMsg;
+
+  /// No description provided for @openSettingsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get openSettingsAction;
+
+  /// No description provided for @profilePhotoOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Photo (Optional)'**
+  String get profilePhotoOptionalLabel;
+
+  /// No description provided for @photoSelectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo selected'**
+  String get photoSelectedHint;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

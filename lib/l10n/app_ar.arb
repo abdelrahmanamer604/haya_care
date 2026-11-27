@@ -842,5 +842,22 @@
   "doctorNotifCareReqBody": "أرسل {name} طلب متابعة معك",
   "doctorNotifMsgTitle": "رسالة جديدة من {name}",
   "doctorNotifSosTitle": "تنبيه طوارئ SOS",
-  "doctorNotifSosBody": "أطلق {name} تنبيه طوارئ عاجل"
+  "doctorNotifSosBody": "أطلق {name} تنبيه طوارئ عاجل",
+  "invalidNumberError": "أدخل رقماً صحيحاً",
+  "invalidBpOrderError": "يجب أن يكون الضغط الانقباضي أكبر من الانبساطي",
+  "invalidEmailError": "أدخل بريداً إلكترونياً صحيحاً",
+  "invalidPhoneError": "أدخل رقم هاتف صحيحاً",
+  "passwordTooShortError": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+  "passwordsDoNotMatchError": "كلمتا المرور غير متطابقتين",
+  "profilePhotoTitle": "الصورة الشخصية",
+  "viewPhotoAction": "عرض الصورة",
+  "takePhotoCameraAction": "التقاط صورة (الكاميرا)",
+  "chooseFromGalleryAction": "اختيار من المعرض",
+  "removePhotoAction": "حذف الصورة",
+  "photoUpdatedSuccess": "تم تحديث الصورة الشخصية",
+  "photoRemovedSuccess": "تم حذف الصورة الشخصية",
+  "permissionDeniedMsg": "تم رفض الإذن. يرجى تفعيله من الإعدادات.",
+  "openSettingsAction": "الإعدادات",
+  "profilePhotoOptionalLabel": "الصورة الشخصية (اختياري)",
+  "photoSelectedHint": "تم اختيار صورة"
 }

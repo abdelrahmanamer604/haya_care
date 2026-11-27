@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/services/profile_image_service.dart';
 import 'package:haya_care/features/auth/domain/entities/user_entity.dart';
 import 'package:haya_care/features/auth/presentation/cubit/auth_state.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit() : super(const AuthInitial());
@@ -52,6 +54,7 @@ class AuthCubit extends Cubit<AuthState> {
     String hospital = '',
     String experience = '',
     String licenseNumber = '',
+    String avatarPath = '',
   }) async {
     emit(const AuthLoading());
     final local = await LocalAuthStore.registerUser(
@@ -64,6 +67,7 @@ class AuthCubit extends Cubit<AuthState> {
       hospital: hospital,
       experience: experience,
       licenseNumber: licenseNumber,
+      avatarPath: avatarPath,
     );
     final entity = UserEntity(
       id: local.id,
@@ -74,5 +78,9 @@ class AuthCubit extends Cubit<AuthState> {
     );
     emit(AuthAuthenticated(entity));
     return entity;
+  }
+
+  Future<PickImageResult> pickDoctorAvatar(ImageSource source) {
+    return ProfileImageService.pickAndSave(source: source, userId: 'reg_doc');
   }
 }

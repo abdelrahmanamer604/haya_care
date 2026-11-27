@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/routing/routes.dart';
+import 'package:haya_care/core/services/profile_image_service.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
+import 'package:haya_care/core/widgets/profile_photo_actions.dart';
 import 'package:haya_care/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_background_bubbles.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_brand_header.dart';
@@ -22,6 +24,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final AuthCubit _authCubit = AuthCubit();
   bool _isDoctor = false;
+  String _doctorAvatarPath = '';
 
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -64,6 +67,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       hospital: _hospitalController.text,
       experience: _experienceController.text,
       licenseNumber: _licenseController.text,
+      avatarPath: _isDoctor ? _doctorAvatarPath : '',
     );
     if (!mounted) return;
     AppFeedback.showSuccess(context, s.authRegisterSuccess);
@@ -106,6 +110,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           experienceController: _experienceController,
                           licenseController: _licenseController,
                           hospitalController: _hospitalController,
+                          doctorAvatarPath: _doctorAvatarPath,
+                          onPickDoctorAvatar: () => openProfilePhotoManager(
+                            context: context,
+                            avatarPath: _doctorAvatarPath,
+                            onPick: (src) async {
+                              final res = await _authCubit.pickDoctorAvatar(src);
+                              if (res.status == PickImageStatus.success && res.path != null && mounted) {
+                                setState(() => _doctorAvatarPath = res.path!);
+                              }
+                              return res;
+                            },
+                            onDelete: () async {
+                              await ProfileImageService.deleteFile(_doctorAvatarPath);
+                              if (mounted) setState(() => _doctorAvatarPath = '');
+                            },
+                          ),
                         ),
                       ),
                       SizedBox(height: 20.h),

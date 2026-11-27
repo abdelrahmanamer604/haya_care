@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_validators.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_text_field.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -42,6 +43,7 @@ class LoginForm extends StatelessWidget {
           keyboardType: TextInputType.emailAddress,
           hintText: s.loginEmailHint,
           prefixIcon: Icons.mail_outline_rounded,
+          validator: (v) => AppValidators.email(v, s),
         ),
         SizedBox(height: 16.h),
         Text(
@@ -57,6 +59,7 @@ class LoginForm extends StatelessWidget {
           obscureText: isPasswordObscured,
           hintText: s.loginPasswordHint,
           prefixIcon: Icons.lock_outline_rounded,
+          validator: (v) => AppValidators.password(v, s),
           suffixIcon: IconButton(
             icon: Icon(
               isPasswordObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,

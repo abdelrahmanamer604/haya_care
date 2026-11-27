@@ -10,6 +10,7 @@ class LocalUser {
   final String experience;
   final String licenseNumber;
   final String bio;
+  final String avatarPath;
   final List<Map<String, String>> availabilitySlots;
   final String lastSeenIso;
   final bool isAvailable;
@@ -27,6 +28,7 @@ class LocalUser {
     this.experience = '',
     this.licenseNumber = '',
     this.bio = '',
+    this.avatarPath = '',
     this.availabilitySlots = const [],
     this.lastSeenIso = '',
     this.isAvailable = false,
@@ -59,6 +61,7 @@ class LocalUser {
     String? experience,
     String? licenseNumber,
     String? bio,
+    String? avatarPath,
     List<Map<String, String>>? availabilitySlots,
     String? lastSeenIso,
     bool? isAvailable,
@@ -76,6 +79,7 @@ class LocalUser {
       experience: experience ?? this.experience,
       licenseNumber: licenseNumber ?? this.licenseNumber,
       bio: bio ?? this.bio,
+      avatarPath: avatarPath ?? this.avatarPath,
       availabilitySlots: availabilitySlots ?? this.availabilitySlots,
       lastSeenIso: lastSeenIso ?? this.lastSeenIso,
       isAvailable: isAvailable ?? this.isAvailable,
@@ -95,6 +99,7 @@ class LocalUser {
         'experience': experience,
         'licenseNumber': licenseNumber,
         'bio': bio,
+        'avatarPath': avatarPath,
         'availabilitySlots': availabilitySlots,
         'lastSeenIso': lastSeenIso,
         'isAvailable': isAvailable,
@@ -113,6 +118,7 @@ class LocalUser {
         experience: json['experience'] as String? ?? '',
         licenseNumber: json['licenseNumber'] as String? ?? '',
         bio: json['bio'] as String? ?? '',
+        avatarPath: json['avatarPath'] as String? ?? '',
         availabilitySlots: (json['availabilitySlots'] as List<dynamic>?)
                 ?.whereType<Map>()
                 .map((e) => {

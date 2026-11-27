@@ -899,5 +899,22 @@
     "placeholders": {
       "name": { "type": "String" }
     }
-  }
+  },
+  "invalidNumberError": "Enter a valid number",
+  "invalidBpOrderError": "Systolic must be higher than diastolic",
+  "invalidEmailError": "Enter a valid email address",
+  "invalidPhoneError": "Enter a valid phone number",
+  "passwordTooShortError": "Password must be at least 6 characters",
+  "passwordsDoNotMatchError": "Passwords do not match",
+  "profilePhotoTitle": "Profile Photo",
+  "viewPhotoAction": "View Photo",
+  "takePhotoCameraAction": "Take Photo (Camera)",
+  "chooseFromGalleryAction": "Choose from Gallery",
+  "removePhotoAction": "Remove Photo",
+  "photoUpdatedSuccess": "Profile photo updated",
+  "photoRemovedSuccess": "Profile photo removed",
+  "permissionDeniedMsg": "Permission denied. Enable it in Settings.",
+  "openSettingsAction": "Settings",
+  "profilePhotoOptionalLabel": "Profile Photo (Optional)",
+  "photoSelectedHint": "Photo selected"
 }

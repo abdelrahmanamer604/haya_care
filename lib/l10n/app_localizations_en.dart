@@ -2522,4 +2522,55 @@ class SEn extends S {
   String doctorNotifSosBody(String name) {
     return '$name triggered an emergency SOS alert';
   }
+
+  @override
+  String get invalidNumberError => 'Enter a valid number';
+
+  @override
+  String get invalidBpOrderError => 'Systolic must be higher than diastolic';
+
+  @override
+  String get invalidEmailError => 'Enter a valid email address';
+
+  @override
+  String get invalidPhoneError => 'Enter a valid phone number';
+
+  @override
+  String get passwordTooShortError => 'Password must be at least 6 characters';
+
+  @override
+  String get passwordsDoNotMatchError => 'Passwords do not match';
+
+  @override
+  String get profilePhotoTitle => 'Profile Photo';
+
+  @override
+  String get viewPhotoAction => 'View Photo';
+
+  @override
+  String get takePhotoCameraAction => 'Take Photo (Camera)';
+
+  @override
+  String get chooseFromGalleryAction => 'Choose from Gallery';
+
+  @override
+  String get removePhotoAction => 'Remove Photo';
+
+  @override
+  String get photoUpdatedSuccess => 'Profile photo updated';
+
+  @override
+  String get photoRemovedSuccess => 'Profile photo removed';
+
+  @override
+  String get permissionDeniedMsg => 'Permission denied. Enable it in Settings.';
+
+  @override
+  String get openSettingsAction => 'Settings';
+
+  @override
+  String get profilePhotoOptionalLabel => 'Profile Photo (Optional)';
+
+  @override
+  String get photoSelectedHint => 'Photo selected';
 }

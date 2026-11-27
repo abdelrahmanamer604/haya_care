@@ -2496,4 +2496,57 @@ class SAr extends S {
   String doctorNotifSosBody(String name) {
     return 'أطلق $name تنبيه طوارئ عاجل';
   }
+
+  @override
+  String get invalidNumberError => 'أدخل رقماً صحيحاً';
+
+  @override
+  String get invalidBpOrderError =>
+      'يجب أن يكون الضغط الانقباضي أكبر من الانبساطي';
+
+  @override
+  String get invalidEmailError => 'أدخل بريداً إلكترونياً صحيحاً';
+
+  @override
+  String get invalidPhoneError => 'أدخل رقم هاتف صحيحاً';
+
+  @override
+  String get passwordTooShortError =>
+      'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+
+  @override
+  String get passwordsDoNotMatchError => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get profilePhotoTitle => 'الصورة الشخصية';
+
+  @override
+  String get viewPhotoAction => 'عرض الصورة';
+
+  @override
+  String get takePhotoCameraAction => 'التقاط صورة (الكاميرا)';
+
+  @override
+  String get chooseFromGalleryAction => 'اختيار من المعرض';
+
+  @override
+  String get removePhotoAction => 'حذف الصورة';
+
+  @override
+  String get photoUpdatedSuccess => 'تم تحديث الصورة الشخصية';
+
+  @override
+  String get photoRemovedSuccess => 'تم حذف الصورة الشخصية';
+
+  @override
+  String get permissionDeniedMsg => 'تم رفض الإذن. يرجى تفعيله من الإعدادات.';
+
+  @override
+  String get openSettingsAction => 'الإعدادات';
+
+  @override
+  String get profilePhotoOptionalLabel => 'الصورة الشخصية (اختياري)';
+
+  @override
+  String get photoSelectedHint => 'تم اختيار صورة';
 }
