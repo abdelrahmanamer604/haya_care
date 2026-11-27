@@ -6,7 +6,11 @@ import 'package:haya_care/features/patient/profile/presentation/widgets/family_e
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class EmergencyMedicalCard extends StatelessWidget {
+  final String patientName;
+  final String bloodType;
+  final String conditionsText;
   final String allergy;
+  final String medicationsText;
   final String contactName;
   final String phone;
   final VoidCallback onViewFullCard;
@@ -15,13 +19,23 @@ class EmergencyMedicalCard extends StatelessWidget {
 
   const EmergencyMedicalCard({
     super.key,
+    required this.patientName,
+    required this.bloodType,
+    required this.conditionsText,
     required this.allergy,
+    required this.medicationsText,
     required this.contactName,
     required this.phone,
     required this.onViewFullCard,
     required this.onShareTap,
     required this.onEditTap,
   });
+
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty && p != '—').toList();
+    if (parts.length >= 2) return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    return parts.isNotEmpty ? parts[0].substring(0, parts[0].length >= 2 ? 2 : 1).toUpperCase() : '—';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +86,7 @@ class EmergencyMedicalCard extends StatelessWidget {
                       height: 54.r,
                       decoration: BoxDecoration(color: AppColors.onboardingPeach, borderRadius: BorderRadius.circular(14.r)),
                       alignment: Alignment.center,
-                      child: Text(s.profileDemoInitials, style: textTheme.titleMedium?.copyWith(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.splashBackground)),
+                      child: Text(_initials(patientName), style: textTheme.titleMedium?.copyWith(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.splashBackground)),
                     ),
                     SizedBox(width: 14.w),
                     Expanded(
@@ -81,12 +95,12 @@ class EmergencyMedicalCard extends StatelessWidget {
                         children: [
                           Text(s.fullNameLabel, style: textTheme.labelSmall?.copyWith(fontSize: 10.sp, color: AppColors.splashSubtitleText)),
                           SizedBox(height: 2.h),
-                          Text(s.profileDemoName, style: textTheme.titleMedium?.copyWith(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.white)),
+                          Text(patientName, style: textTheme.titleMedium?.copyWith(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.white)),
                           SizedBox(height: 4.h),
                           Row(children: [
                             Text(s.bloodTypeLabel, style: textTheme.labelSmall?.copyWith(fontSize: 10.5.sp, color: AppColors.splashSubtitleText)),
                             SizedBox(width: 8.w),
-                            Text(s.bloodTypeOPlus, style: textTheme.labelMedium?.copyWith(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge)),
+                            Text(bloodType, style: textTheme.labelMedium?.copyWith(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge)),
                           ]),
                         ],
                       ),
@@ -94,9 +108,9 @@ class EmergencyMedicalCard extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 14.h),
-                EmergencyCardInfoRow(label: s.knownConditionsLabel, value: s.knownConditionsValue, line: line),
+                EmergencyCardInfoRow(label: s.knownConditionsLabel, value: conditionsText, line: line),
                 EmergencyCardInfoRow(label: s.allergiesTitle, value: allergy, line: line),
-                EmergencyCardInfoRow(label: s.importantMedsLabel, value: s.importantMedsValue, line: line),
+                EmergencyCardInfoRow(label: s.importantMedsLabel, value: medicationsText, line: line),
                 EmergencyCardInfoRow(label: s.emergencyContactShortLabel, value: '$contactName · $phone', line: null),
               ],
             ),

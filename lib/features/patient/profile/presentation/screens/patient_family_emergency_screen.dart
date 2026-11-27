@@ -67,7 +67,11 @@ class _PatientFamilyEmergencyScreenState
                     ),
                     SizedBox(height: 18.h),
                     EmergencyMedicalCard(
+                      patientName: state.patientName,
+                      bloodType: state.bloodType,
+                      conditionsText: state.conditionsText,
                       allergy: state.allergy,
+                      medicationsText: state.medicationsText,
                       contactName: state.contactName,
                       phone: state.phone,
                       onViewFullCard: () => showEmergencyFullCardDialog(context, _cubit),

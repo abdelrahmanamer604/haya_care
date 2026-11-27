@@ -115,9 +115,8 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
 
   Future<void> _pickVoice(S s) async {
     final spoken = await showVitalVoiceInputDialog(context, category: widget.category);
-    if (spoken == null || !mounted) return;
+    if (spoken == null || spoken.trim().isEmpty || !mounted) return;
     final parsed = VitalVoiceParser.parse(spoken, getVitalContextOptions(s, widget.category));
-    if (parsed.numbers.isEmpty && parsed.contextIndex == null && parsed.date == null && parsed.time == null) return;
     setState(() {
       if (parsed.numbers.isNotEmpty) {
         if (widget.category == VitalCategory.bloodPressure) {
@@ -130,6 +129,7 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       if (parsed.contextIndex != null) _selectedContextIndex = parsed.contextIndex!;
       if (parsed.date != null) _selectedDate = parsed.date!;
       if (parsed.time != null) _selectedTime = parsed.time!;
+      if (parsed.remainingNotes.isNotEmpty) _notesController.text = parsed.remainingNotes;
     });
     AppFeedback.showInfo(context, s.voiceInputApplied);
   }

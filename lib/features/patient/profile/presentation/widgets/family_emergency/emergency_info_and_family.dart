@@ -35,9 +35,10 @@ class EmergencyInfoSection extends StatelessWidget {
             initialRelation: state.relationship,
             initialPhone: state.phone,
             initialAllergy: state.allergy,
+            initialBloodType: state.bloodType,
             onCancel: cubit.cancelEditing,
-            onSave: (name, rel, phone, allergy) {
-              cubit.saveEmergencyInfo(name: name, relation: rel, phoneNumber: phone, allergyText: allergy);
+            onSave: (name, rel, phone, allergy, blood) {
+              cubit.saveEmergencyInfo(name: name, relation: rel, phoneNumber: phone, allergyText: allergy, bloodType: blood);
               onSaved();
             },
           )

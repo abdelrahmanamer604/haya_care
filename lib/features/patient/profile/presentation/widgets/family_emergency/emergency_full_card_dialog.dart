@@ -89,7 +89,7 @@ class EmergencyFullCardDialog extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 4.h),
               decoration: BoxDecoration(color: colors.redSurface, borderRadius: BorderRadius.circular(10.r)),
-              child: Text(cubit.state.secretToken, style: textTheme.labelMedium?.copyWith(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.heartRateRed)),
+              child: Text(cubit.state.bloodType, style: textTheme.labelMedium?.copyWith(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.heartRateRed)),
             ),
             SizedBox(height: 14.h),
             _FullCardRow(label: s.conditionsShortLabel, value: cubit.state.conditionsText),

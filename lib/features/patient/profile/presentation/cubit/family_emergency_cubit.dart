@@ -78,6 +78,7 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
       phone: info['phone'] as String? ?? '—',
       allergy: allergyDisplay,
       patientName: user?.fullName.isNotEmpty == true ? user!.fullName : '—',
+      bloodType: (info['bloodType'] as String?)?.isNotEmpty == true ? info['bloodType'] as String : '—',
       conditionsText: conds.isNotEmpty ? conds.join(', ') : '—',
       medicationsText: medNames.isNotEmpty ? medNames.join(', ') : '—',
       members: members,
@@ -89,7 +90,7 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
   String shareableSummary(S s) =>
       '${state.patientName}\n${s.conditionsShortLabel}: ${state.conditionsText}\n${s.allergiesTitle}: ${state.allergy}\n${s.medicationsShortLabel}: ${state.medicationsText}\n${s.emergencyShortLabel}: ${state.contactName} (${state.phone})\nQR: ${state.secretToken}';
 
-  Future<void> _saveInfo({bool? consent, String? token, String? name, String? rel, String? phone, String? allergy}) async {
+  Future<void> _saveInfo({bool? consent, String? token, String? name, String? rel, String? phone, String? allergy, String? bloodType}) async {
     await LocalPatientDataStore.saveEmergencyInfo(_uid, {
       'consent': consent ?? state.consentEnabled,
       'token': token ?? state.secretToken,
@@ -97,6 +98,7 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
       'relation': rel ?? state.relationship,
       'phone': phone ?? state.phone,
       'allergy': allergy ?? state.allergy,
+      'bloodType': bloodType ?? state.bloodType,
     });
   }
 
@@ -114,13 +116,14 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
   void startEditing() => emit(state.copyWith(isEditingInfo: true));
   void cancelEditing() => emit(state.copyWith(isEditingInfo: false));
 
-  Future<void> saveEmergencyInfo({required String name, required String relation, required String phoneNumber, required String allergyText}) async {
+  Future<void> saveEmergencyInfo({required String name, required String relation, required String phoneNumber, required String allergyText, String bloodType = ''}) async {
     final n = name.trim().isNotEmpty ? name.trim() : state.contactName;
     final r = relation.trim().isNotEmpty ? relation.trim() : state.relationship;
     final p = phoneNumber.trim().isNotEmpty ? phoneNumber.trim() : state.phone;
     final a = allergyText.trim().isNotEmpty ? allergyText.trim() : state.allergy;
-    emit(state.copyWith(contactName: n, relationship: r, phone: p, allergy: a, isEditingInfo: false));
-    await _saveInfo(name: n, rel: r, phone: p, allergy: a);
+    final b = bloodType.trim().isNotEmpty ? bloodType.trim() : state.bloodType;
+    emit(state.copyWith(contactName: n, relationship: r, phone: p, allergy: a, bloodType: b, isEditingInfo: false));
+    await _saveInfo(name: n, rel: r, phone: p, allergy: a, bloodType: b);
   }
 
   Future<bool> addFamilyMember({required String name, required String relation, required String email, required S s}) async {

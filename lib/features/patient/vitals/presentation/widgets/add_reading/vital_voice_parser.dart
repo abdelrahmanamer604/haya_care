@@ -5,8 +5,15 @@ class VitalVoiceParseResult {
   final int? contextIndex;
   final DateTime? date;
   final TimeOfDay? time;
+  final String remainingNotes;
 
-  const VitalVoiceParseResult({required this.numbers, this.contextIndex, this.date, this.time});
+  const VitalVoiceParseResult({
+    required this.numbers,
+    this.contextIndex,
+    this.date,
+    this.time,
+    this.remainingNotes = '',
+  });
 }
 
 class VitalVoiceParser {
@@ -49,7 +56,18 @@ class VitalVoiceParser {
     text = withoutTime;
     final numbers = RegExp(r'\d+(?:\.\d+)?').allMatches(text).map((m) => m.group(0)!).toList();
     final contextIndex = _matchContextIndex(text, contextOptions);
-    return VitalVoiceParseResult(numbers: numbers, contextIndex: contextIndex, date: date, time: time);
+    final notes = text
+        .replaceAll(RegExp(r'\d+(?:\.\d+)?'), ' ')
+        .replaceAll(RegExp(r'\s*(?:على|over|/|-)\s*'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    return VitalVoiceParseResult(
+      numbers: numbers,
+      contextIndex: contextIndex,
+      date: date,
+      time: time,
+      remainingNotes: notes,
+    );
   }
 
   static (DateTime?, String) _extractDate(String text) {

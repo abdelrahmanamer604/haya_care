@@ -10,8 +10,9 @@ class EmergencyEditInfoCard extends StatefulWidget {
   final String initialRelation;
   final String initialPhone;
   final String initialAllergy;
+  final String initialBloodType;
   final VoidCallback onCancel;
-  final void Function(String name, String relation, String phone, String allergy) onSave;
+  final void Function(String name, String relation, String phone, String allergy, String bloodType) onSave;
 
   const EmergencyEditInfoCard({
     super.key,
@@ -19,6 +20,7 @@ class EmergencyEditInfoCard extends StatefulWidget {
     required this.initialRelation,
     required this.initialPhone,
     required this.initialAllergy,
+    required this.initialBloodType,
     required this.onCancel,
     required this.onSave,
   });
@@ -33,14 +35,16 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
   late final TextEditingController _relCtrl;
   late final TextEditingController _phoneCtrl;
   late final TextEditingController _allergyCtrl;
+  late final TextEditingController _bloodCtrl;
 
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController(text: widget.initialName);
-    _relCtrl = TextEditingController(text: widget.initialRelation);
-    _phoneCtrl = TextEditingController(text: widget.initialPhone);
-    _allergyCtrl = TextEditingController(text: widget.initialAllergy);
+    _nameCtrl = TextEditingController(text: widget.initialName == '—' ? '' : widget.initialName);
+    _relCtrl = TextEditingController(text: widget.initialRelation == '—' ? '' : widget.initialRelation);
+    _phoneCtrl = TextEditingController(text: widget.initialPhone == '—' ? '' : widget.initialPhone);
+    _allergyCtrl = TextEditingController(text: widget.initialAllergy == '—' ? '' : widget.initialAllergy);
+    _bloodCtrl = TextEditingController(text: widget.initialBloodType == '—' ? '' : widget.initialBloodType);
   }
 
   @override
@@ -49,6 +53,7 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
     _relCtrl.dispose();
     _phoneCtrl.dispose();
     _allergyCtrl.dispose();
+    _bloodCtrl.dispose();
     super.dispose();
   }
 
@@ -79,7 +84,9 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
             SizedBox(height: 10.h),
             AddMedicationField(label: s.phoneLabel, hint: s.emergencyContactPhone, controller: _phoneCtrl, validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null),
             SizedBox(height: 10.h),
-            AddMedicationField(label: s.allergiesTitle, hint: s.allergyShortValue, controller: _allergyCtrl, textInputAction: TextInputAction.done),
+            AddMedicationField(label: s.allergiesTitle, hint: s.allergyShortValue, controller: _allergyCtrl),
+            SizedBox(height: 10.h),
+            AddMedicationField(label: s.bloodTypeLabel, hint: s.bloodTypeOPlus, controller: _bloodCtrl, textInputAction: TextInputAction.done),
             SizedBox(height: 14.h),
             Row(
               children: [
@@ -87,7 +94,7 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
                   child: ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState?.validate() ?? false) {
-                        widget.onSave(_nameCtrl.text, _relCtrl.text, _phoneCtrl.text, _allergyCtrl.text);
+                        widget.onSave(_nameCtrl.text, _relCtrl.text, _phoneCtrl.text, _allergyCtrl.text, _bloodCtrl.text);
                       }
                     },
                   style: ElevatedButton.styleFrom(

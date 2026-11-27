@@ -23,6 +23,7 @@ class FamilyEmergencyState {
   final String phone;
   final String allergy;
   final String patientName;
+  final String bloodType;
   final String conditionsText;
   final String medicationsText;
   final List<FamilyMemberModel> members;
@@ -38,6 +39,7 @@ class FamilyEmergencyState {
     this.phone = '',
     this.allergy = '',
     this.patientName = '',
+    this.bloodType = '—',
     this.conditionsText = '',
     this.medicationsText = '',
     this.members = const [],
@@ -54,6 +56,7 @@ class FamilyEmergencyState {
     String? phone,
     String? allergy,
     String? patientName,
+    String? bloodType,
     String? conditionsText,
     String? medicationsText,
     List<FamilyMemberModel>? members,
@@ -69,6 +72,7 @@ class FamilyEmergencyState {
       phone: phone ?? this.phone,
       allergy: allergy ?? this.allergy,
       patientName: patientName ?? this.patientName,
+      bloodType: bloodType ?? this.bloodType,
       conditionsText: conditionsText ?? this.conditionsText,
       medicationsText: medicationsText ?? this.medicationsText,
       members: members ?? this.members,

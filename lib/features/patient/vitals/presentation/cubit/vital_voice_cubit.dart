@@ -72,7 +72,7 @@ class VitalVoiceCubit extends Cubit<VitalVoiceState> {
     _currentSegment = '';
     emit(const VitalVoiceState(isListening: true, initFailed: false));
     await _speech.listen(
-      listenOptions: SpeechListenOptions(localeId: _localeId, partialResults: true, cancelOnError: false, listenMode: ListenMode.dictation, listenFor: const Duration(seconds: 30), pauseFor: const Duration(seconds: 5)),
+      listenOptions: SpeechListenOptions(localeId: _localeId, partialResults: true, cancelOnError: false, listenMode: ListenMode.dictation, listenFor: const Duration(seconds: 45), pauseFor: const Duration(seconds: 6)),
       onResult: (res) {
         final spoken = res.recognizedWords.trim();
         if (spoken.isEmpty) return;
