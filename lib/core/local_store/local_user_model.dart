@@ -11,6 +11,8 @@ class LocalUser {
   final String licenseNumber;
   final String bio;
   final String avatarPath;
+  final String licenseFilePath;
+  final String qualificationFilePath;
   final List<Map<String, String>> availabilitySlots;
   final String lastSeenIso;
   final bool isAvailable;
@@ -29,6 +31,8 @@ class LocalUser {
     this.licenseNumber = '',
     this.bio = '',
     this.avatarPath = '',
+    this.licenseFilePath = '',
+    this.qualificationFilePath = '',
     this.availabilitySlots = const [],
     this.lastSeenIso = '',
     this.isAvailable = false,
@@ -62,6 +66,8 @@ class LocalUser {
     String? licenseNumber,
     String? bio,
     String? avatarPath,
+    String? licenseFilePath,
+    String? qualificationFilePath,
     List<Map<String, String>>? availabilitySlots,
     String? lastSeenIso,
     bool? isAvailable,
@@ -80,6 +86,8 @@ class LocalUser {
       licenseNumber: licenseNumber ?? this.licenseNumber,
       bio: bio ?? this.bio,
       avatarPath: avatarPath ?? this.avatarPath,
+      licenseFilePath: licenseFilePath ?? this.licenseFilePath,
+      qualificationFilePath: qualificationFilePath ?? this.qualificationFilePath,
       availabilitySlots: availabilitySlots ?? this.availabilitySlots,
       lastSeenIso: lastSeenIso ?? this.lastSeenIso,
       isAvailable: isAvailable ?? this.isAvailable,
@@ -100,6 +108,8 @@ class LocalUser {
         'licenseNumber': licenseNumber,
         'bio': bio,
         'avatarPath': avatarPath,
+        'licenseFilePath': licenseFilePath,
+        'qualificationFilePath': qualificationFilePath,
         'availabilitySlots': availabilitySlots,
         'lastSeenIso': lastSeenIso,
         'isAvailable': isAvailable,
@@ -119,6 +129,8 @@ class LocalUser {
         licenseNumber: json['licenseNumber'] as String? ?? '',
         bio: json['bio'] as String? ?? '',
         avatarPath: json['avatarPath'] as String? ?? '',
+        licenseFilePath: json['licenseFilePath'] as String? ?? '',
+        qualificationFilePath: json['qualificationFilePath'] as String? ?? '',
         availabilitySlots: (json['availabilitySlots'] as List<dynamic>?)
                 ?.whereType<Map>()
                 .map((e) => {

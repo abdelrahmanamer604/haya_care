@@ -4,7 +4,7 @@ class AppValidators {
   AppValidators._();
 
   static final _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-  static final _phoneRegex = RegExp(r'^[+\d][\d\s\-]{7,15}$');
+  static final _phoneRegex = RegExp(r'^(\+20?01[0125]\d{8}|01[0125]\d{8}|[+\d]\d{7,14})$');
 
   static String? required(String? v, S s) {
     if (v == null || v.trim().isEmpty) return s.fieldRequiredError;
@@ -24,7 +24,8 @@ class AppValidators {
 
   static String? phone(String? v, S s) {
     if (v == null || v.trim().isEmpty) return s.fieldRequiredError;
-    if (!_phoneRegex.hasMatch(v.trim())) return s.invalidPhoneError;
+    final cleaned = v.replaceAll(RegExp(r'[\s\-]'), '');
+    if (!_phoneRegex.hasMatch(cleaned)) return s.invalidPhoneError;
     return null;
   }
 

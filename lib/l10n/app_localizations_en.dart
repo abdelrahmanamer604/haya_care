@@ -116,7 +116,7 @@ class SEn extends S {
   String get fullNameNewHint => 'Full name as shown in ID';
 
   @override
-  String get phoneNewHint => '+966 5X XXX XXXX';
+  String get phoneNewHint => '+201012345678';
 
   @override
   String get emailNewHint => 'name@example.com';
@@ -2573,4 +2573,9 @@ class SEn extends S {
 
   @override
   String get photoSelectedHint => 'Photo selected';
+
+  @override
+  String fileSelectedHint(String name) {
+    return 'Selected: $name';
+  }
 }

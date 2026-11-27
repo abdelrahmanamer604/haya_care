@@ -13,7 +13,11 @@ class RegisterDoctorExtraSection extends StatefulWidget {
   final TextEditingController licenseController;
   final TextEditingController hospitalController;
   final String avatarPath;
+  final String licenseFilePath;
+  final String qualificationFilePath;
   final VoidCallback? onPickAvatar;
+  final VoidCallback? onPickLicense;
+  final VoidCallback? onPickQualification;
 
   const RegisterDoctorExtraSection({
     super.key,
@@ -22,7 +26,11 @@ class RegisterDoctorExtraSection extends StatefulWidget {
     required this.licenseController,
     required this.hospitalController,
     this.avatarPath = '',
+    this.licenseFilePath = '',
+    this.qualificationFilePath = '',
     this.onPickAvatar,
+    this.onPickLicense,
+    this.onPickQualification,
   });
 
   @override
@@ -120,14 +128,16 @@ class _RegisterDoctorExtraSectionState
           SizedBox(height: 10.h),
           RegisterFileUploadCard(
             title: s.medicalLicenseFile,
-            hint: s.fileFormatHint,
+            hint: widget.licenseFilePath.isNotEmpty ? s.fileSelectedHint(widget.licenseFilePath.split(RegExp(r'[/\\]')).last) : s.fileFormatHint,
             buttonText: s.chooseFile,
+            onTap: widget.onPickLicense,
           ),
           SizedBox(height: 10.h),
           RegisterFileUploadCard(
             title: s.qualificationFile,
-            hint: s.fileFormatHint,
+            hint: widget.qualificationFilePath.isNotEmpty ? s.fileSelectedHint(widget.qualificationFilePath.split(RegExp(r'[/\\]')).last) : s.fileFormatHint,
             buttonText: s.chooseFile,
+            onTap: widget.onPickQualification,
           ),
         ],
       ),
