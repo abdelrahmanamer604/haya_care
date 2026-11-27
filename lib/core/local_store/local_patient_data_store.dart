@@ -122,4 +122,18 @@ class LocalPatientDataStore {
     await prefs.setString(_emergencyKey(uid), jsonEncode(data));
     revision.value++;
   }
+
+  static Future<Map<String, int>> loadThresholds(String uid) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString('hc_thresholds_${uid}_v1');
+    if (raw == null || raw.isEmpty) return {'bpMax': 135, 'sugarMax': 140};
+    final m = jsonDecode(raw) as Map<String, dynamic>;
+    return {'bpMax': m['bpMax'] as int? ?? 135, 'sugarMax': m['sugarMax'] as int? ?? 140};
+  }
+
+  static Future<void> saveThresholds(String uid, int bpMax, int sugarMax) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('hc_thresholds_${uid}_v1', jsonEncode({'bpMax': bpMax, 'sugarMax': sugarMax}));
+    revision.value++;
+  }
 }
