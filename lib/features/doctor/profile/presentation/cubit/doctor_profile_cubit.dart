@@ -32,13 +32,14 @@ class DoctorProfileCubit extends Cubit<DoctorProfileState> {
         name: _currentUser!.fullName,
         specialty: _currentUser!.specialty.isNotEmpty
             ? _currentUser!.specialty
-            : loaded.specialty,
+            : '—',
         clinic: _currentUser!.hospital.isNotEmpty
             ? _currentUser!.hospital
-            : loaded.clinic,
+            : '—',
         experience: _currentUser!.experience.isNotEmpty
             ? _currentUser!.experience
-            : loaded.experience,
+            : '—',
+        bio: '—',
         isAvailable: _currentUser!.isAvailable,
       );
       _repository.updateProfile(loaded);
