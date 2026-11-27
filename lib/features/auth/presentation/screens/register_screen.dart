@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/routing/routes.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
+import 'package:haya_care/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_background_bubbles.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_security_footer.dart';
 import 'package:haya_care/features/auth/presentation/widgets/register/register_form_card.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -15,6 +19,7 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final AuthCubit _authCubit = AuthCubit();
   bool _isDoctor = false;
 
   final _nameController = TextEditingController();
@@ -29,6 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   void dispose() {
+    _authCubit.close();
     _nameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
@@ -39,6 +45,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _licenseController.dispose();
     _hospitalController.dispose();
     super.dispose();
+  }
+
+  Future<void> _handleRegister() async {
+    final s = S.of(context)!;
+    if (_nameController.text.trim().isEmpty ||
+        _emailController.text.trim().isEmpty ||
+        _passwordController.text.isEmpty) {
+      AppFeedback.showError(context, s.authFillRequiredFields);
+      return;
+    }
+    await _authCubit.registerLocal(
+      fullName: _nameController.text,
+      email: _emailController.text,
+      phone: _phoneController.text,
+      password: _passwordController.text,
+      isDoctor: _isDoctor,
+      specialty: _specialtyController.text,
+      hospital: _hospitalController.text,
+      experience: _experienceController.text,
+    );
+    if (!mounted) return;
+    AppFeedback.showSuccess(context, s.authRegisterSuccess);
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      _isDoctor ? Routes.doctorHome : Routes.patientHome,
+      (_) => false,
+    );
   }
 
   @override
@@ -65,6 +97,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       RegisterFormCard(
                         isDoctor: _isDoctor,
                         onTypeChanged: (v) => setState(() => _isDoctor = v),
+                        onRegisterPressed: _handleRegister,
                         nameController: _nameController,
                         phoneController: _phoneController,
                         emailController: _emailController,

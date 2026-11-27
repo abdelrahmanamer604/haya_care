@@ -1804,7 +1804,7 @@ abstract class S {
   /// No description provided for @doctorProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Doctor Profile'**
+  /// **'Professional Profile'**
   String get doctorProfileTitle;
 
   /// No description provided for @aboutDoctorTitle.
@@ -3762,6 +3762,984 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Health data sharing is currently off, so I cannot see your readings or medications. Enable \"Share my health data\" above if you would like me to review them.'**
   String get aiNoDataSharedReply;
+
+  /// No description provided for @doctorMessagesNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get doctorMessagesNav;
+
+  /// No description provided for @doctorNotificationsNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get doctorNotificationsNav;
+
+  /// No description provided for @doctorWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get doctorWelcomeBack;
+
+  /// No description provided for @doctorDemoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. Samer Al-Harbi'**
+  String get doctorDemoName;
+
+  /// No description provided for @doctorDemoSpecialty.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Medicine Consultant'**
+  String get doctorDemoSpecialty;
+
+  /// No description provided for @doctorUnderReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is under review'**
+  String get doctorUnderReviewTitle;
+
+  /// No description provided for @doctorUnderReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can explore your clinical tools, but your profile is not visible to patients until approved by admin.'**
+  String get doctorUnderReviewSubtitle;
+
+  /// No description provided for @doctorStatTotalPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Patients'**
+  String get doctorStatTotalPatients;
+
+  /// No description provided for @doctorStatPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests'**
+  String get doctorStatPendingRequests;
+
+  /// No description provided for @doctorStatNeedsFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Follow-up'**
+  String get doctorStatNeedsFollowUp;
+
+  /// No description provided for @doctorTriageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients Needing Follow-up'**
+  String get doctorTriageTitle;
+
+  /// No description provided for @doctorTriageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted by follow-up priority'**
+  String get doctorTriageSubtitle;
+
+  /// No description provided for @doctorViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get doctorViewAll;
+
+  /// No description provided for @doctorPriorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High Priority'**
+  String get doctorPriorityHigh;
+
+  /// No description provided for @doctorPriorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get doctorPriorityMedium;
+
+  /// No description provided for @doctorSilent3DaysBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent 3+ days'**
+  String get doctorSilent3DaysBadge;
+
+  /// No description provided for @doctorLastBpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Last BP'**
+  String get doctorLastBpShort;
+
+  /// No description provided for @doctorLastSugarShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Sugar'**
+  String get doctorLastSugarShort;
+
+  /// No description provided for @doctorFollowUpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up today'**
+  String get doctorFollowUpToday;
+
+  /// No description provided for @doctorAwaitingReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting reply'**
+  String get doctorAwaitingReply;
+
+  /// No description provided for @doctorNoReading3Days.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading logged for 3 days'**
+  String get doctorNoReading3Days;
+
+  /// No description provided for @doctorNewRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Patient Requests'**
+  String get doctorNewRequestsTitle;
+
+  /// No description provided for @doctorNewRequestsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data sharing & follow-up requests'**
+  String get doctorNewRequestsSubtitle;
+
+  /// No description provided for @doctorAcceptBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get doctorAcceptBtn;
+
+  /// No description provided for @doctorRejectBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get doctorRejectBtn;
+
+  /// No description provided for @doctorDataSharedApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved data sharing'**
+  String get doctorDataSharedApproved;
+
+  /// No description provided for @doctorDataNotSharedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not shared data yet'**
+  String get doctorDataNotSharedYet;
+
+  /// No description provided for @doctorRecentActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get doctorRecentActivityTitle;
+
+  /// No description provided for @doctorRequestAcceptedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient request accepted'**
+  String get doctorRequestAcceptedMsg;
+
+  /// No description provided for @doctorRequestRejectedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient request declined'**
+  String get doctorRequestRejectedMsg;
+
+  /// No description provided for @doctorNoPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending patient requests'**
+  String get doctorNoPendingRequests;
+
+  /// No description provided for @doctorDemoPatient1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmed Khaled'**
+  String get doctorDemoPatient1;
+
+  /// No description provided for @doctorDemoPatient1Time.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour ago'**
+  String get doctorDemoPatient1Time;
+
+  /// No description provided for @doctorDemoPatient2.
+  ///
+  /// In en, this message translates to:
+  /// **'Noura Mohammed'**
+  String get doctorDemoPatient2;
+
+  /// No description provided for @doctorDemoPatient2Time.
+  ///
+  /// In en, this message translates to:
+  /// **'3 hours ago'**
+  String get doctorDemoPatient2Time;
+
+  /// No description provided for @doctorDemoPatient3.
+  ///
+  /// In en, this message translates to:
+  /// **'Khaled Mansour'**
+  String get doctorDemoPatient3;
+
+  /// No description provided for @doctorDemoPatient3Time.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days ago'**
+  String get doctorDemoPatient3Time;
+
+  /// No description provided for @doctorDemoReq1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sara Mohammed'**
+  String get doctorDemoReq1;
+
+  /// No description provided for @doctorDemoReq1Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested 2 hours ago'**
+  String get doctorDemoReq1Time;
+
+  /// No description provided for @doctorDemoReq2.
+  ///
+  /// In en, this message translates to:
+  /// **'Omar Ali'**
+  String get doctorDemoReq2;
+
+  /// No description provided for @doctorDemoReq2Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested 1 day ago'**
+  String get doctorDemoReq2Time;
+
+  /// No description provided for @doctorDemoAct1.
+  ///
+  /// In en, this message translates to:
+  /// **'New reading from Ahmed Khaled'**
+  String get doctorDemoAct1;
+
+  /// No description provided for @doctorDemoAct2.
+  ///
+  /// In en, this message translates to:
+  /// **'New message from Sara Mohammed'**
+  String get doctorDemoAct2;
+
+  /// No description provided for @doctorDemoAct3.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed follow-up for Noura Mohammed'**
+  String get doctorDemoAct3;
+
+  /// No description provided for @doctorDemoAct3Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get doctorDemoAct3Time;
+
+  /// No description provided for @doctorNotifSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient alerts, requests & account status'**
+  String get doctorNotifSubtitle;
+
+  /// No description provided for @doctorNotifUrgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent Reading Alert'**
+  String get doctorNotifUrgentTitle;
+
+  /// No description provided for @doctorNotifUrgentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmed Khaled logged blood pressure 148/94 mmHg'**
+  String get doctorNotifUrgentBody;
+
+  /// No description provided for @doctorNotifRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Follow-up Request'**
+  String get doctorNotifRequestTitle;
+
+  /// No description provided for @doctorNotifRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sara Mohammed requested to share data and follow up'**
+  String get doctorNotifRequestBody;
+
+  /// No description provided for @doctorNotifApprovalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Review Status'**
+  String get doctorNotifApprovalTitle;
+
+  /// No description provided for @doctorNotifApprovalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account verification request is under admin review'**
+  String get doctorNotifApprovalBody;
+
+  /// No description provided for @doctorNotifMsgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Patient Message'**
+  String get doctorNotifMsgTitle;
+
+  /// No description provided for @doctorNotifMsgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sara Mohammed sent you a new message'**
+  String get doctorNotifMsgBody;
+
+  /// No description provided for @doctorNotifEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get doctorNotifEmptyTitle;
+
+  /// No description provided for @doctorNotifEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up! New patient alerts and updates will appear here.'**
+  String get doctorNotifEmptySubtitle;
+
+  /// No description provided for @doctorNotifBadgeUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get doctorNotifBadgeUrgent;
+
+  /// No description provided for @doctorNotifBadgeFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get doctorNotifBadgeFollowUp;
+
+  /// No description provided for @doctorNotifBadgeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get doctorNotifBadgeInfo;
+
+  /// No description provided for @doctorEmptyTriageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No patients need follow-up'**
+  String get doctorEmptyTriageTitle;
+
+  /// No description provided for @doctorEmptyTriageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients with abnormal readings or 3-day silence will appear here.'**
+  String get doctorEmptyTriageSub;
+
+  /// No description provided for @doctorEmptyPatientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No patients yet'**
+  String get doctorEmptyPatientsTitle;
+
+  /// No description provided for @doctorEmptyPatientsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted patients will appear here once your account is approved.'**
+  String get doctorEmptyPatientsSub;
+
+  /// No description provided for @doctorEmptySearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching patient'**
+  String get doctorEmptySearchTitle;
+
+  /// No description provided for @doctorEmptySearchSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No patient found with this name. Try another search.'**
+  String get doctorEmptySearchSub;
+
+  /// No description provided for @doctorPatientsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up & care management'**
+  String get doctorPatientsSubtitle;
+
+  /// No description provided for @doctorSearchPatientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by patient name'**
+  String get doctorSearchPatientHint;
+
+  /// No description provided for @doctorFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get doctorFilterAll;
+
+  /// No description provided for @doctorFilterFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Follow-up'**
+  String get doctorFilterFollowUp;
+
+  /// No description provided for @doctorFilterStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable'**
+  String get doctorFilterStable;
+
+  /// No description provided for @doctorStatusHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get doctorStatusHigh;
+
+  /// No description provided for @doctorStatusMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get doctorStatusMedium;
+
+  /// No description provided for @doctorStatusNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get doctorStatusNormal;
+
+  /// No description provided for @doctorStatusRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted'**
+  String get doctorStatusRestricted;
+
+  /// No description provided for @doctorNoSharedData.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared data'**
+  String get doctorNoSharedData;
+
+  /// No description provided for @doctorRestrictedAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted access'**
+  String get doctorRestrictedAccess;
+
+  /// No description provided for @doctorTriageSafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings are used only to prioritize follow-up and do not constitute an automated diagnosis.'**
+  String get doctorTriageSafetyNote;
+
+  /// No description provided for @doctorPatientDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient File'**
+  String get doctorPatientDetailTitle;
+
+  /// No description provided for @doctorLatestReadingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Readings'**
+  String get doctorLatestReadingsTitle;
+
+  /// No description provided for @doctorRestrictedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This patient has not shared their health data yet. Clinical tools unlock after consent.'**
+  String get doctorRestrictedBanner;
+
+  /// No description provided for @doctorClinicalToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical Tools'**
+  String get doctorClinicalToolsTitle;
+
+  /// No description provided for @doctorAddPrescriptionBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Write Prescription'**
+  String get doctorAddPrescriptionBtn;
+
+  /// No description provided for @doctorSetThresholdsBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Thresholds'**
+  String get doctorSetThresholdsBtn;
+
+  /// No description provided for @doctorPrivateNotesBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Private Notes'**
+  String get doctorPrivateNotesBtn;
+
+  /// No description provided for @doctorQuickReplyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Reply'**
+  String get doctorQuickReplyBtn;
+
+  /// No description provided for @doctorEndCareBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'End Care Relationship'**
+  String get doctorEndCareBtn;
+
+  /// No description provided for @doctorPrescriptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get doctorPrescriptionsTitle;
+
+  /// No description provided for @doctorThresholdsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Limits (set by you)'**
+  String get doctorThresholdsSummary;
+
+  /// No description provided for @doctorPrivateNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private Doctor Notes'**
+  String get doctorPrivateNotesTitle;
+
+  /// No description provided for @doctorPrescriptionNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication & dosage (e.g. Amlodipine 5mg)'**
+  String get doctorPrescriptionNameHint;
+
+  /// No description provided for @doctorPrescriptionInstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions (e.g. Once daily after breakfast)'**
+  String get doctorPrescriptionInstHint;
+
+  /// No description provided for @doctorPrivateNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Private clinical note (visible only to you)...'**
+  String get doctorPrivateNoteHint;
+
+  /// No description provided for @doctorActionAttributedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, attributed to you, and patient notified'**
+  String get doctorActionAttributedMsg;
+
+  /// No description provided for @doctorPrivateNoteSavedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Private note saved'**
+  String get doctorPrivateNoteSavedMsg;
+
+  /// No description provided for @doctorCareEndedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Care relationship ended — tools disabled, log kept'**
+  String get doctorCareEndedMsg;
+
+  /// No description provided for @doctorDemoPatient4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sara Abdullah'**
+  String get doctorDemoPatient4;
+
+  /// No description provided for @doctorDemoPatient5.
+  ///
+  /// In en, this message translates to:
+  /// **'Omar Ali'**
+  String get doctorDemoPatient5;
+
+  /// No description provided for @doctorQuickReplySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Please rest 5 minutes and retake your reading today.'**
+  String get doctorQuickReplySample;
+
+  /// No description provided for @doctorSimulateApprovalBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate Admin Approval'**
+  String get doctorSimulateApprovalBtn;
+
+  /// No description provided for @doctorAccountApprovedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Account approved! Patient requests are now arriving.'**
+  String get doctorAccountApprovedMsg;
+
+  /// No description provided for @doctorEmptyRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests'**
+  String get doctorEmptyRequestsTitle;
+
+  /// No description provided for @doctorEmptyRequestsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New patient follow-up requests will appear here.'**
+  String get doctorEmptyRequestsSub;
+
+  /// No description provided for @doctorMessagesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure communication with your patients'**
+  String get doctorMessagesSubtitle;
+
+  /// No description provided for @doctorSearchMessagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search conversations'**
+  String get doctorSearchMessagesHint;
+
+  /// No description provided for @doctorEmptyMessagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
+  String get doctorEmptyMessagesTitle;
+
+  /// No description provided for @doctorEmptyMessagesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient messages will appear here once care links are active.'**
+  String get doctorEmptyMessagesSub;
+
+  /// No description provided for @doctorQuickRepliesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Replies'**
+  String get doctorQuickRepliesLabel;
+
+  /// No description provided for @doctorQuickReply1.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest 5 mins and recheck'**
+  String get doctorQuickReply1;
+
+  /// No description provided for @doctorQuickReply2.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep taking your dose as prescribed'**
+  String get doctorQuickReply2;
+
+  /// No description provided for @doctorQuickReply3.
+  ///
+  /// In en, this message translates to:
+  /// **'Please book a clinic visit soon'**
+  String get doctorQuickReply3;
+
+  /// No description provided for @doctorChatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message to your patient...'**
+  String get doctorChatInputHint;
+
+  /// No description provided for @doctorDemoMsg1.
+  ///
+  /// In en, this message translates to:
+  /// **'I just logged my new blood pressure reading.'**
+  String get doctorDemoMsg1;
+
+  /// No description provided for @doctorDemoMsg2.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you doctor, I will follow the plan.'**
+  String get doctorDemoMsg2;
+
+  /// No description provided for @doctorDemoMsg3.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we adjust the follow-up appointment?'**
+  String get doctorDemoMsg3;
+
+  /// No description provided for @doctorDemoTime1024.
+  ///
+  /// In en, this message translates to:
+  /// **'10:24 AM'**
+  String get doctorDemoTime1024;
+
+  /// No description provided for @doctorDemoTimeSunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get doctorDemoTimeSunday;
+
+  /// No description provided for @doctorReplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get doctorReplyAction;
+
+  /// No description provided for @doctorReplyingToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to'**
+  String get doctorReplyingToLabel;
+
+  /// No description provided for @doctorProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your credentials & work preferences'**
+  String get doctorProfileSubtitle;
+
+  /// No description provided for @doctorVerifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Verified'**
+  String get doctorVerifiedBadge;
+
+  /// No description provided for @doctorProfessionalInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Information'**
+  String get doctorProfessionalInfoTitle;
+
+  /// No description provided for @doctorSpecialtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialty'**
+  String get doctorSpecialtyLabel;
+
+  /// No description provided for @doctorClinicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic'**
+  String get doctorClinicLabel;
+
+  /// No description provided for @doctorDemoClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Shifa Medical Center'**
+  String get doctorDemoClinic;
+
+  /// No description provided for @doctorExperienceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of Experience'**
+  String get doctorExperienceLabel;
+
+  /// No description provided for @doctorDemoExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'12 years'**
+  String get doctorDemoExperience;
+
+  /// No description provided for @doctorLicenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'License Number'**
+  String get doctorLicenseLabel;
+
+  /// No description provided for @doctorBioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get doctorBioLabel;
+
+  /// No description provided for @doctorDemoBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Family medicine consultant focused on chronic hypertension and diabetes care.'**
+  String get doctorDemoBio;
+
+  /// No description provided for @doctorAvailabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability & Alerts'**
+  String get doctorAvailabilityTitle;
+
+  /// No description provided for @doctorAvailableFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Available for follow-up'**
+  String get doctorAvailableFollowUp;
+
+  /// No description provided for @doctorAvailableFollowUpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive new patient follow-up requests'**
+  String get doctorAvailableFollowUpSub;
+
+  /// No description provided for @doctorPatientAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Alerts'**
+  String get doctorPatientAlertsTitle;
+
+  /// No description provided for @doctorPatientAlertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings, messages & follow-up requests'**
+  String get doctorPatientAlertsSub;
+
+  /// No description provided for @doctorWorkHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Working Hours'**
+  String get doctorWorkHoursTitle;
+
+  /// No description provided for @doctorWorkDaysSunTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday – Tuesday'**
+  String get doctorWorkDaysSunTue;
+
+  /// No description provided for @doctorWorkHoursSunTueVal.
+  ///
+  /// In en, this message translates to:
+  /// **'10:00 AM – 6:00 PM'**
+  String get doctorWorkHoursSunTueVal;
+
+  /// No description provided for @doctorWorkDayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get doctorWorkDayThu;
+
+  /// No description provided for @doctorWorkHoursThuVal.
+  ///
+  /// In en, this message translates to:
+  /// **'9:00 AM – 2:00 PM'**
+  String get doctorWorkHoursThuVal;
+
+  /// No description provided for @doctorEditProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Professional Info'**
+  String get doctorEditProfileTitle;
+
+  /// No description provided for @doctorProfileSavedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional profile updated'**
+  String get doctorProfileSavedMsg;
+
+  /// No description provided for @doctorAvailabilityOnMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'You are now available for patient follow-up requests'**
+  String get doctorAvailabilityOnMsg;
+
+  /// No description provided for @doctorAvailabilityOffMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'New follow-up requests are now paused'**
+  String get doctorAvailabilityOffMsg;
+
+  /// No description provided for @doctorNewReadingAlertPushed.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient alerts enabled — new reading alert received'**
+  String get doctorNewReadingAlertPushed;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Account not found or incorrect password. Please register first.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authFillRequiredFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in all required fields'**
+  String get authFillRequiredFields;
+
+  /// No description provided for @authRegisterSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created successfully'**
+  String get authRegisterSuccess;
+
+  /// No description provided for @noAvailableDoctorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Available Doctors'**
+  String get noAvailableDoctorsTitle;
+
+  /// No description provided for @noAvailableDoctorsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors will appear here once they enable availability for follow-up'**
+  String get noAvailableDoctorsSubtitle;
+
+  /// No description provided for @shareHealthDataOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my health readings & medications'**
+  String get shareHealthDataOption;
+
+  /// No description provided for @shareHealthDataOptionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow this doctor to view your recorded vitals and medications'**
+  String get shareHealthDataOptionSub;
+
+  /// No description provided for @sendCareRequestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Follow-up Request'**
+  String get sendCareRequestButton;
+
+  /// No description provided for @cancelCareRequestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Request'**
+  String get cancelCareRequestButton;
+
+  /// No description provided for @careRequestPendingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Approval'**
+  String get careRequestPendingBadge;
+
+  /// No description provided for @careRequestAcceptedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get careRequestAcceptedBadge;
+
+  /// No description provided for @careRequestSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up request sent to Dr. {name}'**
+  String careRequestSentSuccess(String name);
+
+  /// No description provided for @careRequestCancelledInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up request cancelled'**
+  String get careRequestCancelledInfo;
+
+  /// No description provided for @patientDataNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient chose not to share health readings'**
+  String get patientDataNotShared;
+
+  /// No description provided for @patientDataSharedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Health readings shared'**
+  String get patientDataSharedLabel;
+
+  /// No description provided for @patientNotifAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Accepted'**
+  String get patientNotifAcceptedTitle;
+
+  /// No description provided for @patientNotifAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. {name} accepted your follow-up request'**
+  String patientNotifAcceptedBody(String name);
+
+  /// No description provided for @patientNotifDeclinedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Declined'**
+  String get patientNotifDeclinedTitle;
+
+  /// No description provided for @patientNotifDeclinedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. {name} declined your follow-up request'**
+  String patientNotifDeclinedBody(String name);
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

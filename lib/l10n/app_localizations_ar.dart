@@ -883,7 +883,7 @@ class SAr extends S {
   String get patientsLabel => 'مراجع';
 
   @override
-  String get doctorProfileTitle => 'ملف الطبيب';
+  String get doctorProfileTitle => 'الملف المهني';
 
   @override
   String get aboutDoctorTitle => 'نبذة عن الطبيب';
@@ -1896,4 +1896,522 @@ class SAr extends S {
   @override
   String get aiNoDataSharedReply =>
       'مشاركة بياناتك الصحية مطفأة حالياً، لذلك لا أرى قراءاتك أو أدويتك ولن أخمّنها. يمكنك تفعيل «مشاركة بياناتي الصحية» بالأعلى إذا رغبت في مراجعتها.';
+
+  @override
+  String get doctorMessagesNav => 'الرسائل';
+
+  @override
+  String get doctorNotificationsNav => 'الإشعارات';
+
+  @override
+  String get doctorWelcomeBack => 'مرحباً بعودتك';
+
+  @override
+  String get doctorDemoName => 'د. سامر الحربي';
+
+  @override
+  String get doctorDemoSpecialty => 'استشاري طب الأسرة';
+
+  @override
+  String get doctorUnderReviewTitle => 'حسابك تحت المراجعة';
+
+  @override
+  String get doctorUnderReviewSubtitle =>
+      'يمكنك استعراض أدواتك، لكن حسابك لا يظهر للمرضى بعد حتى يتم اعتماده من الإدارة.';
+
+  @override
+  String get doctorStatTotalPatients => 'إجمالي المرضى';
+
+  @override
+  String get doctorStatPendingRequests => 'طلبات معلقة';
+
+  @override
+  String get doctorStatNeedsFollowUp => 'بحاجة لمتابعة';
+
+  @override
+  String get doctorTriageTitle => 'مرضى بحاجة للمتابعة';
+
+  @override
+  String get doctorTriageSubtitle => 'مرتبة حسب أولوية المتابعة';
+
+  @override
+  String get doctorViewAll => 'عرض الكل';
+
+  @override
+  String get doctorPriorityHigh => 'أولوية عالية';
+
+  @override
+  String get doctorPriorityMedium => 'متوسطة';
+
+  @override
+  String get doctorSilent3DaysBadge => 'صامت 3 أيام';
+
+  @override
+  String get doctorLastBpShort => 'آخر ضغط';
+
+  @override
+  String get doctorLastSugarShort => 'آخر سكر';
+
+  @override
+  String get doctorFollowUpToday => 'متابعة اليوم';
+
+  @override
+  String get doctorAwaitingReply => 'بانتظار الرد';
+
+  @override
+  String get doctorNoReading3Days => 'لم يسجل قراءة منذ 3 أيام';
+
+  @override
+  String get doctorNewRequestsTitle => 'طلبات مرضى جدد';
+
+  @override
+  String get doctorNewRequestsSubtitle => 'طلبات مشاركة البيانات والمتابعة';
+
+  @override
+  String get doctorAcceptBtn => 'قبول';
+
+  @override
+  String get doctorRejectBtn => 'رفض';
+
+  @override
+  String get doctorDataSharedApproved => 'وافق على مشاركة البيانات';
+
+  @override
+  String get doctorDataNotSharedYet => 'لم يشارك البيانات بعد';
+
+  @override
+  String get doctorRecentActivityTitle => 'آخر النشاطات';
+
+  @override
+  String get doctorRequestAcceptedMsg => 'تم قبول طلب المريض';
+
+  @override
+  String get doctorRequestRejectedMsg => 'تم رفض طلب المريض';
+
+  @override
+  String get doctorNoPendingRequests => 'لا توجد طلبات مرضى معلقة';
+
+  @override
+  String get doctorDemoPatient1 => 'أحمد خالد';
+
+  @override
+  String get doctorDemoPatient1Time => 'منذ ساعة';
+
+  @override
+  String get doctorDemoPatient2 => 'نورة محمد';
+
+  @override
+  String get doctorDemoPatient2Time => 'منذ 3 ساعات';
+
+  @override
+  String get doctorDemoPatient3 => 'خالد منصور';
+
+  @override
+  String get doctorDemoPatient3Time => 'منذ 3 أيام';
+
+  @override
+  String get doctorDemoReq1 => 'سارة محمد';
+
+  @override
+  String get doctorDemoReq1Time => 'طلب منذ ساعتين';
+
+  @override
+  String get doctorDemoReq2 => 'عمر علي';
+
+  @override
+  String get doctorDemoReq2Time => 'طلب منذ يوم';
+
+  @override
+  String get doctorDemoAct1 => 'قراءة جديدة من أحمد خالد';
+
+  @override
+  String get doctorDemoAct2 => 'رسالة جديدة من سارة محمد';
+
+  @override
+  String get doctorDemoAct3 => 'اكتملت متابعة نورة محمد';
+
+  @override
+  String get doctorDemoAct3Time => 'أمس';
+
+  @override
+  String get doctorNotifSubtitle => 'تنبيهات المرضى، الطلبات وحالة الحساب';
+
+  @override
+  String get doctorNotifUrgentTitle => 'تنبيه قراءة خطرة';
+
+  @override
+  String get doctorNotifUrgentBody => 'سجل أحمد خالد قراءة ضغط دم 148/94 mmHg';
+
+  @override
+  String get doctorNotifRequestTitle => 'طلب متابعة جديد';
+
+  @override
+  String get doctorNotifRequestBody =>
+      'أرسلت سارة محمد طلب مشاركة بيانات ومتابعة';
+
+  @override
+  String get doctorNotifApprovalTitle => 'حالة اعتماد الحساب';
+
+  @override
+  String get doctorNotifApprovalBody =>
+      'طلب اعتماد حسابك قيد المراجعة من الإدارة حالياً';
+
+  @override
+  String get doctorNotifMsgTitle => 'رسالة جديدة من مريض';
+
+  @override
+  String get doctorNotifMsgBody => 'أرسلت لك سارة محمد رسالة جديدة';
+
+  @override
+  String get doctorNotifEmptyTitle => 'لا توجد إشعارات';
+
+  @override
+  String get doctorNotifEmptySubtitle =>
+      'ستظهر هنا تنبيهات القراءات الخطرة وطلبات المرضى وتحديثات الاعتماد.';
+
+  @override
+  String get doctorNotifBadgeUrgent => 'عاجل';
+
+  @override
+  String get doctorNotifBadgeFollowUp => 'للمتابعة';
+
+  @override
+  String get doctorNotifBadgeInfo => 'معلومة';
+
+  @override
+  String get doctorEmptyTriageTitle => 'لا يوجد مرضى بحاجة للمتابعة';
+
+  @override
+  String get doctorEmptyTriageSub =>
+      'سيظهر هنا من تجاوزت قراءاته الحدود أو لم يسجل منذ 3 أيام.';
+
+  @override
+  String get doctorEmptyPatientsTitle => 'لا يوجد مرضى حالياً';
+
+  @override
+  String get doctorEmptyPatientsSub =>
+      'سيظهر مرضاك المقبولون هنا بعد اعتماد الحساب وقبول الطلبات.';
+
+  @override
+  String get doctorEmptySearchTitle => 'لا يوجد مريض بهذا الاسم';
+
+  @override
+  String get doctorEmptySearchSub => 'جرّب البحث باسم آخر أو أعد ضبط الفلتر.';
+
+  @override
+  String get doctorPatientsSubtitle => 'إدارة المتابعة والرعاية';
+
+  @override
+  String get doctorSearchPatientHint => 'ابحث باسم المريض';
+
+  @override
+  String get doctorFilterAll => 'الكل';
+
+  @override
+  String get doctorFilterFollowUp => 'بحاجة لمتابعة';
+
+  @override
+  String get doctorFilterStable => 'مستقر';
+
+  @override
+  String get doctorStatusHigh => 'عالية';
+
+  @override
+  String get doctorStatusMedium => 'متوسطة';
+
+  @override
+  String get doctorStatusNormal => 'طبيعية';
+
+  @override
+  String get doctorStatusRestricted => 'مقيد';
+
+  @override
+  String get doctorNoSharedData => 'لا توجد بيانات مشتركة';
+
+  @override
+  String get doctorRestrictedAccess => 'وصول مقيد';
+
+  @override
+  String get doctorTriageSafetyNote =>
+      'تُستخدم القراءات لترتيب أولوية المتابعة فقط، ولا تمثل تشخيصاً تلقائياً.';
+
+  @override
+  String get doctorPatientDetailTitle => 'ملف المريض';
+
+  @override
+  String get doctorLatestReadingsTitle => 'آخر القراءات';
+
+  @override
+  String get doctorRestrictedBanner =>
+      'لم يوافق هذا المريض على مشاركة بياناته الصحية بعد. تتفعل الأدوات بعد الموافقة.';
+
+  @override
+  String get doctorClinicalToolsTitle => 'أدوات الطبيب';
+
+  @override
+  String get doctorAddPrescriptionBtn => 'إصدار وصفة';
+
+  @override
+  String get doctorSetThresholdsBtn => 'حدود التنبيه';
+
+  @override
+  String get doctorPrivateNotesBtn => 'ملاحظات خاصة';
+
+  @override
+  String get doctorQuickReplyBtn => 'رد سريع';
+
+  @override
+  String get doctorEndCareBtn => 'إنهاء العلاقة';
+
+  @override
+  String get doctorPrescriptionsTitle => 'الوصفات الطبية';
+
+  @override
+  String get doctorThresholdsSummary => 'حدود التنبيه (مضبوطة بواسطتك)';
+
+  @override
+  String get doctorPrivateNotesTitle => 'ملاحظات الطبيب الخاصة';
+
+  @override
+  String get doctorPrescriptionNameHint =>
+      'اسم الدواء والجرعة (مثال: أملوديبين 5 ملغ)';
+
+  @override
+  String get doctorPrescriptionInstHint =>
+      'التعليمات (مثال: قرص واحد بعد الإفطار)';
+
+  @override
+  String get doctorPrivateNoteHint => 'ملاحظة خاصة بك فقط...';
+
+  @override
+  String get doctorActionAttributedMsg =>
+      'تم الحفظ ونسب الإجراء لك وإشعار المريض';
+
+  @override
+  String get doctorPrivateNoteSavedMsg => 'تم حفظ الملاحظة الخاصة';
+
+  @override
+  String get doctorCareEndedMsg =>
+      'تم إنهاء العلاقة — توقفت الأدوات مع بقاء السجل';
+
+  @override
+  String get doctorDemoPatient4 => 'سارة عبدالله';
+
+  @override
+  String get doctorDemoPatient5 => 'عمر علي';
+
+  @override
+  String get doctorQuickReplySample =>
+      'يرجى الراحة 5 دقائق وإعادة قياس الضغط اليوم.';
+
+  @override
+  String get doctorSimulateApprovalBtn => 'محاكاة اعتماد الإدارة';
+
+  @override
+  String get doctorAccountApprovedMsg =>
+      'تم اعتماد حسابك! بدأت طلبات المرضى بالوصول.';
+
+  @override
+  String get doctorEmptyRequestsTitle => 'لا توجد طلبات جديدة';
+
+  @override
+  String get doctorEmptyRequestsSub =>
+      'ستظهر هنا طلبات المرضى الجدد للمتابعة ومشاركة البيانات.';
+
+  @override
+  String get doctorMessagesSubtitle => 'تواصل آمن مع مرضاك';
+
+  @override
+  String get doctorSearchMessagesHint => 'ابحث في المحادثات';
+
+  @override
+  String get doctorEmptyMessagesTitle => 'لا توجد محادثات بعد';
+
+  @override
+  String get doctorEmptyMessagesSub =>
+      'ستظهر هنا رسائل المرضى بمجرد تفعيل روابط المتابعة.';
+
+  @override
+  String get doctorQuickRepliesLabel => 'ردود سريعة';
+
+  @override
+  String get doctorQuickReply1 => 'استرح 5 دقائق وأعد القياس';
+
+  @override
+  String get doctorQuickReply2 => 'استمر على الجرعة الموصوفة';
+
+  @override
+  String get doctorQuickReply3 => 'يرجى حجز زيارة للعيادة قريباً';
+
+  @override
+  String get doctorChatInputHint => 'اكتب رسالة لمريضك...';
+
+  @override
+  String get doctorDemoMsg1 => 'أرسلت قراءة الضغط الجديدة.';
+
+  @override
+  String get doctorDemoMsg2 => 'شكراً دكتور، سألتزم بالخطة.';
+
+  @override
+  String get doctorDemoMsg3 => 'هل يمكن تعديل موعد المتابعة؟';
+
+  @override
+  String get doctorDemoTime1024 => '10:24 ص';
+
+  @override
+  String get doctorDemoTimeSunday => 'الأحد';
+
+  @override
+  String get doctorReplyAction => 'رد';
+
+  @override
+  String get doctorReplyingToLabel => 'الرد على';
+
+  @override
+  String get doctorProfileSubtitle => 'معلوماتك وإعدادات العمل';
+
+  @override
+  String get doctorVerifiedBadge => 'الحساب موثّق';
+
+  @override
+  String get doctorProfessionalInfoTitle => 'المعلومات المهنية';
+
+  @override
+  String get doctorSpecialtyLabel => 'التخصص';
+
+  @override
+  String get doctorClinicLabel => 'العيادة';
+
+  @override
+  String get doctorDemoClinic => 'مركز الشفاء الطبي';
+
+  @override
+  String get doctorExperienceLabel => 'سنوات الخبرة';
+
+  @override
+  String get doctorDemoExperience => '12 سنة';
+
+  @override
+  String get doctorLicenseLabel => 'رقم الترخيص';
+
+  @override
+  String get doctorBioLabel => 'النبذة';
+
+  @override
+  String get doctorDemoBio =>
+      'استشاري طب الأسرة ومتابعة أمراض الضغط والسكري المزمنة.';
+
+  @override
+  String get doctorAvailabilityTitle => 'التوفر والإشعارات';
+
+  @override
+  String get doctorAvailableFollowUp => 'متاح للمتابعة';
+
+  @override
+  String get doctorAvailableFollowUpSub => 'استقبال طلبات مرضى جدد';
+
+  @override
+  String get doctorPatientAlertsTitle => 'إشعارات المرضى';
+
+  @override
+  String get doctorPatientAlertsSub => 'القراءات والرسائل وطلبات المتابعة';
+
+  @override
+  String get doctorWorkHoursTitle => 'ساعات العمل';
+
+  @override
+  String get doctorWorkDaysSunTue => 'الأحد – الثلاثاء';
+
+  @override
+  String get doctorWorkHoursSunTueVal => '10:00 ص – 6:00 م';
+
+  @override
+  String get doctorWorkDayThu => 'الخميس';
+
+  @override
+  String get doctorWorkHoursThuVal => '9:00 ص – 2:00 م';
+
+  @override
+  String get doctorEditProfileTitle => 'تعديل المعلومات المهنية';
+
+  @override
+  String get doctorProfileSavedMsg => 'تم تحديث الملف المهني';
+
+  @override
+  String get doctorAvailabilityOnMsg =>
+      'أنت الآن متاح لاستقبال طلبات المتابعة من المرضى';
+
+  @override
+  String get doctorAvailabilityOffMsg =>
+      'تم إيقاف استقبال طلبات المتابعة الجديدة';
+
+  @override
+  String get doctorNewReadingAlertPushed =>
+      'تم تفعيل إشعارات المرضى — وصلك تنبيه قراءة جديدة';
+
+  @override
+  String get authInvalidCredentials =>
+      'الحساب غير موجود أو كلمة المرور غير صحيحة. يرجى إنشاء حساب أولاً.';
+
+  @override
+  String get authFillRequiredFields => 'يرجى ملء جميع الحقول المطلوبة';
+
+  @override
+  String get authRegisterSuccess => 'تم إنشاء الحساب بنجاح';
+
+  @override
+  String get noAvailableDoctorsTitle => 'لا يوجد أطباء متاحون حالياً';
+
+  @override
+  String get noAvailableDoctorsSubtitle =>
+      'سيظهر الأطباء هنا بمجرد تفعيلهم لحالة متاح للمتابعة';
+
+  @override
+  String get shareHealthDataOption => 'مشاركة قراءاتي الصحية وأدويتي مع الطبيب';
+
+  @override
+  String get shareHealthDataOptionSub =>
+      'السماح للطبيب بالاطلاع على قراءاتك وأدويتك المسجلة';
+
+  @override
+  String get sendCareRequestButton => 'إرسال طلب متابعة';
+
+  @override
+  String get cancelCareRequestButton => 'إلغاء الطلب';
+
+  @override
+  String get careRequestPendingBadge => 'بانتظار موافقة الطبيب';
+
+  @override
+  String get careRequestAcceptedBadge => 'متصل للمتابعة';
+
+  @override
+  String careRequestSentSuccess(String name) {
+    return 'تم إرسال طلب المتابعة إلى د. $name';
+  }
+
+  @override
+  String get careRequestCancelledInfo => 'تم إلغاء طلب المتابعة';
+
+  @override
+  String get patientDataNotShared => 'المريض اختار عدم مشاركة قراءاته الصحية';
+
+  @override
+  String get patientDataSharedLabel => 'القراءات الصحية مشاركة';
+
+  @override
+  String get patientNotifAcceptedTitle => 'تم قبول طلب المتابعة';
+
+  @override
+  String patientNotifAcceptedBody(String name) {
+    return 'وافق د. $name على طلب المتابعة الخاص بك';
+  }
+
+  @override
+  String get patientNotifDeclinedTitle => 'تم رفض طلب المتابعة';
+
+  @override
+  String patientNotifDeclinedBody(String name) {
+    return 'اعتذر د. $name عن طلب المتابعة الخاص بك';
+  }
 }
