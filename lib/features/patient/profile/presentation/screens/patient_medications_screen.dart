@@ -54,6 +54,8 @@ class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
             bloc: _cubit,
             builder: (context, state) {
               final doses = state.doses;
+              final takenCount = doses.where((d) => state.isTaken(d)).length;
+              final adherence = doses.isEmpty ? '0%' : '${((takenCount / doses.length) * 100).round()}%';
               return StickyPullHeaderScrollView(
                 headerHeight: 54,
                 header: Row(
@@ -83,7 +85,7 @@ class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
                   SizedBox(height: 2.h),
                   Text(s.medicationsPageSubtitle, style: textTheme.bodySmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText)),
                   SizedBox(height: 18.h),
-                  MedicationsSummaryBanner(activeCount: doses.length, adherencePercent: '89%'),
+                  MedicationsSummaryBanner(activeCount: doses.length, adherencePercent: adherence),
                   SizedBox(height: 20.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

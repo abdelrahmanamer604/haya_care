@@ -122,24 +122,23 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
         'note': r.note,
         'status': r.status.name,
         'daysAgo': r.daysAgo,
+        'timestampIso': DateTime.now().subtract(Duration(days: r.daysAgo)).toIso8601String(),
       };
 
-  VitalReadingModel _fromJson(Map<String, dynamic> j) => VitalReadingModel(
-        id: j['id'] as String? ?? '',
-        category: VitalCategory.values.firstWhere(
-          (c) => c.name == j['category'],
-          orElse: () => VitalCategory.bloodPressure,
-        ),
-        value: j['value'] as String? ?? '',
-        unit: j['unit'] as String? ?? '',
-        timeLabel: j['timeLabel'] as String? ?? '',
-        note: j['note'] as String? ?? '',
-        status: VitalStatus.values.firstWhere(
-          (s) => s.name == j['status'],
-          orElse: () => VitalStatus.normal,
-        ),
-        daysAgo: j['daysAgo'] as int? ?? 0,
-      );
+  VitalReadingModel _fromJson(Map<String, dynamic> j) {
+    final ts = DateTime.tryParse(j['timestampIso'] as String? ?? '');
+    final computedDays = ts != null ? DateTime.now().difference(ts).inDays : (j['daysAgo'] as int? ?? 0);
+    return VitalReadingModel(
+      id: j['id'] as String? ?? '',
+      category: VitalCategory.values.firstWhere((c) => c.name == j['category'], orElse: () => VitalCategory.bloodPressure),
+      value: j['value'] as String? ?? '',
+      unit: j['unit'] as String? ?? '',
+      timeLabel: j['timeLabel'] as String? ?? '',
+      note: j['note'] as String? ?? '',
+      status: VitalStatus.values.firstWhere((s) => s.name == j['status'], orElse: () => VitalStatus.normal),
+      daysAgo: computedDays,
+    );
+  }
 
   String _unitForCategory(S s, VitalCategory category) => switch (category) {
         VitalCategory.bloodPressure => s.bloodPressureUnit,

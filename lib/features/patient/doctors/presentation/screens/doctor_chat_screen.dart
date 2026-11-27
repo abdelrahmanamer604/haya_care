@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/features/patient/doctors/data/models/chat_message_model.dart';
@@ -15,7 +17,6 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorChatScreen extends StatefulWidget {
   final DoctorModel doctor;
-
   const DoctorChatScreen({super.key, required this.doctor});
 
   @override
@@ -28,9 +29,9 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
   final ScrollController _scrollController = ScrollController();
 
   @override
-  void initState() {
-    super.initState();
-    _cubit.loadMessages(widget.doctor.id);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cubit.loadMessages(widget.doctor.id, localeName: S.of(context)!.localeName);
   }
 
   @override
@@ -44,104 +45,94 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 240),
-          curve: Curves.easeOut,
-        );
+        _scrollController.animateTo(_scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 240), curve: Curves.easeOut);
       }
     });
   }
 
-  void _handleSend(S s) {
-    final text = _textController.text.trim();
-    if (text.isEmpty) return;
-    _cubit.sendTextMessage(text, s.chatJustNow);
-    _textController.clear();
-    _scrollToBottom();
-  }
-
-  void _handleAttachVital(S s) {
-    _cubit.sendVitalCard(
-      title: s.bloodPressure,
-      value: s.chatReadingValue,
-      status: s.normalStatus,
-      time: s.chatDemoVitalTime,
+  Future<void> _confirmClear(S s) async {
+    final ok = await AppFeedback.showConfirmDialog(
+      context,
+      title: s.clearChatConfirmTitle,
+      message: s.clearChatConfirmMessage,
+      confirmLabel: s.clearChatAction,
+      cancelLabel: s.cancelButton,
+      confirmColor: AppColors.heartRateRed,
     );
-    _scrollToBottom();
+    if (ok) await _cubit.clearChat();
   }
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context)!;
-    final theme = context.theme;
     final colors = context.appColors;
     final textTheme = context.textTheme;
 
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
-        backgroundColor: theme.scaffoldBackgroundColor,
-        body: Column(
-          children: [
-            DoctorChatHeader(
-              doctor: widget.doctor,
-              onBack: () => context.pop(),
-            ),
-            Expanded(
-              child: AdaptiveScaffoldWrapper(
-                maxContentWidth: 440,
-                child: BlocBuilder<DoctorChatCubit, DoctorChatState>(
-                  bloc: _cubit,
-                  builder: (context, state) {
-                    final messages = state.messages;
-                    return ListView.separated(
-                      controller: _scrollController,
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 18.w,
-                        vertical: 16.h,
-                      ),
-                      itemCount: messages.length + 1,
-                      separatorBuilder: (_, _) => SizedBox(height: 12.h),
-                      itemBuilder: (_, index) {
-                        if (index == 0) {
-                          return Center(
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 14.w,
-                                vertical: 5.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colors.inputBackground,
-                                borderRadius: BorderRadius.circular(14.r),
-                              ),
-                              child: Text(
-                                s.chatToday,
-                                style: textTheme.labelSmall?.copyWith(
-                                  fontSize: 11.sp,
-                                  color: colors.secondaryText,
-                                ),
-                              ),
-                            ),
-                          );
-                        }
-                        final msg = messages[index - 1];
-                        return msg.type == ChatMessageType.vitalReading
-                            ? DoctorChatVitalCard(message: msg)
-                            : DoctorChatBubble(message: msg);
-                      },
-                    );
-                  },
+        backgroundColor: context.theme.scaffoldBackgroundColor,
+        body: BlocBuilder<DoctorChatCubit, DoctorChatState>(
+          bloc: _cubit,
+          builder: (context, state) => Column(
+            children: [
+              DoctorChatHeader(doctor: widget.doctor, onBack: () => context.pop(), onClearChat: () => _confirmClear(s)),
+              Expanded(
+                child: AdaptiveScaffoldWrapper(
+                  maxContentWidth: 440,
+                  child: ListView.separated(
+                    controller: _scrollController,
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+                    itemCount: state.messages.length + 1,
+                    separatorBuilder: (_, _) => SizedBox(height: 12.h),
+                    itemBuilder: (_, index) {
+                      if (index == 0) {
+                        return Center(
+                          child: Container(
+                            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 5.h),
+                            decoration: BoxDecoration(color: colors.inputBackground, borderRadius: BorderRadius.circular(14.r)),
+                            child: Text(s.chatToday, style: textTheme.labelSmall?.copyWith(fontSize: 11.sp, color: colors.secondaryText)),
+                          ),
+                        );
+                      }
+                      final msg = state.messages[index - 1];
+                      return msg.type == ChatMessageType.vitalReading
+                          ? DoctorChatVitalCard(message: msg)
+                          : DoctorChatBubble(message: msg, onReply: () => _cubit.setReplyingTo(msg));
+                    },
+                  ),
                 ),
               ),
-            ),
-            DoctorChatInputBar(
-              controller: _textController,
-              onSend: () => _handleSend(s),
-              onAttachVital: () => _handleAttachVital(s),
-            ),
-          ],
+              if (state.replyingTo != null)
+                Container(
+                  color: colors.cardBackground,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  child: Row(
+                    children: [
+                      Icon(Icons.reply_rounded, size: 16.sp, color: AppColors.orangeBadge),
+                      SizedBox(width: 8.w),
+                      Expanded(child: Text('${s.doctorReplyingToLabel}: ${state.replyingTo!.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall?.copyWith(color: colors.brandNavy))),
+                      InkWell(onTap: () => _cubit.setReplyingTo(null), child: Icon(Icons.close_rounded, size: 16.sp, color: colors.secondaryText)),
+                    ],
+                  ),
+                ),
+              DoctorChatInputBar(
+                controller: _textController,
+                onSend: () {
+                  final text = _textController.text.trim();
+                  if (text.isEmpty) return;
+                  _cubit.sendTextMessage(text, s.chatJustNow);
+                  _textController.clear();
+                  _scrollToBottom();
+                },
+                onAttachVital: () {
+                  _cubit.sendVitalCard(title: s.bloodPressure, value: s.chatReadingValue, status: s.normalStatus, time: s.chatDemoVitalTime);
+                  _scrollToBottom();
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

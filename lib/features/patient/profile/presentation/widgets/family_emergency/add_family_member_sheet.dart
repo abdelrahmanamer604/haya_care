@@ -39,16 +39,21 @@ class _AddFamilyMemberSheetState extends State<AddFamilyMemberSheet> {
     super.dispose();
   }
 
-  void _save(S s) {
+  Future<void> _save(S s) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    widget.cubit.addFamilyMember(
+    final ok = await widget.cubit.addFamilyMember(
       name: _nameController.text,
       relation: _relationController.text,
       email: _emailController.text,
       s: s,
     );
+    if (!mounted) return;
+    if (!ok) {
+      AppFeedback.showError(context, s.familyEmailNotRegistered);
+      return;
+    }
     context.pop();
-    AppFeedback.showSuccess(context, s.familyMemberAddedSuccess);
+    AppFeedback.showSuccess(context, s.familyInviteSentSuccess(_nameController.text.trim()));
   }
 
   @override

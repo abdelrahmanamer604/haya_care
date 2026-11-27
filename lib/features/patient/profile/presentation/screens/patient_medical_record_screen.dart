@@ -89,16 +89,21 @@ class _PatientMedicalRecordScreenState
                     iconColor: colors.brandNavy,
                     onActionTap: () =>
                         context.pushNamed(Routes.familyEmergency),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('${s.emergencyContactName} · ${s.emergencyContactRelation}',
-                            style: textTheme.labelMedium?.copyWith(fontSize: 13.5.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
-                        SizedBox(height: 4.h),
-                        Text(s.emergencyContactPhone, textDirection: TextDirection.ltr,
-                            style: textTheme.bodySmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText)),
-                      ],
-                    ),
+                    child: state.emergencyName.isEmpty || state.emergencyName == '—'
+                        ? Text(
+                            s.noEmergencyContactAdded,
+                            style: textTheme.bodySmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText),
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('${state.emergencyName} · ${state.emergencyRelation}',
+                                  style: textTheme.labelMedium?.copyWith(fontSize: 13.5.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
+                              SizedBox(height: 4.h),
+                              Text(state.emergencyPhone, textDirection: TextDirection.ltr,
+                                  style: textTheme.bodySmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText)),
+                            ],
+                          ),
                   ),
                 ],
               ),

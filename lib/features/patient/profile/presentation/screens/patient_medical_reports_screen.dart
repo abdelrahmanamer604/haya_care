@@ -27,6 +27,12 @@ class _PatientMedicalReportsScreenState
   final PatientMedicalReportsCubit _cubit = PatientMedicalReportsCubit();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cubit.initIfNeeded(S.of(context)!);
+  }
+
+  @override
   void dispose() {
     _cubit.close();
     super.dispose();
@@ -35,7 +41,6 @@ class _PatientMedicalReportsScreenState
   @override
   Widget build(BuildContext context) {
     final s = S.of(context)!;
-    final summaries = getReportSummaries(s);
 
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
@@ -46,7 +51,16 @@ class _PatientMedicalReportsScreenState
           child: BlocBuilder<PatientMedicalReportsCubit, PatientMedicalReportsState>(
             bloc: _cubit,
             builder: (context, state) {
-              final current = summaries[state.selectedPeriod];
+              final current = state.summary ??
+                  ReportPeriodSummary(
+                    title: s.periodThisWeek,
+                    dateRange: s.periodThisWeek,
+                    bp: '—',
+                    sugar: '—',
+                    weight: '—',
+                    heartRate: '—',
+                    adherence: '0%',
+                  );
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),

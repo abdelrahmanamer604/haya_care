@@ -4,12 +4,18 @@ class MedicalRecordState {
   final List<String> conditions;
   final List<String> allergies;
   final List<String> medications;
+  final String emergencyName;
+  final String emergencyRelation;
+  final String emergencyPhone;
   final bool initialized;
 
   const MedicalRecordState({
     this.conditions = const [],
     this.allergies = const [],
     this.medications = const [],
+    this.emergencyName = '',
+    this.emergencyRelation = '',
+    this.emergencyPhone = '',
     this.initialized = false,
   });
 
@@ -28,12 +34,18 @@ class MedicalRecordState {
     List<String>? conditions,
     List<String>? allergies,
     List<String>? medications,
+    String? emergencyName,
+    String? emergencyRelation,
+    String? emergencyPhone,
     bool? initialized,
   }) {
     return MedicalRecordState(
       conditions: conditions ?? this.conditions,
       allergies: allergies ?? this.allergies,
       medications: medications ?? this.medications,
+      emergencyName: emergencyName ?? this.emergencyName,
+      emergencyRelation: emergencyRelation ?? this.emergencyRelation,
+      emergencyPhone: emergencyPhone ?? this.emergencyPhone,
       initialized: initialized ?? this.initialized,
     );
   }

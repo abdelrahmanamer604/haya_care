@@ -1,93 +1,146 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_care_bridge.dart';
+import 'package:haya_care/core/local_store/local_family_bridge.dart';
+import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/features/patient/profile/data/models/monitored_patient_model.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
-  FamilyEmergencyCubit() : super(const FamilyEmergencyState());
+  String _uid = 'guest';
+  S? _lastS;
 
-  void initIfNeeded(S s) {
+  FamilyEmergencyCubit() : super(const FamilyEmergencyState()) {
+    LocalCareBridge.revision.addListener(_reload);
+  }
+
+  void _reload() {
+    if (_lastS != null) _loadFromStore(_lastS!);
+  }
+
+  Future<void> initIfNeeded(S s) async {
+    _lastS = s;
     if (state.initialized) return;
+    await _loadFromStore(s);
+  }
+
+  Future<void> _loadFromStore(S s) async {
+    final user = await LocalAuthStore.getCurrentUser();
+    _uid = user?.id ?? 'guest';
+    final info = await LocalPatientDataStore.loadEmergencyInfo(_uid);
+    final links = await LocalFamilyBridge.getAllLinks();
+
+    final members = links.where((l) => l.patientId == _uid).map((l) => FamilyMemberModel(
+          id: l.id,
+          initials: _initials(l.memberName),
+          name: l.memberName,
+          subtitle: '${l.relation} · ${l.memberEmail}',
+          isPending: l.status == 'pending',
+        )).toList();
+
+    final monitored = <MonitoredPatientModel>[];
+    for (final l in links.where((l) => l.memberId == _uid)) {
+      final rawVitals = l.status == 'accepted' ? await LocalPatientDataStore.loadVitals(l.patientId) : <Map<String, dynamic>>[];
+      final vitals = rawVitals.take(4).map((v) => MonitoredVitalSummary(
+            label: v['category'] as String? ?? s.bloodPressure,
+            value: v['value'] as String? ?? '',
+            unit: v['unit'] as String? ?? '',
+          )).toList();
+      monitored.add(MonitoredPatientModel(
+        id: l.id,
+        initials: _initials(l.patientName),
+        name: l.patientName,
+        relation: s.readOnlyBadge,
+        isPending: l.status == 'pending',
+        vitals: vitals,
+      ));
+    }
+
+    if (isClosed) return;
     emit(state.copyWith(
-      contactName: s.emergencyContactName,
-      relationship: s.emergencyContactRelation,
-      phone: s.emergencyContactPhone,
-      allergy: s.allergyShortValue,
-      members: [
-        FamilyMemberModel(
-          initials: s.emergencyMemberInitials,
-          name: s.emergencyContactName,
-          subtitle: s.primaryContactSubtitle,
-        ),
-      ],
-      monitoredPeople: getMonitoredPatientsDemo(s),
+      consentEnabled: info['consent'] as bool? ?? false,
+      secretToken: info['token'] as String? ?? 'HC-9482',
+      contactName: info['name'] as String? ?? '—',
+      relationship: info['relation'] as String? ?? '—',
+      phone: info['phone'] as String? ?? '—',
+      allergy: info['allergy'] as String? ?? '—',
+      members: members,
+      monitoredPeople: monitored,
       initialized: true,
     ));
   }
 
-  void setConsent(bool value) => emit(state.copyWith(consentEnabled: value));
+  Future<void> _saveInfo({bool? consent, String? token, String? name, String? rel, String? phone, String? allergy}) async {
+    await LocalPatientDataStore.saveEmergencyInfo(_uid, {
+      'consent': consent ?? state.consentEnabled,
+      'token': token ?? state.secretToken,
+      'name': name ?? state.contactName,
+      'relation': rel ?? state.relationship,
+      'phone': phone ?? state.phone,
+      'allergy': allergy ?? state.allergy,
+    });
+  }
 
-  void regenerateSecretLink() {
-    final code = (1000 + DateTime.now().millisecond * 9) % 9000 + 1000;
-    emit(state.copyWith(secretToken: 'HC-$code'));
+  Future<void> setConsent(bool value) async {
+    emit(state.copyWith(consentEnabled: value));
+    await _saveInfo(consent: value);
+  }
+
+  Future<void> regenerateSecretLink() async {
+    final token = 'HC-${(1000 + DateTime.now().millisecond * 9) % 9000 + 1000}';
+    emit(state.copyWith(secretToken: token));
+    await _saveInfo(token: token);
   }
 
   void startEditing() => emit(state.copyWith(isEditingInfo: true));
-
   void cancelEditing() => emit(state.copyWith(isEditingInfo: false));
 
-  void saveEmergencyInfo({
-    required String name,
-    required String relation,
-    required String phoneNumber,
-    required String allergyText,
-  }) {
-    emit(state.copyWith(
-      contactName: name.trim().isNotEmpty ? name.trim() : state.contactName,
-      relationship: relation.trim().isNotEmpty ? relation.trim() : state.relationship,
-      phone: phoneNumber.trim().isNotEmpty ? phoneNumber.trim() : state.phone,
-      allergy: allergyText.trim().isNotEmpty ? allergyText.trim() : state.allergy,
-      isEditingInfo: false,
-    ));
+  Future<void> saveEmergencyInfo({required String name, required String relation, required String phoneNumber, required String allergyText}) async {
+    final n = name.trim().isNotEmpty ? name.trim() : state.contactName;
+    final r = relation.trim().isNotEmpty ? relation.trim() : state.relationship;
+    final p = phoneNumber.trim().isNotEmpty ? phoneNumber.trim() : state.phone;
+    final a = allergyText.trim().isNotEmpty ? allergyText.trim() : state.allergy;
+    emit(state.copyWith(contactName: n, relationship: r, phone: p, allergy: a, isEditingInfo: false));
+    await _saveInfo(name: n, rel: r, phone: p, allergy: a);
   }
 
-  void addFamilyMember({
-    required String name,
-    required String relation,
-    required String email,
-    required S s,
-  }) {
-    final trimmed = name.trim();
-    final parts = trimmed.split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
-    final initials = parts.length >= 2
-        ? '${parts[0][0]}${parts[1][0]}'
-        : (trimmed.length >= 2 ? trimmed.substring(0, 2) : trimmed);
-    final updated = List<FamilyMemberModel>.from(state.members)
-      ..add(FamilyMemberModel(
-        initials: initials.toUpperCase(),
-        name: trimmed,
-        subtitle: '${relation.trim()} · ${email.trim()}',
-        isPending: true,
-      ));
-    emit(state.copyWith(members: updated));
+  Future<bool> addFamilyMember({required String name, required String relation, required String email, required S s}) async {
+    final patient = await LocalAuthStore.getCurrentUser();
+    if (patient == null) return false;
+    final targetEmail = email.trim().toLowerCase();
+    final users = await LocalAuthStore.getAllUsers();
+    final member = users.where((u) => u.email.toLowerCase() == targetEmail && u.id != patient.id).firstOrNull;
+    if (member == null) return false;
+    await LocalFamilyBridge.sendInvite(patient: patient, member: member, relation: relation);
+    await _loadFromStore(s);
+    return true;
   }
 
-  void removeFamilyMember(int index) {
+  Future<void> removeFamilyMember(int index) async {
     if (index < 0 || index >= state.members.length) return;
-    final updated = List<FamilyMemberModel>.from(state.members)..removeAt(index);
-    emit(state.copyWith(members: updated));
+    await LocalFamilyBridge.removeLink(state.members[index].id);
   }
 
-  void acceptMonitoredInvite(int index) {
+  Future<void> acceptMonitoredInvite(int index) async {
     if (index < 0 || index >= state.monitoredPeople.length) return;
-    final updated = List<MonitoredPatientModel>.from(state.monitoredPeople);
-    updated[index] = updated[index].copyWith(isPending: false);
-    emit(state.copyWith(monitoredPeople: updated));
+    await LocalFamilyBridge.acceptInvite(state.monitoredPeople[index].id);
   }
 
-  void removeMonitoredPerson(int index) {
+  Future<void> removeMonitoredPerson(int index) async {
     if (index < 0 || index >= state.monitoredPeople.length) return;
-    final updated = List<MonitoredPatientModel>.from(state.monitoredPeople)..removeAt(index);
-    emit(state.copyWith(monitoredPeople: updated));
+    await LocalFamilyBridge.removeLink(state.monitoredPeople[index].id);
+  }
+
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.length >= 2) return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    return parts.isNotEmpty ? parts[0].substring(0, parts[0].length >= 2 ? 2 : 1).toUpperCase() : 'HC';
+  }
+
+  @override
+  Future<void> close() {
+    LocalCareBridge.revision.removeListener(_reload);
+    return super.close();
   }
 }

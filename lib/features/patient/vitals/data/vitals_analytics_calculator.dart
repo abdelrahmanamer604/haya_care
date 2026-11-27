@@ -12,6 +12,8 @@ class VitalsAnalyticsCalculator {
         (c) => c.name == j['category'],
         orElse: () => VitalCategory.bloodPressure,
       );
+      final ts = DateTime.tryParse(j['timestampIso'] as String? ?? '');
+      final daysAgo = ts != null ? DateTime.now().difference(ts).inDays : (j['daysAgo'] as int? ?? 0);
       return VitalReadingModel(
         id: j['id'] as String? ?? '',
         category: cat,
@@ -20,10 +22,13 @@ class VitalsAnalyticsCalculator {
         timeLabel: j['timeLabel'] as String? ?? '',
         note: j['note'] as String? ?? '',
         status: VitalStatus.normal,
-        daysAgo: j['daysAgo'] as int? ?? 0,
+        daysAgo: daysAgo,
       );
     }).toList();
   }
+
+  static List<VitalReadingModel> filterByMaxDays(List<VitalReadingModel> all, int maxDays) =>
+      all.where((r) => r.daysAgo <= maxDays).toList();
 
   static List<VitalReadingModel> filterByPeriod(
     List<VitalReadingModel> all,
@@ -34,14 +39,14 @@ class VitalsAnalyticsCalculator {
       AnalyticsPeriod.weekly => 7,
       AnalyticsPeriod.monthly => 30,
     };
-    return all.where((r) => r.daysAgo <= maxDays).toList();
+    return filterByMaxDays(all, maxDays);
   }
 
-  static List<AnalyticsMetricData> buildMetrics(
+  static List<AnalyticsMetricData> buildMetricsForDays(
     List<VitalReadingModel> all,
-    AnalyticsPeriod period,
+    int maxDays,
   ) {
-    final filtered = filterByPeriod(all, period);
+    final filtered = filterByMaxDays(all, maxDays);
     final result = <AnalyticsMetricData>[];
     for (final cat in VitalCategory.values) {
       final items = filtered.where((r) => r.category == cat).toList().reversed.toList();
@@ -57,16 +62,24 @@ class VitalsAnalyticsCalculator {
     return result;
   }
 
+  static List<AnalyticsMetricData> buildMetrics(
+    List<VitalReadingModel> all,
+    AnalyticsPeriod period,
+  ) {
+    final maxDays = switch (period) {
+      AnalyticsPeriod.daily => 1,
+      AnalyticsPeriod.weekly => 7,
+      AnalyticsPeriod.monthly => 30,
+    };
+    return buildMetricsForDays(all, maxDays);
+  }
+
   static Map<VitalCategory, List<double>> buildHomeSeries(
     List<VitalReadingModel> all,
     int periodIndex,
   ) {
-    final period = switch (periodIndex) {
-      0 => AnalyticsPeriod.daily,
-      1 => AnalyticsPeriod.weekly,
-      _ => AnalyticsPeriod.monthly,
-    };
-    final metrics = buildMetrics(all, period);
+    final maxDays = switch (periodIndex) { 0 => 7, 1 => 30, _ => 90 };
+    final metrics = buildMetricsForDays(all, maxDays);
     return {for (final m in metrics) m.category: m.primaryPoints};
   }
 

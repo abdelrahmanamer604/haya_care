@@ -1,10 +1,12 @@
 import 'package:haya_care/features/patient/profile/data/models/monitored_patient_model.dart';
 
 class FamilyMemberModel {
+  final String id;
   final String initials, name, subtitle;
   final bool isPending;
 
   const FamilyMemberModel({
+    this.id = '',
     required this.initials,
     required this.name,
     required this.subtitle,

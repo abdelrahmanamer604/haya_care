@@ -7,7 +7,20 @@ import 'package:haya_care/l10n/app_localizations.dart';
 class MedicalRecordCubit extends Cubit<MedicalRecordState> {
   String _uid = 'guest';
 
-  MedicalRecordCubit() : super(const MedicalRecordState());
+  MedicalRecordCubit() : super(const MedicalRecordState()) {
+    LocalPatientDataStore.revision.addListener(_reloadEmergency);
+  }
+
+  Future<void> _reloadEmergency() async {
+    if (!state.initialized) return;
+    final info = await LocalPatientDataStore.loadEmergencyInfo(_uid);
+    if (isClosed) return;
+    emit(state.copyWith(
+      emergencyName: info['name'] as String? ?? '',
+      emergencyRelation: info['relation'] as String? ?? '',
+      emergencyPhone: info['phone'] as String? ?? '',
+    ));
+  }
 
   Future<void> initIfNeeded(S s) async {
     if (state.initialized) return;
@@ -16,11 +29,15 @@ class MedicalRecordCubit extends Cubit<MedicalRecordState> {
     final conds = await LocalPatientDataStore.loadRecordCategory(_uid, 'conditions');
     final allergies = await LocalPatientDataStore.loadRecordCategory(_uid, 'allergies');
     final meds = await LocalPatientDataStore.loadRecordCategory(_uid, 'medications');
+    final info = await LocalPatientDataStore.loadEmergencyInfo(_uid);
     if (isClosed) return;
     emit(state.copyWith(
       conditions: conds,
       allergies: allergies,
       medications: meds,
+      emergencyName: info['name'] as String? ?? '',
+      emergencyRelation: info['relation'] as String? ?? '',
+      emergencyPhone: info['phone'] as String? ?? '',
       initialized: true,
     ));
   }
@@ -51,5 +68,11 @@ class MedicalRecordCubit extends Cubit<MedicalRecordState> {
       case MedicalRecordCategory.medications:
         emit(state.copyWith(medications: updated));
     }
+  }
+
+  @override
+  Future<void> close() {
+    LocalPatientDataStore.revision.removeListener(_reloadEmergency);
+    return super.close();
   }
 }

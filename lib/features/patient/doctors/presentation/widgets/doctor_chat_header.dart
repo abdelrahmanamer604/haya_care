@@ -9,11 +9,13 @@ import 'package:haya_care/l10n/app_localizations.dart';
 class DoctorChatHeader extends StatelessWidget {
   final DoctorModel doctor;
   final VoidCallback onBack;
+  final VoidCallback? onClearChat;
 
   const DoctorChatHeader({
     super.key,
     required this.doctor,
     required this.onBack,
+    this.onClearChat,
   });
 
   @override
@@ -107,6 +109,12 @@ class DoctorChatHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onClearChat != null)
+                IconButton(
+                  onPressed: onClearChat,
+                  tooltip: s.clearChatAction,
+                  icon: Icon(Icons.delete_outline_rounded, color: AppColors.white, size: 22.sp),
+                ),
             ],
           ),
         ),
