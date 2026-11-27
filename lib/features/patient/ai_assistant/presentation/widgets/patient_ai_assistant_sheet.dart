@@ -45,8 +45,9 @@ class _PatientAiAssistantDialogState extends State<PatientAiAssistantDialog> {
     super.dispose();
   }
 
-  void _handleSend(String rawText) {
-    if (!_cubit.sendPrompt(rawText, S.of(context)!)) return;
+  Future<void> _handleSend(String rawText) async {
+    if (!await _cubit.sendPrompt(rawText, S.of(context)!)) return;
+    if (!mounted) return;
     _textController.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {

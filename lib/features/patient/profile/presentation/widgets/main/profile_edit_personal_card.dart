@@ -77,8 +77,9 @@ class _ProfileEditPersonalCardState extends State<ProfileEditPersonalCard> {
               label: s.email,
               hint: s.profileDemoEmail,
               controller: _emailCtrl,
+              prefixIcon: Icons.lock_outline_rounded,
+              readOnly: true,
               textInputAction: TextInputAction.done,
-              validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null,
             ),
             SizedBox(height: 14.h),
             Row(

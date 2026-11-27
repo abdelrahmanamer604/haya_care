@@ -134,7 +134,8 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                 ),
                 SizedBox(height: 12.h),
                 if (_status == DoctorCareStatus.none) AppButton(text: s.requestFollowUp, leadingIcon: Icons.medical_information_outlined, onPressed: () => _sendRequest(s))
-                else if (_status == DoctorCareStatus.pending) AppDeleteOutlineButton(label: s.cancelCareRequestButton, borderRadius: 14, onPressed: () => _cancelRequest(s)),
+                else if (_status == DoctorCareStatus.pending) AppDeleteOutlineButton(label: s.cancelCareRequestButton, borderRadius: 14, onPressed: () => _cancelRequest(s))
+                else AppDeleteOutlineButton(label: s.endLinkAction, borderRadius: 14, onPressed: () => _cancelRequest(s)),
                 SizedBox(height: 12.h),
                 AppButton(text: s.sendMessage, variant: AppButtonVariant.outlined, leadingIcon: Icons.mail_outline_rounded, onPressed: () => context.pushNamed(Routes.doctorChat, arguments: widget.doctor)),
                 SizedBox(height: 10.h),

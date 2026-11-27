@@ -22,6 +22,9 @@ class FamilyEmergencyState {
   final String relationship;
   final String phone;
   final String allergy;
+  final String patientName;
+  final String conditionsText;
+  final String medicationsText;
   final List<FamilyMemberModel> members;
   final List<MonitoredPatientModel> monitoredPeople;
   final bool initialized;
@@ -34,6 +37,9 @@ class FamilyEmergencyState {
     this.relationship = '',
     this.phone = '',
     this.allergy = '',
+    this.patientName = '',
+    this.conditionsText = '',
+    this.medicationsText = '',
     this.members = const [],
     this.monitoredPeople = const [],
     this.initialized = false,
@@ -47,6 +53,9 @@ class FamilyEmergencyState {
     String? relationship,
     String? phone,
     String? allergy,
+    String? patientName,
+    String? conditionsText,
+    String? medicationsText,
     List<FamilyMemberModel>? members,
     List<MonitoredPatientModel>? monitoredPeople,
     bool? initialized,
@@ -59,6 +68,9 @@ class FamilyEmergencyState {
       relationship: relationship ?? this.relationship,
       phone: phone ?? this.phone,
       allergy: allergy ?? this.allergy,
+      patientName: patientName ?? this.patientName,
+      conditionsText: conditionsText ?? this.conditionsText,
+      medicationsText: medicationsText ?? this.medicationsText,
       members: members ?? this.members,
       monitoredPeople: monitoredPeople ?? this.monitoredPeople,
       initialized: initialized ?? this.initialized,

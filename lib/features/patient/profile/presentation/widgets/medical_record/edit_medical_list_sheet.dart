@@ -133,6 +133,10 @@ class _EditMedicalListSheetState extends State<EditMedicalListSheet> {
                     text: s.saveChangesButton,
                     leadingIcon: Icons.check_rounded,
                     onPressed: () {
+                      if (_inputController.text.trim().isNotEmpty) {
+                        widget.cubit.addItem(widget.category, _inputController.text);
+                        _inputController.clear();
+                      }
                       context.pop();
                       AppFeedback.showSuccess(context, s.medicalRecordUpdatedSuccess);
                     },

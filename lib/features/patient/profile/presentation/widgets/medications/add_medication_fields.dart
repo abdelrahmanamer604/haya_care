@@ -9,6 +9,7 @@ class AddMedicationField extends StatelessWidget {
   final IconData? prefixIcon;
   final TextInputAction textInputAction;
   final String? Function(String?)? validator;
+  final bool readOnly;
 
   const AddMedicationField({
     super.key,
@@ -18,6 +19,7 @@ class AddMedicationField extends StatelessWidget {
     this.prefixIcon,
     this.textInputAction = TextInputAction.next,
     this.validator,
+    this.readOnly = false,
   });
 
   @override
@@ -31,16 +33,17 @@ class AddMedicationField extends StatelessWidget {
         SizedBox(height: 7.h),
         TextFormField(
           controller: controller,
+          readOnly: readOnly,
           textInputAction: textInputAction,
           validator: validator,
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          style: textTheme.bodySmall?.copyWith(fontSize: 13.sp),
+          style: textTheme.bodySmall?.copyWith(fontSize: 13.sp, color: readOnly ? colors.secondaryText : null),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: textTheme.bodySmall?.copyWith(fontSize: 12.5.sp, color: colors.secondaryText.withValues(alpha: 0.7)),
             prefixIcon: prefixIcon != null ? Icon(prefixIcon, size: 19.sp, color: colors.secondaryText) : null,
             filled: true,
-            fillColor: colors.cardBackground,
+            fillColor: readOnly ? colors.inputBackground : colors.cardBackground,
             contentPadding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 15.h),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: BorderSide(color: colors.borderColor)),
             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: BorderSide(color: colors.borderColor)),

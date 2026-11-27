@@ -30,6 +30,14 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
     _uid = user?.id ?? 'guest';
     final info = await LocalPatientDataStore.loadEmergencyInfo(_uid);
     final links = await LocalFamilyBridge.getAllLinks();
+    final conds = await LocalPatientDataStore.loadRecordCategory(_uid, 'conditions');
+    final recAllergies = await LocalPatientDataStore.loadRecordCategory(_uid, 'allergies');
+    final meds = await LocalPatientDataStore.loadMeds(_uid);
+    final recMeds = await LocalPatientDataStore.loadRecordCategory(_uid, 'medications');
+    final medNames = {
+      ...meds.map((m) => m['name'] as String? ?? '').where((e) => e.isNotEmpty),
+      ...recMeds,
+    }.toList();
 
     final members = links.where((l) => l.patientId == _uid).map((l) => FamilyMemberModel(
           id: l.id,
@@ -57,6 +65,10 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
       ));
     }
 
+    final savedAllergy = info['allergy'] as String? ?? '';
+    final allergyDisplay = savedAllergy.isNotEmpty && savedAllergy != '—'
+        ? savedAllergy
+        : (recAllergies.isNotEmpty ? recAllergies.join(', ') : '—');
     if (isClosed) return;
     emit(state.copyWith(
       consentEnabled: info['consent'] as bool? ?? false,
@@ -64,12 +76,18 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
       contactName: info['name'] as String? ?? '—',
       relationship: info['relation'] as String? ?? '—',
       phone: info['phone'] as String? ?? '—',
-      allergy: info['allergy'] as String? ?? '—',
+      allergy: allergyDisplay,
+      patientName: user?.fullName.isNotEmpty == true ? user!.fullName : '—',
+      conditionsText: conds.isNotEmpty ? conds.join(', ') : '—',
+      medicationsText: medNames.isNotEmpty ? medNames.join(', ') : '—',
       members: members,
       monitoredPeople: monitored,
       initialized: true,
     ));
   }
+
+  String shareableSummary(S s) =>
+      '${state.patientName}\n${s.conditionsShortLabel}: ${state.conditionsText}\n${s.allergiesTitle}: ${state.allergy}\n${s.medicationsShortLabel}: ${state.medicationsText}\n${s.emergencyShortLabel}: ${state.contactName} (${state.phone})\nQR: ${state.secretToken}';
 
   Future<void> _saveInfo({bool? consent, String? token, String? name, String? rel, String? phone, String? allergy}) async {
     await LocalPatientDataStore.saveEmergencyInfo(_uid, {

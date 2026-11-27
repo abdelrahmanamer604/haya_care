@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
+import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -13,6 +14,8 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
   Future<void> initIfNeeded(S s) async {
     if (state.initialized) return;
     _currentUser = await LocalAuthStore.getCurrentUser();
+    final uid = _currentUser?.id ?? 'guest';
+    final prefs = await LocalPatientDataStore.loadPrivacyPrefs(uid);
     final name = _currentUser?.fullName.isNotEmpty == true
         ? _currentUser!.fullName
         : s.profileDemoName;
@@ -25,6 +28,9 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
       userName: name,
       userEmail: email,
       userInitials: initials,
+      remindersEnabled: prefs['reminders'] ?? true,
+      shareHealthData: prefs['shareHealthData'] ?? false,
+      assistantAccess: prefs['assistantAccess'] ?? false,
       initialized: true,
     ));
   }
@@ -35,7 +41,6 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
 
   Future<void> savePersonalInfo(String name, String email) async {
     final trimmedName = name.trim();
-    final trimmedEmail = email.trim();
     var nextName = state.userName;
     var nextInitials = state.userInitials;
     if (trimmedName.isNotEmpty) {
@@ -45,9 +50,9 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
           ? '${parts[0][0]}${parts[1][0]}'.toUpperCase()
           : (trimmedName.length >= 2 ? trimmedName.substring(0, 2).toUpperCase() : trimmedName.toUpperCase());
     }
-    final nextEmail = trimmedEmail.isNotEmpty ? trimmedEmail : state.userEmail;
+    final nextEmail = state.userEmail;
     if (_currentUser != null) {
-      _currentUser = _currentUser!.copyWith(fullName: nextName, email: nextEmail);
+      _currentUser = _currentUser!.copyWith(fullName: nextName);
       await LocalAuthStore.updateUser(_currentUser!);
     }
     if (isClosed) return;
@@ -59,10 +64,23 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
     ));
   }
 
-  void setReminders(bool value) => emit(state.copyWith(remindersEnabled: value));
+  Future<void> _savePrefs({bool? reminders, bool? share, bool? assistant}) async {
+    final uid = _currentUser?.id ?? 'guest';
+    await LocalPatientDataStore.savePrivacyPrefs(uid, {
+      'reminders': reminders ?? state.remindersEnabled,
+      'shareHealthData': share ?? state.shareHealthData,
+      'assistantAccess': assistant ?? state.assistantAccess,
+    });
+  }
+
+  Future<void> setReminders(bool value) async {
+    emit(state.copyWith(remindersEnabled: value));
+    await _savePrefs(reminders: value);
+  }
 
   Future<void> setShareHealthData(bool value) async {
     emit(state.copyWith(shareHealthData: value));
+    await _savePrefs(share: value);
     final user = _currentUser ?? await LocalAuthStore.getCurrentUser();
     if (user != null) {
       await LocalCareBridge.updateAllPatientShare(
@@ -72,7 +90,10 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
     }
   }
 
-  void setAssistantAccess(bool value) => emit(state.copyWith(assistantAccess: value));
+  Future<void> setAssistantAccess(bool value) async {
+    emit(state.copyWith(assistantAccess: value));
+    await _savePrefs(assistant: value);
+  }
 
   Future<void> loadProfile() async {
     // TODO: Connect to PatientProfileRepository

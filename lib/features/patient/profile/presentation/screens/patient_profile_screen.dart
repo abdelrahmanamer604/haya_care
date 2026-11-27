@@ -113,7 +113,13 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                     ],
                   ),
                   SizedBox(height: 16.h),
-                  ProfilePreferencesCard(remindersEnabled: state.remindersEnabled, onRemindersChanged: _cubit.setReminders),
+                  ProfilePreferencesCard(
+                    remindersEnabled: state.remindersEnabled,
+                    onRemindersChanged: (v) {
+                      _cubit.setReminders(v);
+                      AppFeedback.showInfo(context, v ? s.remindersEnabledMsg : s.remindersDisabledMsg);
+                    },
+                  ),
                   SizedBox(height: 16.h),
                   ProfilePrivacyCard(shareHealthData: state.shareHealthData, assistantAccess: state.assistantAccess, onShareHealthChanged: _cubit.setShareHealthData, onAssistantAccessChanged: _cubit.setAssistantAccess),
                   SizedBox(height: 16.h),

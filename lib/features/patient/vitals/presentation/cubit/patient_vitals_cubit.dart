@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
+import 'package:haya_care/core/utils/app_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -57,6 +58,9 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
 
   void addReading({required S s, required String value, required String note}) {
     final cat = state.selectedCategory;
+    final resolvedNote = (cat == VitalCategory.bloodSugar && AppState.ramadanMode.value)
+        ? (note.trim().isEmpty ? s.fastingTag : '${s.fastingTag} · ${note.trim()}')
+        : note;
     _readings.insert(
       0,
       VitalReadingModel(
@@ -65,7 +69,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
         value: value,
         unit: _unitForCategory(s, cat),
         timeLabel: s.justNow,
-        note: note,
+        note: resolvedNote,
         status: VitalStatus.normal,
         daysAgo: 0,
       ),

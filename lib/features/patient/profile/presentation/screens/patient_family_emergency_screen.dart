@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
@@ -70,7 +71,10 @@ class _PatientFamilyEmergencyScreenState
                       contactName: state.contactName,
                       phone: state.phone,
                       onViewFullCard: () => showEmergencyFullCardDialog(context, _cubit),
-                      onShareTap: () => AppFeedback.showInfo(context, s.comingSoon),
+                      onShareTap: () async {
+                        await Clipboard.setData(ClipboardData(text: _cubit.shareableSummary(s)));
+                        if (context.mounted) AppFeedback.showSuccess(context, s.emergencyCardCopied);
+                      },
                       onEditTap: _cubit.startEditing,
                     ),
                     SizedBox(height: 14.h),
