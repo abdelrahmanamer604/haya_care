@@ -23,6 +23,7 @@ class FamilyEmergencyState {
   final String phone;
   final String allergy;
   final String patientName;
+  final String avatarPath;
   final String bloodType;
   final String conditionsText;
   final String medicationsText;
@@ -39,6 +40,7 @@ class FamilyEmergencyState {
     this.phone = '',
     this.allergy = '',
     this.patientName = '',
+    this.avatarPath = '',
     this.bloodType = '—',
     this.conditionsText = '',
     this.medicationsText = '',
@@ -56,6 +58,7 @@ class FamilyEmergencyState {
     String? phone,
     String? allergy,
     String? patientName,
+    String? avatarPath,
     String? bloodType,
     String? conditionsText,
     String? medicationsText,
@@ -72,6 +75,7 @@ class FamilyEmergencyState {
       phone: phone ?? this.phone,
       allergy: allergy ?? this.allergy,
       patientName: patientName ?? this.patientName,
+      avatarPath: avatarPath ?? this.avatarPath,
       bloodType: bloodType ?? this.bloodType,
       conditionsText: conditionsText ?? this.conditionsText,
       medicationsText: medicationsText ?? this.medicationsText,

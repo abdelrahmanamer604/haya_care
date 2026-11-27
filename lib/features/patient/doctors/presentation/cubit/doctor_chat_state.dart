@@ -5,11 +5,13 @@ class DoctorChatState {
   final ChatMessageModel? replyingTo;
   final String? peerLastSeenIso;
   final String? patientInitials;
+  final String? patientAvatarPath;
 
   const DoctorChatState({
     this.messages = const [],
     this.replyingTo,
     this.peerLastSeenIso,
     this.patientInitials,
+    this.patientAvatarPath,
   });
 }

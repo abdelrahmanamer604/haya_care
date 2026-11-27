@@ -108,7 +108,7 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
                       final msg = state.messages[index - 1];
                       return msg.type == ChatMessageType.vitalReading
                           ? DoctorChatVitalCard(message: msg)
-                          : DoctorChatBubble(message: msg, senderInitials: msg.isFromPatient ? (state.patientInitials ?? 'HC') : widget.doctor.initials, onReply: () => _cubit.setReplyingTo(msg));
+                          : DoctorChatBubble(message: msg, senderInitials: msg.isFromPatient ? (state.patientInitials ?? 'HC') : widget.doctor.initials, senderAvatarPath: msg.isFromPatient ? (state.patientAvatarPath ?? '') : widget.doctor.avatarPath, onReply: () => _cubit.setReplyingTo(msg));
                     },
                   ),
                 ),

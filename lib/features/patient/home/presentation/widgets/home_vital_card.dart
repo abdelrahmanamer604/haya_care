@@ -91,30 +91,21 @@ class HomeVitalCard extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 2.h),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 4.w,
                   children: [
-                    Flexible(
-                      child: Text(
-                        vital.value,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.labelMedium?.copyWith(
-                          fontSize: 21.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    Text(
+                      vital.value,
+                      style: textTheme.labelMedium?.copyWith(
+                        fontSize: 20.sp,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(width: 4.w),
-                    Flexible(
-                      child: Text(
-                        vital.unit,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.labelSmall?.copyWith(
-                          fontSize: 10.sp,
-                        ),
+                    Text(
+                      vital.unit,
+                      style: textTheme.labelSmall?.copyWith(
+                        fontSize: 10.sp,
                       ),
                     ),
                   ],
@@ -122,8 +113,8 @@ class HomeVitalCard extends StatelessWidget {
                 SizedBox(height: 2.h),
                 Text(
                   vital.timestamp,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  softWrap: true,
                   style: textTheme.labelSmall?.copyWith(
                     fontSize: 9.5.sp,
                   ),

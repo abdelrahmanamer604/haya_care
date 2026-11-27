@@ -53,6 +53,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                 headerHeight: 54,
                 header: HomeHeader(
                   userInitials: state.userInitials,
+                  avatarPath: state.avatarPath,
                   onMessagesTap: () => Navigator.of(context).pushNamed(Routes.patientMessages),
                   onNotificationTap: () => Navigator.of(context).pushNamed(Routes.patientNotifications),
                   onProfileTap: widget.onOpenProfile,

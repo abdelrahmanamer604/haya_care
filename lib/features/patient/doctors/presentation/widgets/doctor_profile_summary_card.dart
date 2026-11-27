@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -33,22 +34,10 @@ class DoctorProfileSummaryCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            width: 78.r,
-            height: 78.r,
-            decoration: BoxDecoration(
-              color: colors.navySurface,
-              borderRadius: BorderRadius.circular(22.r),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              doctor.initials,
-              style: textTheme.headlineMedium?.copyWith(
-                fontSize: 26.sp,
-                fontWeight: FontWeight.bold,
-                color: colors.brandNavy,
-              ),
-            ),
+          UserAvatarWidget(
+            avatarPath: doctor.avatarPath,
+            initials: doctor.initials,
+            size: 78,
           ),
           SizedBox(height: 14.h),
           Text(

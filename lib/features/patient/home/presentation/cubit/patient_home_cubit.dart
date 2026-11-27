@@ -9,6 +9,7 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
   List<VitalReadingModel> _allReadings = [];
   String _userName = '';
   String _userInitials = '';
+  String _avatarPath = '';
   int _chartPeriod = 0;
 
   PatientHomeCubit() : super(const PatientHomeInitial()) {
@@ -22,6 +23,7 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
     final user = await LocalAuthStore.getCurrentUser();
     _userName = user?.fullName ?? '';
     _userInitials = user?.initials ?? '';
+    _avatarPath = user?.avatarPath ?? '';
     final raw = await LocalPatientDataStore.loadVitals(user?.id ?? 'guest');
     _allReadings = VitalsAnalyticsCalculator.fromRawList(raw);
     if (!isClosed) _emitLoaded();
@@ -41,6 +43,7 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
     emit(PatientHomeLoaded(
       userName: _userName,
       userInitials: _userInitials,
+      avatarPath: _avatarPath,
       latestByCategory: latest,
       selectedChartPeriod: _chartPeriod,
       chartSeries: VitalsAnalyticsCalculator.buildHomeSeries(

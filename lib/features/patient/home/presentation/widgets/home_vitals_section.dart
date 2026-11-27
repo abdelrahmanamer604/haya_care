@@ -79,18 +79,18 @@ class HomeVitalsSection extends StatelessWidget {
     VitalCategory cat,
     VitalReadingModel reading,
   ) {
-    final (label, icon, color, bg) = switch (cat) {
-      VitalCategory.bloodPressure => (s.bloodPressure, Icons.monitor_heart_outlined, AppColors.orangeBadge, colors.orangeSurface as Color),
-      VitalCategory.bloodSugar => (s.bloodSugar, Icons.water_drop_outlined, colors.brandNavy as Color, colors.navySurface as Color),
-      VitalCategory.weight => (s.weight, Icons.person_outline_rounded, AppColors.successGreen, colors.greenSurface as Color),
-      VitalCategory.heartRate => (s.heartRate, Icons.favorite_border_rounded, AppColors.heartRateRed, colors.redSurface as Color),
-      VitalCategory.oxygen => (s.oxygenLabel, Icons.air_rounded, AppColors.primaryBlue, colors.navySurface as Color),
-      VitalCategory.temperature => (s.temperatureLabel, Icons.thermostat_rounded, AppColors.warningAmber, colors.orangeSurface as Color),
+    final (label, unit, icon, color, bg) = switch (cat) {
+      VitalCategory.bloodPressure => (s.bloodPressure, s.bloodPressureUnit, Icons.monitor_heart_outlined, AppColors.orangeBadge, colors.orangeSurface as Color),
+      VitalCategory.bloodSugar => (s.bloodSugar, s.bloodSugarUnit, Icons.water_drop_outlined, colors.brandNavy as Color, colors.navySurface as Color),
+      VitalCategory.weight => (s.weight, s.weightUnit, Icons.person_outline_rounded, AppColors.successGreen, colors.greenSurface as Color),
+      VitalCategory.heartRate => (s.heartRate, s.heartRateUnit, Icons.favorite_border_rounded, AppColors.heartRateRed, colors.redSurface as Color),
+      VitalCategory.oxygen => (s.oxygenLabel, s.oxygenUnit, Icons.air_rounded, AppColors.primaryBlue, colors.navySurface as Color),
+      VitalCategory.temperature => (s.temperatureLabel, s.temperatureUnit, Icons.thermostat_rounded, AppColors.warningAmber, colors.orangeSurface as Color),
     };
     return VitalItemModel(
       label: label,
       value: reading.value,
-      unit: reading.unit,
+      unit: unit,
       timestamp: reading.timeLabel,
       icon: icon,
       iconColor: color,

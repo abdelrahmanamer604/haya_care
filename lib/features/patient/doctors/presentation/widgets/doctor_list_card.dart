@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/tap_scale_widget.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -40,22 +41,10 @@ class DoctorListCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 54.r,
-              height: 54.r,
-              decoration: BoxDecoration(
-                color: colors.navySurface,
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                doctor.initials,
-                style: textTheme.titleMedium?.copyWith(
-                  fontSize: 17.sp,
-                  fontWeight: FontWeight.bold,
-                  color: colors.brandNavy,
-                ),
-              ),
+            UserAvatarWidget(
+              avatarPath: doctor.avatarPath,
+              initials: doctor.initials,
+              size: 54,
             ),
             SizedBox(width: 12.w),
             Expanded(

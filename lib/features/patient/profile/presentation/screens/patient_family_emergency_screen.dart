@@ -69,6 +69,7 @@ class _PatientFamilyEmergencyScreenState
                     SizedBox(height: 18.h),
                     EmergencyMedicalCard(
                       patientName: state.patientName,
+                      avatarPath: state.avatarPath,
                       bloodType: state.bloodType,
                       conditionsText: state.conditionsText,
                       allergy: state.allergy,

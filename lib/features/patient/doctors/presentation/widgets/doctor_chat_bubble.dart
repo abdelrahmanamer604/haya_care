@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/patient/doctors/data/models/chat_message_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -11,12 +12,14 @@ class DoctorChatBubble extends StatelessWidget {
   final ChatMessageModel message;
   final VoidCallback? onReply;
   final String senderInitials;
+  final String senderAvatarPath;
 
   const DoctorChatBubble({
     super.key,
     required this.message,
     this.onReply,
     this.senderInitials = 'HC',
+    this.senderAvatarPath = '',
   });
 
   void _copy(BuildContext context, S s) {
@@ -32,18 +35,12 @@ class DoctorChatBubble extends StatelessWidget {
     final isPatient = message.isFromPatient;
     final metaColor = isPatient ? AppColors.splashSubtitleText : colors.secondaryText;
 
-    final avatar = Container(
-      width: 28.r,
-      height: 28.r,
-      decoration: BoxDecoration(
-        color: isPatient ? AppColors.splashBackground.withValues(alpha: 0.14) : colors.navySurface,
-        shape: BoxShape.circle,
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        senderInitials,
-        style: textTheme.labelSmall?.copyWith(fontSize: 10.sp, fontWeight: FontWeight.bold, color: colors.brandNavy),
-      ),
+    final avatar = UserAvatarWidget(
+      avatarPath: senderAvatarPath,
+      initials: senderInitials,
+      size: 28,
+      backgroundColor: isPatient ? AppColors.splashBackground.withValues(alpha: 0.14) : colors.navySurface,
+      textColor: colors.brandNavy,
     );
 
     final bubble = GestureDetector(

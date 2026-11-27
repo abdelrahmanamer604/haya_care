@@ -114,14 +114,15 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
   }
 
   List<VitalReadingModel> filteredReadings(S s) {
-    final allForCategory =
-        _readings.where((r) => r.category == state.selectedCategory).toList();
+    final all = _readings.where((r) => r.category == state.selectedCategory).map((r) {
+      final ms = int.tryParse(r.id);
+      final label = ms != null ? DateFormat('h:mm a · d MMM', s.localeName).format(DateTime.fromMillisecondsSinceEpoch(ms)) : r.timeLabel;
+      return VitalReadingModel(id: r.id, category: r.category, value: r.value, unit: _unitForCategory(s, r.category), timeLabel: label, note: r.note, status: r.status, daysAgo: r.daysAgo);
+    }).toList();
     return switch (state.selectedFilter) {
-      VitalDateFilter.last7Days =>
-        allForCategory.where((r) => r.daysAgo <= 7).toList(),
-      VitalDateFilter.last30Days =>
-        allForCategory.where((r) => r.daysAgo <= 30).toList(),
-      VitalDateFilter.all => allForCategory,
+      VitalDateFilter.last7Days => all.where((r) => r.daysAgo <= 7).toList(),
+      VitalDateFilter.last30Days => all.where((r) => r.daysAgo <= 30).toList(),
+      VitalDateFilter.all => all,
     };
   }
 

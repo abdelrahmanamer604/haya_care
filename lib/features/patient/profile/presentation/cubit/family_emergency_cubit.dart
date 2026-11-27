@@ -13,6 +13,7 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
 
   FamilyEmergencyCubit() : super(const FamilyEmergencyState()) {
     LocalCareBridge.revision.addListener(_reload);
+    LocalAuthStore.revision.addListener(_reload);
   }
 
   void _reload() {
@@ -78,6 +79,7 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
       phone: info['phone'] as String? ?? '—',
       allergy: allergyDisplay,
       patientName: user?.fullName.isNotEmpty == true ? user!.fullName : '—',
+      avatarPath: user?.avatarPath ?? '',
       bloodType: (info['bloodType'] as String?)?.isNotEmpty == true ? info['bloodType'] as String : '—',
       conditionsText: conds.isNotEmpty ? conds.join(', ') : '—',
       medicationsText: medNames.isNotEmpty ? medNames.join(', ') : '—',
@@ -166,6 +168,7 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
   @override
   Future<void> close() {
     LocalCareBridge.revision.removeListener(_reload);
+    LocalAuthStore.revision.removeListener(_reload);
     return super.close();
   }
 }

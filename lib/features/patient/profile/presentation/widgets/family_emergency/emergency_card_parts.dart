@@ -69,10 +69,11 @@ class EmergencyCardActionBtn extends StatelessWidget {
             SizedBox(width: 5.w),
             Flexible(
               child: Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  softWrap: true,
                   style: context.textTheme.labelSmall
-                      ?.copyWith(fontSize: 11.sp, color: AppColors.white)),
+                      ?.copyWith(fontSize: 10.5.sp, color: AppColors.white)),
             ),
           ],
         ),

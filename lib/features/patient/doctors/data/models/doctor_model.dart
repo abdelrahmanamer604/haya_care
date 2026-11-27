@@ -21,6 +21,7 @@ class DoctorModel {
   final String id;
   final String name;
   final String initials;
+  final String avatarPath;
   final String specialty;
   final String specialtyTitle;
   final DoctorSpecialtyFilter filter;
@@ -35,6 +36,7 @@ class DoctorModel {
     required this.id,
     required this.name,
     required this.initials,
+    this.avatarPath = '',
     required this.specialty,
     required this.specialtyTitle,
     required this.filter,

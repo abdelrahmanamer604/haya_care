@@ -46,6 +46,7 @@ class PatientDoctorsCubit extends Cubit<PatientDoctorsState> {
         id: u.id,
         name: u.fullName,
         initials: u.initials,
+        avatarPath: u.avatarPath,
         specialty: u.specialty.isEmpty ? s.familyMedicine : u.specialty,
         specialtyTitle: u.specialty.isEmpty ? s.familyMedicine : u.specialty,
         filter: DoctorSpecialtyFilter.all,

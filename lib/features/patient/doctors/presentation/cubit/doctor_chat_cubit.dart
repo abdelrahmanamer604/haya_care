@@ -45,6 +45,7 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
         replyingTo: _replyingTo,
         peerLastSeenIso: docUser?.lastSeenIso ?? '',
         patientInitials: user?.initials ?? 'HC',
+        patientAvatarPath: user?.avatarPath ?? '',
       ));
     }
   }

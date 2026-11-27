@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_card_parts.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class EmergencyMedicalCard extends StatelessWidget {
   final String patientName;
+  final String avatarPath;
   final String bloodType;
   final String conditionsText;
   final String allergy;
@@ -20,6 +22,7 @@ class EmergencyMedicalCard extends StatelessWidget {
   const EmergencyMedicalCard({
     super.key,
     required this.patientName,
+    this.avatarPath = '',
     required this.bloodType,
     required this.conditionsText,
     required this.allergy,
@@ -81,12 +84,12 @@ class EmergencyMedicalCard extends StatelessWidget {
                 SizedBox(height: 16.h),
                 Row(
                   children: [
-                    Container(
-                      width: 54.r,
-                      height: 54.r,
-                      decoration: BoxDecoration(color: AppColors.onboardingPeach, borderRadius: BorderRadius.circular(14.r)),
-                      alignment: Alignment.center,
-                      child: Text(_initials(patientName), style: textTheme.titleMedium?.copyWith(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.splashBackground)),
+                    UserAvatarWidget(
+                      avatarPath: avatarPath,
+                      initials: _initials(patientName),
+                      size: 54,
+                      backgroundColor: AppColors.onboardingPeach,
+                      textColor: AppColors.splashBackground,
                     ),
                     SizedBox(width: 14.w),
                     Expanded(

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class HomeHeader extends StatelessWidget {
   final String? userInitials;
+  final String avatarPath;
   final VoidCallback? onMessagesTap;
   final VoidCallback? onNotificationTap;
   final VoidCallback? onProfileTap;
@@ -13,6 +15,7 @@ class HomeHeader extends StatelessWidget {
   const HomeHeader({
     super.key,
     this.userInitials,
+    this.avatarPath = '',
     this.onMessagesTap,
     this.onNotificationTap,
     this.onProfileTap,
@@ -52,18 +55,13 @@ class HomeHeader extends StatelessWidget {
               SizedBox(width: 8.w),
               _HeaderBadgeButton(icon: Icons.notifications_none_rounded, badgeCount: '2', onTap: onNotificationTap),
               SizedBox(width: 8.w),
-              GestureDetector(
+              UserAvatarWidget(
+                avatarPath: avatarPath,
+                initials: (userInitials != null && userInitials!.isNotEmpty) ? userInitials! : s.defaultUserInitials,
+                size: 38,
+                backgroundColor: colors.orangeSurface,
+                textColor: AppColors.orangeBadge,
                 onTap: onProfileTap,
-                child: Container(
-                  width: 38.r,
-                  height: 38.r,
-                  decoration: BoxDecoration(color: colors.orangeSurface, shape: BoxShape.circle),
-                  alignment: Alignment.center,
-                  child: Text(
-                    (userInitials != null && userInitials!.isNotEmpty) ? userInitials! : s.defaultUserInitials,
-                    style: textTheme.labelMedium?.copyWith(fontSize: 12.5.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge),
-                  ),
-                ),
               ),
             ],
           ),
