@@ -1,8 +1,11 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalPatientDataStore {
   LocalPatientDataStore._();
+
+  static final ValueNotifier<int> revision = ValueNotifier<int>(0);
 
   static String _vitalsKey(String uid) => 'hc_vitals_${uid}_v1';
   static String _medsKey(String uid) => 'hc_meds_${uid}_v1';
@@ -23,6 +26,7 @@ class LocalPatientDataStore {
   ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(key, jsonEncode(items));
+    revision.value++;
   }
 
   static Future<List<Map<String, dynamic>>> loadVitals(String uid) =>

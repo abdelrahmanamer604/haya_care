@@ -58,9 +58,10 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
     final textTheme = context.textTheme;
     final colors = context.appColors;
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 36.h, horizontal: 16.w),
-      child: Column(
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 36.h, horizontal: 16.w),
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           // TODO: Replace with Lottie.asset('assets/animations/empty_state.json')
@@ -131,6 +132,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
             ),
           ],
         ],
+      ),
       ),
     );
   }
