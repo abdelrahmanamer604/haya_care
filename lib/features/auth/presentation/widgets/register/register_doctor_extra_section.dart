@@ -128,14 +128,14 @@ class _RegisterDoctorExtraSectionState
           SizedBox(height: 10.h),
           RegisterFileUploadCard(
             title: s.medicalLicenseFile,
-            hint: widget.licenseFilePath.isNotEmpty ? s.fileSelectedHint(widget.licenseFilePath.split(RegExp(r'[/\\]')).last) : s.fileFormatHint,
+            hint: widget.licenseFilePath.isNotEmpty ? s.fileSelectedHint(widget.licenseFilePath.split(RegExp(r'[/\\]')).last.replaceFirst('web_doc:', '')) : s.fileFormatHint,
             buttonText: s.chooseFile,
             onTap: widget.onPickLicense,
           ),
           SizedBox(height: 10.h),
           RegisterFileUploadCard(
             title: s.qualificationFile,
-            hint: widget.qualificationFilePath.isNotEmpty ? s.fileSelectedHint(widget.qualificationFilePath.split(RegExp(r'[/\\]')).last) : s.fileFormatHint,
+            hint: widget.qualificationFilePath.isNotEmpty ? s.fileSelectedHint(widget.qualificationFilePath.split(RegExp(r'[/\\]')).last.replaceFirst('web_doc:', '')) : s.fileFormatHint,
             buttonText: s.chooseFile,
             onTap: widget.onPickQualification,
           ),
