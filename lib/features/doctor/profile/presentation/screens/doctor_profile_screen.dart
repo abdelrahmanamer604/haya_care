@@ -7,6 +7,7 @@ import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
+import 'package:haya_care/core/widgets/profile_photo_actions.dart';
 import 'package:haya_care/core/widgets/sticky_pull_header_scroll_view.dart';
 import 'package:haya_care/features/doctor/profile/presentation/cubit/doctor_profile_cubit.dart';
 import 'package:haya_care/features/doctor/profile/presentation/cubit/doctor_profile_state.dart';
@@ -75,7 +76,15 @@ class DoctorProfileScreen extends StatelessWidget {
                   Text(s.doctorProfileTitle, style: context.textTheme.headlineMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
                   Text(s.doctorProfileSubtitle, style: context.textTheme.bodySmall?.copyWith(color: colors.secondaryText)),
                   SizedBox(height: 14.h),
-                  DoctorProfileBannerCard(profile: profile),
+                  DoctorProfileBannerCard(
+                    profile: profile,
+                    onAvatarTap: () => openProfilePhotoManager(
+                      context: context,
+                      avatarPath: profile.avatarPath,
+                      onPick: cubit.updateAvatar,
+                      onDelete: cubit.removeAvatar,
+                    ),
+                  ),
                   SizedBox(height: 14.h),
                   DoctorProfessionalInfoCard(profile: profile, onEditTap: () => showEditDoctorProfileSheet(context, cubit, profile)),
                   SizedBox(height: 14.h),

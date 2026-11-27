@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
+import 'package:haya_care/core/utils/app_validators.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/features/doctor/profile/presentation/cubit/doctor_profile_cubit.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -36,6 +37,7 @@ class _EditWorkHoursContent extends StatefulWidget {
 }
 
 class _EditWorkHoursContentState extends State<_EditWorkHoursContent> {
+  final _slotFormKey = GlobalKey<FormState>();
   late final List<Map<String, String>> _slots;
   final _dayCtrl = TextEditingController();
   final _timeCtrl = TextEditingController();
@@ -53,7 +55,8 @@ class _EditWorkHoursContentState extends State<_EditWorkHoursContent> {
     super.dispose();
   }
 
-  void _addSlot() {
+  void _addSlot({bool validateForm = true}) {
+    if (validateForm && !(_slotFormKey.currentState?.validate() ?? false)) return;
     final day = _dayCtrl.text.trim();
     final time = _timeCtrl.text.trim();
     if (day.isEmpty || time.isEmpty) return;
@@ -95,14 +98,21 @@ class _EditWorkHoursContentState extends State<_EditWorkHoursContent> {
                 ],
               ),
             ),
-          TextField(controller: _dayCtrl, decoration: InputDecoration(labelText: s.workDayLabel)),
-          SizedBox(height: 8.h),
-          TextField(controller: _timeCtrl, decoration: InputDecoration(labelText: s.workTimeLabel)),
+          Form(
+            key: _slotFormKey,
+            child: Column(
+              children: [
+                TextFormField(controller: _dayCtrl, validator: (v) => AppValidators.required(v, s), decoration: InputDecoration(labelText: s.workDayLabel)),
+                SizedBox(height: 8.h),
+                TextFormField(controller: _timeCtrl, validator: (v) => AppValidators.required(v, s), decoration: InputDecoration(labelText: s.workTimeLabel)),
+              ],
+            ),
+          ),
           SizedBox(height: 8.h),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
-              onPressed: _addSlot,
+              onPressed: () => _addSlot(),
               icon: Icon(Icons.add_rounded, size: 18.sp, color: AppColors.splashBackground),
               label: Text(s.addSlotButton, style: context.textTheme.labelMedium?.copyWith(color: AppColors.splashBackground, fontWeight: FontWeight.bold)),
             ),
@@ -112,7 +122,7 @@ class _EditWorkHoursContentState extends State<_EditWorkHoursContent> {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () {
-                _addSlot();
+                _addSlot(validateForm: false);
                 widget.cubit.saveWorkSlots(_slots);
                 Navigator.of(context).pop();
                 AppFeedback.showSuccess(widget.parentContext, s.workHoursSavedMsg);

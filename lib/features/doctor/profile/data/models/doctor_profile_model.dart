@@ -5,6 +5,8 @@ class DoctorProfileModel {
   final String experience;
   final String licenseNumber;
   final String bio;
+  final String avatarPath;
+  final String initials;
   final bool isVerified;
   final bool isAvailable;
   final bool alertsEnabled;
@@ -17,6 +19,8 @@ class DoctorProfileModel {
     required this.experience,
     required this.licenseNumber,
     required this.bio,
+    this.avatarPath = '',
+    this.initials = 'DR',
     this.isVerified = false,
     this.isAvailable = true,
     this.alertsEnabled = true,
@@ -30,6 +34,8 @@ class DoctorProfileModel {
     String? experience,
     String? licenseNumber,
     String? bio,
+    String? avatarPath,
+    String? initials,
     bool? isVerified,
     bool? isAvailable,
     bool? alertsEnabled,
@@ -42,6 +48,8 @@ class DoctorProfileModel {
         experience: experience ?? this.experience,
         licenseNumber: licenseNumber ?? this.licenseNumber,
         bio: bio ?? this.bio,
+        avatarPath: avatarPath ?? this.avatarPath,
+        initials: initials ?? this.initials,
         isVerified: isVerified ?? this.isVerified,
         isAvailable: isAvailable ?? this.isAvailable,
         alertsEnabled: alertsEnabled ?? this.alertsEnabled,

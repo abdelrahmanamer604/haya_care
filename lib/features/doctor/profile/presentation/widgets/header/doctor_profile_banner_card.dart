@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/doctor/profile/data/models/doctor_profile_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorProfileBannerCard extends StatelessWidget {
   final DoctorProfileModel profile;
+  final VoidCallback? onAvatarTap;
 
-  const DoctorProfileBannerCard({super.key, required this.profile});
+  const DoctorProfileBannerCard({
+    super.key,
+    required this.profile,
+    this.onAvatarTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,16 +34,12 @@ class DoctorProfileBannerCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            width: 72.w,
-            height: 72.w,
-            decoration: BoxDecoration(
-              color: colors.navySurface,
-              borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(color: colors.borderColor),
-            ),
-            alignment: Alignment.center,
-            child: Icon(Icons.medical_services_outlined, color: colors.brandNavy, size: 34.sp),
+          UserAvatarWidget(
+            avatarPath: profile.avatarPath,
+            initials: profile.initials,
+            size: 72,
+            showEditBadge: true,
+            onTap: onAvatarTap,
           ),
           SizedBox(height: 12.h),
           Text(profile.name, style: context.textTheme.titleMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
