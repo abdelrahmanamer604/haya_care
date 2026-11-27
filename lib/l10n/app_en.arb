@@ -852,5 +852,17 @@
         "type": "String"
       }
     }
-  }
+  },
+  "familyEmailNotRegistered": "No registered account found for this email",
+  "familyInviteSentSuccess": "Invitation sent to {name}",
+  "@familyInviteSentSuccess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noEmergencyContactAdded": "No emergency contact added yet",
+  "clearChatConfirmTitle": "Clear Chat?",
+  "clearChatConfirmMessage": "All messages in this conversation will be deleted."
 }

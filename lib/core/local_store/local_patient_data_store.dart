@@ -83,4 +83,22 @@ class LocalPatientDataStore {
     List<Map<String, dynamic>> items,
   ) =>
       saveList(_notifsKey(uid), items);
+
+  static String _emergencyKey(String uid) => 'hc_emergency_${uid}_v1';
+
+  static Future<Map<String, dynamic>> loadEmergencyInfo(String uid) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_emergencyKey(uid));
+    if (raw == null || raw.isEmpty) return {};
+    return Map<String, dynamic>.from(jsonDecode(raw) as Map);
+  }
+
+  static Future<void> saveEmergencyInfo(
+    String uid,
+    Map<String, dynamic> data,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_emergencyKey(uid), jsonEncode(data));
+    revision.value++;
+  }
 }

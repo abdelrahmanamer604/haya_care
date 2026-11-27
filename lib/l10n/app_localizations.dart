@@ -4740,6 +4740,36 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Dr. {name} declined your follow-up request'**
   String patientNotifDeclinedBody(String name);
+
+  /// No description provided for @familyEmailNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'No registered account found for this email'**
+  String get familyEmailNotRegistered;
+
+  /// No description provided for @familyInviteSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent to {name}'**
+  String familyInviteSentSuccess(String name);
+
+  /// No description provided for @noEmergencyContactAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency contact added yet'**
+  String get noEmergencyContactAdded;
+
+  /// No description provided for @clearChatConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Chat?'**
+  String get clearChatConfirmTitle;
+
+  /// No description provided for @clearChatConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All messages in this conversation will be deleted.'**
+  String get clearChatConfirmMessage;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

@@ -2414,4 +2414,23 @@ class SAr extends S {
   String patientNotifDeclinedBody(String name) {
     return 'اعتذر د. $name عن طلب المتابعة الخاص بك';
   }
+
+  @override
+  String get familyEmailNotRegistered =>
+      'لا يوجد حساب مسجل بهذا البريد الإلكتروني';
+
+  @override
+  String familyInviteSentSuccess(String name) {
+    return 'تم إرسال دعوة المتابعة إلى $name';
+  }
+
+  @override
+  String get noEmergencyContactAdded => 'لم تتم إضافة جهة طوارئ بعد';
+
+  @override
+  String get clearChatConfirmTitle => 'مسح المحادثة؟';
+
+  @override
+  String get clearChatConfirmMessage =>
+      'سيتم حذف جميع الرسائل في هذه المحادثة.';
 }
