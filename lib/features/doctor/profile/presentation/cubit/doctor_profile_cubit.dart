@@ -42,8 +42,9 @@ class DoctorProfileCubit extends Cubit<DoctorProfileState> {
         licenseNumber: _currentUser!.licenseNumber.isNotEmpty
             ? _currentUser!.licenseNumber
             : '—',
-        bio: '—',
+        bio: _currentUser!.bio.isNotEmpty ? _currentUser!.bio : '—',
         isAvailable: _currentUser!.isAvailable,
+        workSlots: _currentUser!.availabilitySlots,
       );
       _repository.updateProfile(loaded);
     }
@@ -85,19 +86,33 @@ class DoctorProfileCubit extends Cubit<DoctorProfileState> {
     final nextClinic = clinic.trim().isEmpty ? current.clinic : clinic.trim();
     final nextExp =
         experience.trim().isEmpty ? current.experience : experience.trim();
+    final nextBio = bio.trim().isEmpty ? current.bio : bio.trim();
     final updated = current.copyWith(
       specialty: nextSpec,
       clinic: nextClinic,
       experience: nextExp,
-      bio: bio.trim().isEmpty ? current.bio : bio.trim(),
+      bio: nextBio,
     );
     _repository.updateProfile(updated);
     if (_currentUser != null) {
       _currentUser = _currentUser!.copyWith(
-        specialty: nextSpec,
-        hospital: nextClinic,
-        experience: nextExp,
+        specialty: nextSpec == '—' ? '' : nextSpec,
+        hospital: nextClinic == '—' ? '' : nextClinic,
+        experience: nextExp == '—' ? '' : nextExp,
+        bio: nextBio == '—' ? '' : nextBio,
       );
+      await LocalAuthStore.updateUser(_currentUser!);
+    }
+    if (!isClosed) emit(DoctorProfileState(profile: updated));
+  }
+
+  Future<void> saveWorkSlots(List<Map<String, String>> slots) async {
+    final current = state.profile;
+    if (current == null) return;
+    final updated = current.copyWith(workSlots: slots);
+    _repository.updateProfile(updated);
+    if (_currentUser != null) {
+      _currentUser = _currentUser!.copyWith(availabilitySlots: slots);
       await LocalAuthStore.updateUser(_currentUser!);
     }
     if (!isClosed) emit(DoctorProfileState(profile: updated));

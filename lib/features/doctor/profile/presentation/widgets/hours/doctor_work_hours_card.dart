@@ -4,7 +4,14 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorWorkHoursCard extends StatelessWidget {
-  const DoctorWorkHoursCard({super.key});
+  final List<Map<String, String>> slots;
+  final VoidCallback onEditTap;
+
+  const DoctorWorkHoursCard({
+    super.key,
+    required this.slots,
+    required this.onEditTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,23 +24,34 @@ class DoctorWorkHoursCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(s.doctorWorkHoursTitle, style: context.textTheme.titleSmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(s.doctorWorkHoursTitle, style: context.textTheme.titleSmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
+              InkWell(
+                onTap: onEditTap,
+                borderRadius: BorderRadius.circular(8.r),
+                child: Padding(
+                  padding: EdgeInsets.all(4.w),
+                  child: Icon(Icons.edit_outlined, size: 18.sp, color: colors.secondaryText),
+                ),
+              ),
+            ],
+          ),
           SizedBox(height: 10.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(s.doctorWorkDaysSunTue, style: context.textTheme.bodySmall?.copyWith(color: colors.secondaryText)),
-              Text(s.doctorWorkHoursSunTueVal, style: context.textTheme.bodySmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
+          if (slots.isEmpty)
+            Text(s.noAvailabilitySet, style: context.textTheme.bodySmall?.copyWith(color: colors.secondaryText))
+          else
+            for (int i = 0; i < slots.length; i++) ...[
+              if (i > 0) Divider(height: 18.h, color: colors.borderColor),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(slots[i]['day'] ?? '', style: context.textTheme.bodySmall?.copyWith(color: colors.secondaryText)),
+                  Text(slots[i]['time'] ?? '', style: context.textTheme.bodySmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
+                ],
+              ),
             ],
-          ),
-          Divider(height: 18.h, color: colors.borderColor),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(s.doctorWorkDayThu, style: context.textTheme.bodySmall?.copyWith(color: colors.secondaryText)),
-              Text(s.doctorWorkHoursThuVal, style: context.textTheme.bodySmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
-            ],
-          ),
         ],
       ),
     );

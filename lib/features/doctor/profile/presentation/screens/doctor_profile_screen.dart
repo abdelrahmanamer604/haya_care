@@ -15,6 +15,7 @@ import 'package:haya_care/features/doctor/profile/presentation/widgets/hours/doc
 import 'package:haya_care/features/doctor/profile/presentation/widgets/info/doctor_professional_info_card.dart';
 import 'package:haya_care/features/doctor/profile/presentation/widgets/preferences/doctor_preferences_card.dart';
 import 'package:haya_care/features/doctor/profile/presentation/widgets/sheets/edit_doctor_profile_sheet.dart';
+import 'package:haya_care/features/doctor/profile/presentation/widgets/sheets/edit_work_hours_sheet.dart';
 import 'package:haya_care/features/doctor/profile/presentation/widgets/toggles/doctor_availability_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_security_sheets.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -82,7 +83,10 @@ class DoctorProfileScreen extends StatelessWidget {
                   SizedBox(height: 14.h),
                   DoctorPreferencesCard(cubit: cubit, onSecurityTap: () => showSecuritySessionsSheet(context)),
                   SizedBox(height: 14.h),
-                  const DoctorWorkHoursCard(),
+                  DoctorWorkHoursCard(
+                    slots: profile.workSlots,
+                    onEditTap: () => showEditWorkHoursSheet(context, cubit, profile.workSlots),
+                  ),
                   SizedBox(height: 16.h),
                   SizedBox(
                     width: double.infinity,

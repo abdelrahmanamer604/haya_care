@@ -9,10 +9,10 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 Future<void> showEditDoctorProfileSheet(BuildContext context, DoctorProfileCubit cubit, DoctorProfileModel profile) {
   final s = S.of(context)!;
-  final specCtrl = TextEditingController(text: profile.specialty);
-  final clinicCtrl = TextEditingController(text: profile.clinic);
-  final expCtrl = TextEditingController(text: profile.experience);
-  final bioCtrl = TextEditingController(text: profile.bio);
+  final specCtrl = TextEditingController(text: profile.specialty == '—' ? '' : profile.specialty);
+  final clinicCtrl = TextEditingController(text: profile.clinic == '—' ? '' : profile.clinic);
+  final expCtrl = TextEditingController(text: profile.experience == '—' ? '' : profile.experience);
+  final bioCtrl = TextEditingController(text: profile.bio == '—' ? '' : profile.bio);
 
   return showModalBottomSheet<void>(
     context: context,

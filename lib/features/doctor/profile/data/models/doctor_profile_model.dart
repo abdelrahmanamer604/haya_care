@@ -8,6 +8,7 @@ class DoctorProfileModel {
   final bool isVerified;
   final bool isAvailable;
   final bool alertsEnabled;
+  final List<Map<String, String>> workSlots;
 
   const DoctorProfileModel({
     required this.name,
@@ -19,6 +20,7 @@ class DoctorProfileModel {
     this.isVerified = false,
     this.isAvailable = true,
     this.alertsEnabled = true,
+    this.workSlots = const [],
   });
 
   DoctorProfileModel copyWith({
@@ -31,6 +33,7 @@ class DoctorProfileModel {
     bool? isVerified,
     bool? isAvailable,
     bool? alertsEnabled,
+    List<Map<String, String>>? workSlots,
   }) =>
       DoctorProfileModel(
         name: name ?? this.name,
@@ -42,5 +45,6 @@ class DoctorProfileModel {
         isVerified: isVerified ?? this.isVerified,
         isAvailable: isAvailable ?? this.isAvailable,
         alertsEnabled: alertsEnabled ?? this.alertsEnabled,
+        workSlots: workSlots ?? this.workSlots,
       );
 }
