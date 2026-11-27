@@ -2433,4 +2433,16 @@ class SAr extends S {
   @override
   String get clearChatConfirmMessage =>
       'سيتم حذف جميع الرسائل في هذه المحادثة.';
+
+  @override
+  String get emergencyCardCopied => 'تم نسخ بطاقة الطوارئ للمشاركة';
+
+  @override
+  String get fastingTag => 'صائم';
+
+  @override
+  String get remindersEnabledMsg => 'تم تفعيل تذكيرات الأدوية والقياسات';
+
+  @override
+  String get remindersDisabledMsg => 'تم إيقاف التذكيرات';
 }
