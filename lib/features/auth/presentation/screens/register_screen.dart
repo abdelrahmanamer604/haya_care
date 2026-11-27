@@ -63,6 +63,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       specialty: _specialtyController.text,
       hospital: _hospitalController.text,
       experience: _experienceController.text,
+      licenseNumber: _licenseController.text,
     );
     if (!mounted) return;
     AppFeedback.showSuccess(context, s.authRegisterSuccess);
