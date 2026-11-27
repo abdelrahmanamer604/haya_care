@@ -36,7 +36,7 @@
   "patient": "مريض",
   "doctor": "طبيب",
   "fullNameNewHint": "الاسم كما يظهر في الهوية",
-  "phoneNewHint": "+966 5X XXX XXXX",
+  "phoneNewHint": "+201012345678",
   "emailNewHint": "name@example.com",
   "passwordNewHint": "8 أحرف، رقم وحرف كبير",
   "confirmPasswordNewHint": "أعد كتابة كلمة المرور",
@@ -859,5 +859,6 @@
   "permissionDeniedMsg": "تم رفض الإذن. يرجى تفعيله من الإعدادات.",
   "openSettingsAction": "الإعدادات",
   "profilePhotoOptionalLabel": "الصورة الشخصية (اختياري)",
-  "photoSelectedHint": "تم اختيار صورة"
+  "photoSelectedHint": "تم اختيار صورة",
+  "fileSelectedHint": "تم اختيار: {name}"
 }

@@ -55,6 +55,8 @@ class AuthCubit extends Cubit<AuthState> {
     String experience = '',
     String licenseNumber = '',
     String avatarPath = '',
+    String licenseFilePath = '',
+    String qualificationFilePath = '',
   }) async {
     emit(const AuthLoading());
     final local = await LocalAuthStore.registerUser(
@@ -68,6 +70,8 @@ class AuthCubit extends Cubit<AuthState> {
       experience: experience,
       licenseNumber: licenseNumber,
       avatarPath: avatarPath,
+      licenseFilePath: licenseFilePath,
+      qualificationFilePath: qualificationFilePath,
     );
     final entity = UserEntity(
       id: local.id,
@@ -82,5 +86,9 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<PickImageResult> pickDoctorAvatar(ImageSource source) {
     return ProfileImageService.pickAndSave(source: source, userId: 'reg_doc');
+  }
+
+  Future<String?> pickDoctorDocument(String prefix) {
+    return ProfileImageService.pickAndSaveDocument(userId: 'reg_doc', prefix: prefix);
   }
 }

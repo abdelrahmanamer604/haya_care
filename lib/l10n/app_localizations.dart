@@ -298,7 +298,7 @@ abstract class S {
   /// No description provided for @phoneNewHint.
   ///
   /// In en, this message translates to:
-  /// **'+966 5X XXX XXXX'**
+  /// **'+201012345678'**
   String get phoneNewHint;
 
   /// No description provided for @emailNewHint.
@@ -4986,6 +4986,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Photo selected'**
   String get photoSelectedHint;
+
+  /// No description provided for @fileSelectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {name}'**
+  String fileSelectedHint(String name);
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

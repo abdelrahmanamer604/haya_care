@@ -19,6 +19,8 @@ class AppTextField extends StatelessWidget {
   final Color? textColor;
   final VoidCallback? onTap;
   final FormFieldValidator<String>? validator;
+  final int? maxLines;
+  final int? minLines;
 
   const AppTextField({
     super.key,
@@ -38,6 +40,8 @@ class AppTextField extends StatelessWidget {
     this.textColor,
     this.onTap,
     this.validator,
+    this.maxLines,
+    this.minLines = 1,
   });
 
   @override
@@ -64,6 +68,8 @@ class AppTextField extends StatelessWidget {
       controller: controller,
       keyboardType: keyboardType,
       obscureText: obscureText,
+      maxLines: obscureText ? 1 : maxLines,
+      minLines: obscureText ? 1 : minLines,
       onTap: onTap,
       validator: validator,
       style: textTheme.bodyMedium?.copyWith(
@@ -73,6 +79,7 @@ class AppTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         hintMaxLines: 2,
+        errorMaxLines: 2,
         hintStyle: textTheme.bodySmall?.copyWith(
           fontSize: (fontSize != null ? fontSize! - 1 : 11.5).sp,
           color: resolvedHintColor,

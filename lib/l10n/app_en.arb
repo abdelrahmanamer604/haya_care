@@ -36,7 +36,7 @@
   "patient": "Patient",
   "doctor": "Doctor",
   "fullNameNewHint": "Full name as shown in ID",
-  "phoneNewHint": "+966 5X XXX XXXX",
+  "phoneNewHint": "+201012345678",
   "emailNewHint": "name@example.com",
   "passwordNewHint": "8 chars, number & uppercase",
   "confirmPasswordNewHint": "Re-enter your password",
@@ -916,5 +916,11 @@
   "permissionDeniedMsg": "Permission denied. Enable it in Settings.",
   "openSettingsAction": "Settings",
   "profilePhotoOptionalLabel": "Profile Photo (Optional)",
-  "photoSelectedHint": "Photo selected"
+  "photoSelectedHint": "Photo selected",
+  "fileSelectedHint": "Selected: {name}",
+  "@fileSelectedHint": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
 }

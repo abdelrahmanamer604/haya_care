@@ -114,7 +114,7 @@ class SAr extends S {
   String get fullNameNewHint => 'الاسم كما يظهر في الهوية';
 
   @override
-  String get phoneNewHint => '+966 5X XXX XXXX';
+  String get phoneNewHint => '+201012345678';
 
   @override
   String get emailNewHint => 'name@example.com';
@@ -2549,4 +2549,9 @@ class SAr extends S {
 
   @override
   String get photoSelectedHint => 'تم اختيار صورة';
+
+  @override
+  String fileSelectedHint(String name) {
+    return 'تم اختيار: $name';
+  }
 }

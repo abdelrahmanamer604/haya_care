@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -53,6 +54,25 @@ class ProfileImageService {
         '${dir.path}/avatar_${userId}_${DateTime.now().millisecondsSinceEpoch}.jpg';
     await File(picked.path).copy(dest);
     return PickImageResult(status: PickImageStatus.success, path: dest);
+  }
+
+  static Future<String?> pickAndSaveDocument({
+    required String userId,
+    required String prefix,
+  }) async {
+    final res = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+    );
+    final srcPath = res.isEmpty ? null : res.first.path;
+    if (srcPath == null || srcPath.isEmpty) return null;
+    final docs = await getApplicationDocumentsDirectory();
+    final dir = Directory('${docs.path}/docs');
+    if (!await dir.exists()) await dir.create(recursive: true);
+    final ext = srcPath.split('.').last;
+    final dest = '${dir.path}/${prefix}_${userId}_${DateTime.now().millisecondsSinceEpoch}.$ext';
+    await File(srcPath).copy(dest);
+    return dest;
   }
 
   static Future<void> deleteFile(String? path) async {
