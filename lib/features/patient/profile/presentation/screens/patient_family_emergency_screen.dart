@@ -9,6 +9,7 @@ import 'package:haya_care/features/patient/profile/presentation/cubit/family_eme
 import 'package:haya_care/features/patient/profile/presentation/cubit/family_emergency_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/screens/caregiver_patient_summary_screen.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/add_family_member_sheet.dart';
+import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/edit_blood_type_sheet.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_consent_and_qr.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_full_card_dialog.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_info_and_family.dart';
@@ -79,7 +80,7 @@ class _PatientFamilyEmergencyScreenState
                         await Clipboard.setData(ClipboardData(text: _cubit.shareableSummary(s)));
                         if (context.mounted) AppFeedback.showSuccess(context, s.emergencyCardCopied);
                       },
-                      onEditTap: _cubit.startEditing,
+                      onEditTap: () => showEditBloodTypeSheet(context, _cubit),
                     ),
                     SizedBox(height: 14.h),
                     EmergencyConsentCard(

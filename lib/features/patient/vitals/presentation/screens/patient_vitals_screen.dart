@@ -52,11 +52,11 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
       builder: (_) => AddVitalReadingSheet(
         category: _cubit.state.selectedCategory,
         initialReading: initialReading,
-        onSave: (value, note) {
+        onSave: (value, note, measuredAt) {
           if (initialReading != null) {
-            _cubit.updateReading(original: initialReading, value: value, note: note);
+            _cubit.updateReading(original: initialReading, value: value, note: note, measuredAt: measuredAt);
           } else {
-            _cubit.addReading(s: s, value: value, note: note);
+            _cubit.addReading(s: s, value: value, note: note, measuredAt: measuredAt);
           }
         },
         onDelete: initialReading != null

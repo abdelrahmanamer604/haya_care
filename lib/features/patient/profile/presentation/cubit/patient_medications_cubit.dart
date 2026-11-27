@@ -7,11 +7,23 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class PatientMedicationsCubit extends Cubit<PatientMedicationsState> {
   String _uid = 'guest';
+  S? _lastS;
 
-  PatientMedicationsCubit() : super(const PatientMedicationsState());
+  PatientMedicationsCubit() : super(const PatientMedicationsState()) {
+    LocalPatientDataStore.revision.addListener(_reload);
+  }
+
+  void _reload() {
+    if (_lastS != null) _loadMeds(_lastS!);
+  }
 
   Future<void> initIfNeeded(S s) async {
+    _lastS = s;
     if (state.initialized) return;
+    await _loadMeds(s);
+  }
+
+  Future<void> _loadMeds(S s) async {
     final user = await LocalAuthStore.getCurrentUser();
     _uid = user?.id ?? 'guest';
     final raw = await LocalPatientDataStore.loadMeds(_uid);
@@ -115,5 +127,11 @@ class PatientMedicationsCubit extends Cubit<PatientMedicationsState> {
       ..remove(id);
     emit(state.copyWith(doses: updatedDoses, takenOverrides: updatedOverrides));
     _persist(updatedDoses, updatedOverrides);
+  }
+
+  @override
+  Future<void> close() {
+    LocalPatientDataStore.revision.removeListener(_reload);
+    return super.close();
   }
 }

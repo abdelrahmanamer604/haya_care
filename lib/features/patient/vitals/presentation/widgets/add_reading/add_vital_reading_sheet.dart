@@ -16,7 +16,7 @@ import 'package:haya_care/l10n/app_localizations.dart';
 class AddVitalReadingSheet extends StatefulWidget {
   final VitalCategory category;
   final VitalReadingModel? initialReading;
-  final void Function(String value, String note) onSave;
+  final void Function(String value, String note, DateTime measuredAt) onSave;
   final VoidCallback? onDelete;
 
   const AddVitalReadingSheet({super.key, required this.category, required this.onSave, this.initialReading, this.onDelete});
@@ -87,7 +87,14 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       return;
     }
     HapticFeedback.mediumImpact();
-    widget.onSave(value, note);
+    final measuredAt = DateTime(
+      _selectedDate.year,
+      _selectedDate.month,
+      _selectedDate.day,
+      _selectedTime.hour,
+      _selectedTime.minute,
+    );
+    widget.onSave(value, note, measuredAt);
     setState(() { _validationError = null; _isSaved = true; });
     _autoCloseTimer = Timer(const Duration(milliseconds: 1700), () {
       if (mounted) Navigator.of(context).pop();

@@ -9,18 +9,14 @@ class EmergencyEditInfoCard extends StatefulWidget {
   final String initialName;
   final String initialRelation;
   final String initialPhone;
-  final String initialAllergy;
-  final String initialBloodType;
   final VoidCallback onCancel;
-  final void Function(String name, String relation, String phone, String allergy, String bloodType) onSave;
+  final void Function(String name, String relation, String phone) onSave;
 
   const EmergencyEditInfoCard({
     super.key,
     required this.initialName,
     required this.initialRelation,
     required this.initialPhone,
-    required this.initialAllergy,
-    required this.initialBloodType,
     required this.onCancel,
     required this.onSave,
   });
@@ -34,8 +30,6 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
   late final TextEditingController _nameCtrl;
   late final TextEditingController _relCtrl;
   late final TextEditingController _phoneCtrl;
-  late final TextEditingController _allergyCtrl;
-  late final TextEditingController _bloodCtrl;
 
   @override
   void initState() {
@@ -43,8 +37,6 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
     _nameCtrl = TextEditingController(text: widget.initialName == '—' ? '' : widget.initialName);
     _relCtrl = TextEditingController(text: widget.initialRelation == '—' ? '' : widget.initialRelation);
     _phoneCtrl = TextEditingController(text: widget.initialPhone == '—' ? '' : widget.initialPhone);
-    _allergyCtrl = TextEditingController(text: widget.initialAllergy == '—' ? '' : widget.initialAllergy);
-    _bloodCtrl = TextEditingController(text: widget.initialBloodType == '—' ? '' : widget.initialBloodType);
   }
 
   @override
@@ -52,8 +44,6 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
     _nameCtrl.dispose();
     _relCtrl.dispose();
     _phoneCtrl.dispose();
-    _allergyCtrl.dispose();
-    _bloodCtrl.dispose();
     super.dispose();
   }
 
@@ -75,18 +65,13 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(s.editEmergencyInfoTitle,
-                style: textTheme.titleSmall?.copyWith(fontSize: 15.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
+            Text(s.editEmergencyInfoTitle, style: textTheme.titleSmall?.copyWith(fontSize: 15.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
             SizedBox(height: 12.h),
             AddMedicationField(label: s.contactPersonLabel, hint: s.emergencyContactName, controller: _nameCtrl, validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null),
             SizedBox(height: 10.h),
             AddMedicationField(label: s.relationshipLabel, hint: s.emergencyContactRelation, controller: _relCtrl, validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null),
             SizedBox(height: 10.h),
-            AddMedicationField(label: s.phoneLabel, hint: s.emergencyContactPhone, controller: _phoneCtrl, validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null),
-            SizedBox(height: 10.h),
-            AddMedicationField(label: s.allergiesTitle, hint: s.allergyShortValue, controller: _allergyCtrl),
-            SizedBox(height: 10.h),
-            AddMedicationField(label: s.bloodTypeLabel, hint: s.bloodTypeOPlus, controller: _bloodCtrl, textInputAction: TextInputAction.done),
+            AddMedicationField(label: s.phoneLabel, hint: s.emergencyContactPhone, controller: _phoneCtrl, textInputAction: TextInputAction.done, validator: (v) => (v == null || v.trim().isEmpty) ? s.fieldRequiredError : null),
             SizedBox(height: 14.h),
             Row(
               children: [
@@ -94,34 +79,24 @@ class _EmergencyEditInfoCardState extends State<EmergencyEditInfoCard> {
                   child: ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState?.validate() ?? false) {
-                        widget.onSave(_nameCtrl.text, _relCtrl.text, _phoneCtrl.text, _allergyCtrl.text, _bloodCtrl.text);
+                        widget.onSave(_nameCtrl.text, _relCtrl.text, _phoneCtrl.text);
                       }
                     },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.splashBackground,
-                    foregroundColor: AppColors.white,
-                    elevation: 0,
-                    minimumSize: Size.fromHeight(44.h),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.splashBackground, foregroundColor: AppColors.white, elevation: 0, minimumSize: Size.fromHeight(44.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r))),
+                    child: Text(s.saveChangesButton, style: textTheme.labelMedium?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.white)),
                   ),
-                  child: Text(s.saveChangesButton, style: textTheme.labelMedium?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.white)),
                 ),
-              ),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: widget.onCancel,
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: colors.borderColor),
-                    minimumSize: Size.fromHeight(44.h),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: widget.onCancel,
+                    style: OutlinedButton.styleFrom(side: BorderSide(color: colors.borderColor), minimumSize: Size.fromHeight(44.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r))),
+                    child: Text(s.cancelButton, style: textTheme.labelMedium?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: colors.secondaryText)),
                   ),
-                  child: Text(s.cancelButton, style: textTheme.labelMedium?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: colors.secondaryText)),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
         ),
       ),
     );

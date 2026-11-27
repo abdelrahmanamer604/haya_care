@@ -5,6 +5,7 @@ import 'package:haya_care/core/utils/app_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class PatientVitalsCubit extends Cubit<PatientVitalsState> {
   final List<VitalReadingModel> _readings = [];
@@ -56,22 +57,27 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
     _emitUpdated(filter: filter);
   }
 
-  void addReading({required S s, required String value, required String note}) {
+  void addReading({required S s, required String value, required String note, DateTime? measuredAt}) {
     final cat = state.selectedCategory;
-    final resolvedNote = (cat == VitalCategory.bloodSugar && AppState.ramadanMode.value)
+    final recorded = DateTime.now();
+    final measured = measuredAt ?? recorded;
+    final outerTime = DateFormat('h:mm a · d MMM', s.localeName).format(recorded);
+    final measuredTime = DateFormat('h:mm a', s.localeName).format(measured);
+    final baseNote = (cat == VitalCategory.bloodSugar && AppState.ramadanMode.value)
         ? (note.trim().isEmpty ? s.fastingTag : '${s.fastingTag} · ${note.trim()}')
-        : note;
+        : note.trim();
+    final resolvedNote = baseNote.isEmpty ? measuredTime : '$measuredTime · $baseNote';
     _readings.insert(
       0,
       VitalReadingModel(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        id: recorded.millisecondsSinceEpoch.toString(),
         category: cat,
         value: value,
         unit: _unitForCategory(s, cat),
-        timeLabel: s.justNow,
+        timeLabel: outerTime,
         note: resolvedNote,
         status: VitalStatus.normal,
-        daysAgo: 0,
+        daysAgo: recorded.difference(measured).inDays.clamp(0, 3650),
       ),
     );
     _emitUpdated();
@@ -82,9 +88,11 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
     required VitalReadingModel original,
     required String value,
     required String note,
+    DateTime? measuredAt,
   }) {
     final idx = _readings.indexWhere((r) => r.id == original.id);
     if (idx == -1) return;
+    final days = measuredAt != null ? DateTime.now().difference(measuredAt).inDays.clamp(0, 3650) : original.daysAgo;
     _readings[idx] = VitalReadingModel(
       id: original.id,
       category: original.category,
@@ -93,7 +101,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
       timeLabel: original.timeLabel,
       note: note,
       status: original.status,
-      daysAgo: original.daysAgo,
+      daysAgo: days,
     );
     _emitUpdated();
     _persist();

@@ -116,14 +116,18 @@ class FamilyEmergencyCubit extends Cubit<FamilyEmergencyState> {
   void startEditing() => emit(state.copyWith(isEditingInfo: true));
   void cancelEditing() => emit(state.copyWith(isEditingInfo: false));
 
-  Future<void> saveEmergencyInfo({required String name, required String relation, required String phoneNumber, required String allergyText, String bloodType = ''}) async {
+  Future<void> saveBloodType(String bloodType) async {
+    final b = bloodType.trim().isNotEmpty ? bloodType.trim().toUpperCase() : '—';
+    emit(state.copyWith(bloodType: b));
+    await _saveInfo(bloodType: b);
+  }
+
+  Future<void> saveEmergencyInfo({required String name, required String relation, required String phoneNumber}) async {
     final n = name.trim().isNotEmpty ? name.trim() : state.contactName;
     final r = relation.trim().isNotEmpty ? relation.trim() : state.relationship;
     final p = phoneNumber.trim().isNotEmpty ? phoneNumber.trim() : state.phone;
-    final a = allergyText.trim().isNotEmpty ? allergyText.trim() : state.allergy;
-    final b = bloodType.trim().isNotEmpty ? bloodType.trim() : state.bloodType;
-    emit(state.copyWith(contactName: n, relationship: r, phone: p, allergy: a, bloodType: b, isEditingInfo: false));
-    await _saveInfo(name: n, rel: r, phone: p, allergy: a, bloodType: b);
+    emit(state.copyWith(contactName: n, relationship: r, phone: p, isEditingInfo: false));
+    await _saveInfo(name: n, rel: r, phone: p);
   }
 
   Future<bool> addFamilyMember({required String name, required String relation, required String email, required S s}) async {
