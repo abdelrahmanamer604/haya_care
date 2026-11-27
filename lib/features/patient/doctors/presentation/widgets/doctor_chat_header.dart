@@ -11,6 +11,7 @@ class DoctorChatHeader extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback? onClearChat;
   final String? statusText;
+  final bool isOnline;
 
   const DoctorChatHeader({
     super.key,
@@ -18,6 +19,7 @@ class DoctorChatHeader extends StatelessWidget {
     required this.onBack,
     this.onClearChat,
     this.statusText,
+    this.isOnline = false,
   });
 
   @override
@@ -90,15 +92,17 @@ class DoctorChatHeader extends StatelessWidget {
                     SizedBox(height: 2.h),
                     Row(
                       children: [
-                        Container(
-                          width: 7.r,
-                          height: 7.r,
-                          decoration: const BoxDecoration(
-                            color: AppColors.successGreen,
-                            shape: BoxShape.circle,
+                        if (isOnline) ...[
+                          Container(
+                            width: 7.r,
+                            height: 7.r,
+                            decoration: const BoxDecoration(
+                              color: AppColors.successGreen,
+                              shape: BoxShape.circle,
+                            ),
                           ),
-                        ),
-                        SizedBox(width: 6.w),
+                          SizedBox(width: 6.w),
+                        ],
                         Flexible(
                           child: Text(
                             statusText ?? s.onlineNow,

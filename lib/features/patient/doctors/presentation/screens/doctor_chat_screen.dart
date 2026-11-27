@@ -73,8 +73,10 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
         backgroundColor: context.theme.scaffoldBackgroundColor,
-        body: BlocBuilder<DoctorChatCubit, DoctorChatState>(
+        body: BlocConsumer<DoctorChatCubit, DoctorChatState>(
           bloc: _cubit,
+          listenWhen: (p, c) => p.messages.length != c.messages.length,
+          listener: (_, _) => _scrollToBottom(),
           builder: (context, state) => Column(
             children: [
               DoctorChatHeader(
@@ -82,6 +84,7 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
                 onBack: () => context.pop(),
                 onClearChat: () => _confirmClear(s),
                 statusText: formatLastSeen(state.peerLastSeenIso, s),
+                isOnline: isPeerOnline(state.peerLastSeenIso),
               ),
               Expanded(
                 child: AdaptiveScaffoldWrapper(
@@ -105,7 +108,7 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
                       final msg = state.messages[index - 1];
                       return msg.type == ChatMessageType.vitalReading
                           ? DoctorChatVitalCard(message: msg)
-                          : DoctorChatBubble(message: msg, onReply: () => _cubit.setReplyingTo(msg));
+                          : DoctorChatBubble(message: msg, senderInitials: msg.isFromPatient ? (state.patientInitials ?? 'HC') : widget.doctor.initials, onReply: () => _cubit.setReplyingTo(msg));
                     },
                   ),
                 ),
