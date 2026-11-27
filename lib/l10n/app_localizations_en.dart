@@ -2439,4 +2439,23 @@ class SEn extends S {
   String patientNotifDeclinedBody(String name) {
     return 'Dr. $name declined your follow-up request';
   }
+
+  @override
+  String get familyEmailNotRegistered =>
+      'No registered account found for this email';
+
+  @override
+  String familyInviteSentSuccess(String name) {
+    return 'Invitation sent to $name';
+  }
+
+  @override
+  String get noEmergencyContactAdded => 'No emergency contact added yet';
+
+  @override
+  String get clearChatConfirmTitle => 'Clear Chat?';
+
+  @override
+  String get clearChatConfirmMessage =>
+      'All messages in this conversation will be deleted.';
 }
