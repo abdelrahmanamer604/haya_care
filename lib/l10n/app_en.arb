@@ -868,5 +868,6 @@
   "emergencyCardCopied": "Emergency card copied to clipboard for sharing",
   "fastingTag": "Fasting",
   "remindersEnabledMsg": "Medication & vital reminders enabled",
-  "remindersDisabledMsg": "Reminders paused"
+  "remindersDisabledMsg": "Reminders paused",
+  "lastSeenPrefix": "Last seen:"
 }

@@ -2471,4 +2471,7 @@ class SEn extends S {
 
   @override
   String get remindersDisabledMsg => 'Reminders paused';
+
+  @override
+  String get lastSeenPrefix => 'Last seen:';
 }
