@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/local_store/last_seen_formatter.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -42,7 +43,7 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
     _inputCtrl.clear();
   }
 
-  Widget _buildHeader(BuildContext context, S s, String initials, String name) {
+  Widget _buildHeader(BuildContext context, S s, String initials, String name, String lastSeenIso) {
     final colors = context.appColors;
     return Padding(
       padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 8.h),
@@ -51,7 +52,15 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
           IconButton(onPressed: () => Navigator.of(context).pop(), icon: Icon(context.backChevron, color: colors.brandNavy)),
           Container(width: 38.w, height: 38.w, decoration: BoxDecoration(color: colors.navySurface, borderRadius: BorderRadius.circular(12.r)), alignment: Alignment.center, child: Text(initials, style: context.textTheme.labelMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold))),
           SizedBox(width: 10.w),
-          Expanded(child: Text(name, style: context.textTheme.titleMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold))),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, style: context.textTheme.titleMedium?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
+                Text(formatLastSeen(lastSeenIso, s), style: context.textTheme.labelSmall?.copyWith(color: colors.secondaryText, fontSize: 10.5.sp)),
+              ],
+            ),
+          ),
           TextButton.icon(
             onPressed: () { widget.cubit.clearChat(widget.threadId); AppFeedback.showInfo(context, s.chatClearedSuccess); },
             icon: Icon(Icons.delete_sweep_outlined, color: AppColors.heartRateRed, size: 18.sp),
@@ -96,7 +105,7 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
               if (thread == null) return const SizedBox.shrink();
               return Column(
                 children: [
-                  _buildHeader(context, s, thread.initials, thread.patientName),
+                  _buildHeader(context, s, thread.initials, thread.patientName, thread.peerLastSeenIso),
                   Divider(height: 1, color: colors.borderColor),
                   Expanded(
                     child: ListView.builder(

@@ -23,6 +23,7 @@ class DoctorMessageThreadModel {
   final String lastMessage;
   final String timeAgo;
   final int unreadCount;
+  final String peerLastSeenIso;
   final List<DoctorChatMessageModel> messages;
 
   const DoctorMessageThreadModel({
@@ -32,6 +33,7 @@ class DoctorMessageThreadModel {
     required this.lastMessage,
     required this.timeAgo,
     required this.unreadCount,
+    this.peerLastSeenIso = '',
     required this.messages,
   });
 
@@ -39,6 +41,7 @@ class DoctorMessageThreadModel {
     String? lastMessage,
     String? timeAgo,
     int? unreadCount,
+    String? peerLastSeenIso,
     List<DoctorChatMessageModel>? messages,
   }) =>
       DoctorMessageThreadModel(
@@ -48,6 +51,7 @@ class DoctorMessageThreadModel {
         lastMessage: lastMessage ?? this.lastMessage,
         timeAgo: timeAgo ?? this.timeAgo,
         unreadCount: unreadCount ?? this.unreadCount,
+        peerLastSeenIso: peerLastSeenIso ?? this.peerLastSeenIso,
         messages: messages ?? this.messages,
       );
 }

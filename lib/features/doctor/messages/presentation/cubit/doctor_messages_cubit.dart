@@ -38,6 +38,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
         .toList();
 
     for (final req in accepted) {
+      final patientUser = await LocalAuthStore.getUserById(req.patientId);
       final rawMsgs = await LocalCareBridge.getMessages(req.patientId, _doctorId);
       final mapped = rawMsgs.map((m) {
         final dt = DateTime.tryParse(m.timestampIso) ?? DateTime.now();
@@ -58,6 +59,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
         lastMessage: last?.text ?? '',
         timeAgo: last?.timeLabel ?? '',
         unreadCount: 0,
+        peerLastSeenIso: patientUser?.lastSeenIso ?? '',
         messages: mapped,
       ));
     }
@@ -106,6 +108,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
   Future<void> sendMessage(String threadId, String rawText, String localeName) async {
     final text = rawText.trim();
     if (text.isEmpty || _doctorId.isEmpty) return;
+    await LocalAuthStore.touchLastSeen();
     final reply = _replyingTo?.text;
     _replyingTo = null;
     await LocalCareBridge.sendMessage(LocalChatMessage(
