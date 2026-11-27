@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
+import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/core/widgets/tap_scale_widget.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_cubit.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_state.dart';
@@ -39,12 +40,6 @@ class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
     return BlocBuilder<PatientAnalyticsCubit, PatientAnalyticsState>(
       bloc: _cubit,
       builder: (context, state) {
-        final shift = switch (state.selectedPeriod) {
-          AnalyticsPeriod.daily => -4.0,
-          AnalyticsPeriod.weekly => 0.0,
-          AnalyticsPeriod.monthly => 5.0,
-        };
-
         return Scaffold(
           backgroundColor: theme.scaffoldBackgroundColor,
           body: SafeArea(
@@ -60,64 +55,32 @@ class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
                       scale: 0.94,
                       onTap: () => Navigator.of(context).pop(),
                       child: Container(
-                        width: 42.r,
-                        height: 42.r,
-                        decoration: BoxDecoration(
-                          color: theme.cardTheme.color,
-                          borderRadius: BorderRadius.circular(14.r),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: AppColors.shadowColor,
-                              blurRadius: 10,
-                              offset: Offset(0, 2),
-                            ),
-                          ],
-                        ),
+                        width: 42.r, height: 42.r,
+                        decoration: BoxDecoration(color: theme.cardTheme.color, borderRadius: BorderRadius.circular(14.r), boxShadow: const [BoxShadow(color: AppColors.shadowColor, blurRadius: 10, offset: Offset(0, 2))]),
                         alignment: Alignment.center,
-                        child: Icon(
-                          context.backChevron,
-                          color: colors.primaryText,
-                          size: 22.sp,
-                        ),
+                        child: Icon(context.backChevron, color: colors.primaryText, size: 22.sp),
                       ),
                     ),
                     SizedBox(height: 18.h),
-                    Text(
-                      s.healthAnalyticsTitle,
-                      style: textTheme.headlineMedium?.copyWith(
-                        fontSize: 26.sp,
-                        fontWeight: FontWeight.bold,
-                        color: colors.brandNavy,
-                      ),
-                    ),
+                    Text(s.healthAnalyticsTitle, style: textTheme.headlineMedium?.copyWith(fontSize: 26.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
                     SizedBox(height: 2.h),
-                    Text(
-                      s.healthAnalyticsSubtitle,
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 12.5.sp,
-                        color: colors.secondaryText,
-                      ),
-                    ),
+                    Text(s.healthAnalyticsSubtitle, style: textTheme.bodySmall?.copyWith(fontSize: 12.5.sp, color: colors.secondaryText)),
                     SizedBox(height: 16.h),
-                    AnalyticsPeriodTabs(
-                      selectedPeriod: state.selectedPeriod,
-                      onSelected: _cubit.selectPeriod,
-                    ),
+                    AnalyticsPeriodTabs(selectedPeriod: state.selectedPeriod, onSelected: _cubit.selectPeriod),
                     SizedBox(height: 18.h),
-                    AnalyticsMetricCardsList(shift: shift, xLabels: xLabels),
-                    SizedBox(height: 22.h),
-                    AnalyticsReadingLog(
-                      onViewAll: () => Navigator.of(context).pop(),
-                    ),
+                    if (state.metrics.isEmpty)
+                      EmptyStateWidget(icon: Icons.analytics_outlined, title: s.noReadingsTitle, subtitle: s.noReadingsSubtitle)
+                    else ...[
+                      AnalyticsMetricCardsList(metrics: state.metrics, xLabels: xLabels),
+                      SizedBox(height: 22.h),
+                      AnalyticsReadingLog(readings: state.recentReadings, onViewAll: () => Navigator.of(context).pop()),
+                    ],
                     SizedBox(height: 16.h),
                     Center(
                       child: Text(
                         s.analyticsDisclaimer,
                         textAlign: TextAlign.center,
-                        style: textTheme.labelSmall?.copyWith(
-                          fontSize: 10.5.sp,
-                          color: colors.secondaryText,
-                        ),
+                        style: textTheme.labelSmall?.copyWith(fontSize: 10.5.sp, color: colors.secondaryText),
                       ),
                     ),
                   ],

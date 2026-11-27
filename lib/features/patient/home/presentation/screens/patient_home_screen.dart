@@ -70,6 +70,9 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                   if (state.latestByCategory.isNotEmpty) ...[
                     SizedBox(height: 16.h),
                     HomeHealthChartCard(
+                      selectedPeriod: state.selectedChartPeriod,
+                      series: state.chartSeries,
+                      onPeriodChanged: _cubit.selectChartPeriod,
                       onDetailsTap: () => Navigator.of(context).pushNamed(Routes.patientAnalytics),
                     ),
                   ],

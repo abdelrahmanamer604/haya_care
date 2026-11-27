@@ -6,19 +6,22 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_segmented_toggle.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_health_chart_data.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_health_chart_legend.dart';
+import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
-class HomeHealthChartCard extends StatefulWidget {
+class HomeHealthChartCard extends StatelessWidget {
+  final int selectedPeriod;
+  final Map<VitalCategory, List<double>> series;
+  final ValueChanged<int> onPeriodChanged;
   final VoidCallback? onDetailsTap;
 
-  const HomeHealthChartCard({super.key, this.onDetailsTap});
-
-  @override
-  State<HomeHealthChartCard> createState() => _HomeHealthChartCardState();
-}
-
-class _HomeHealthChartCardState extends State<HomeHealthChartCard> {
-  int _selectedPeriod = 0;
+  const HomeHealthChartCard({
+    super.key,
+    required this.selectedPeriod,
+    required this.series,
+    required this.onPeriodChanged,
+    this.onDetailsTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -34,13 +37,7 @@ class _HomeHealthChartCardState extends State<HomeHealthChartCard> {
       decoration: BoxDecoration(
         color: theme.cardTheme.color,
         borderRadius: BorderRadius.circular(22.r),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadowColor,
-            blurRadius: 14,
-            offset: Offset(0, 4),
-          ),
-        ],
+        boxShadow: const [BoxShadow(color: AppColors.shadowColor, blurRadius: 14, offset: Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,47 +50,21 @@ class _HomeHealthChartCardState extends State<HomeHealthChartCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      s.healthIndicatorsTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.labelMedium?.copyWith(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    Text(s.healthIndicatorsTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelMedium?.copyWith(fontSize: 16.sp, fontWeight: FontWeight.bold)),
                     SizedBox(height: 2.h),
-                    Text(
-                      s.trackReadingsOverTime,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.labelSmall?.copyWith(fontSize: 11.sp),
-                    ),
+                    Text(s.trackReadingsOverTime, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall?.copyWith(fontSize: 11.sp)),
                   ],
                 ),
               ),
               SizedBox(width: 8.w),
               GestureDetector(
-                onTap: widget.onDetailsTap,
+                onTap: onDetailsTap,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      s.details,
-                      style: textTheme.titleSmall?.copyWith(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.orangeBadge,
-                      ),
-                    ),
+                    Text(s.details, style: textTheme.titleSmall?.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold, color: AppColors.orangeBadge)),
                     SizedBox(width: 2.w),
-                    Icon(
-                      isRtl
-                          ? Icons.chevron_left_rounded
-                          : Icons.chevron_right_rounded,
-                      size: 18.sp,
-                      color: AppColors.orangeBadge,
-                    ),
+                    Icon(isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded, size: 18.sp, color: AppColors.orangeBadge),
                   ],
                 ),
               ),
@@ -104,8 +75,8 @@ class _HomeHealthChartCardState extends State<HomeHealthChartCard> {
             height: 40.h,
             borderRadius: 12.0,
             fontSize: 12.0,
-            selectedValue: _selectedPeriod,
-            onChanged: (value) => setState(() => _selectedPeriod = value),
+            selectedValue: selectedPeriod,
+            onChanged: onPeriodChanged,
             options: [
               AppToggleOption<int>(value: 0, label: s.week),
               AppToggleOption<int>(value: 1, label: s.month),
@@ -119,11 +90,7 @@ class _HomeHealthChartCardState extends State<HomeHealthChartCard> {
             height: 130.h,
             width: double.infinity,
             child: LineChart(
-              buildHomeHealthChartData(
-                selectedPeriod: _selectedPeriod,
-                colors: colors,
-                textTheme: textTheme,
-              ),
+              buildHomeHealthChartData(series: series, colors: colors, textTheme: textTheme),
               duration: const Duration(milliseconds: 420),
               curve: Curves.easeOutCubic,
             ),
@@ -131,13 +98,7 @@ class _HomeHealthChartCardState extends State<HomeHealthChartCard> {
           SizedBox(height: 8.h),
           const HomeChartDaysRow(),
           SizedBox(height: 10.h),
-          Center(
-            child: Text(
-              s.chartDisclaimer,
-              textAlign: TextAlign.center,
-              style: textTheme.labelSmall?.copyWith(fontSize: 9.5.sp),
-            ),
-          ),
+          Center(child: Text(s.chartDisclaimer, textAlign: TextAlign.center, style: textTheme.labelSmall?.copyWith(fontSize: 9.5.sp))),
         ],
       ),
     );

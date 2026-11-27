@@ -3,8 +3,14 @@ import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/features/patient/home/presentation/cubit/patient_home_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
+import 'package:haya_care/features/patient/vitals/data/vitals_analytics_calculator.dart';
 
 class PatientHomeCubit extends Cubit<PatientHomeState> {
+  List<VitalReadingModel> _allReadings = [];
+  String _userName = '';
+  String _userInitials = '';
+  int _chartPeriod = 0;
+
   PatientHomeCubit() : super(const PatientHomeInitial()) {
     LocalAuthStore.revision.addListener(_onStoreChanged);
     LocalPatientDataStore.revision.addListener(_onStoreChanged);
@@ -14,31 +20,33 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
 
   Future<void> loadHomeData() async {
     final user = await LocalAuthStore.getCurrentUser();
-    final uid = user?.id ?? 'guest';
-    final raw = await LocalPatientDataStore.loadVitals(uid);
+    _userName = user?.fullName ?? '';
+    _userInitials = user?.initials ?? '';
+    final raw = await LocalPatientDataStore.loadVitals(user?.id ?? 'guest');
+    _allReadings = VitalsAnalyticsCalculator.fromRawList(raw);
+    if (!isClosed) _emitLoaded();
+  }
+
+  void selectChartPeriod(int period) {
+    if (_chartPeriod == period) return;
+    _chartPeriod = period;
+    _emitLoaded();
+  }
+
+  void _emitLoaded() {
     final latest = <VitalCategory, VitalReadingModel>{};
-    for (final j in raw) {
-      final cat = VitalCategory.values.firstWhere(
-        (c) => c.name == j['category'],
-        orElse: () => VitalCategory.bloodPressure,
-      );
-      if (latest.containsKey(cat)) continue;
-      latest[cat] = VitalReadingModel(
-        id: j['id'] as String? ?? '',
-        category: cat,
-        value: j['value'] as String? ?? '',
-        unit: j['unit'] as String? ?? '',
-        timeLabel: j['timeLabel'] as String? ?? '',
-        note: j['note'] as String? ?? '',
-        status: VitalStatus.normal,
-        daysAgo: j['daysAgo'] as int? ?? 0,
-      );
+    for (final r in _allReadings) {
+      latest.putIfAbsent(r.category, () => r);
     }
-    if (isClosed) return;
     emit(PatientHomeLoaded(
-      userName: user?.fullName ?? '',
-      userInitials: user?.initials ?? '',
+      userName: _userName,
+      userInitials: _userInitials,
       latestByCategory: latest,
+      selectedChartPeriod: _chartPeriod,
+      chartSeries: VitalsAnalyticsCalculator.buildHomeSeries(
+        _allReadings,
+        _chartPeriod,
+      ),
     ));
   }
 

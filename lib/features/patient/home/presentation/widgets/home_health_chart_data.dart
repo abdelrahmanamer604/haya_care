@@ -1,38 +1,32 @@
+import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/theme/app_theme.dart';
+import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 
 LineChartData buildHomeHealthChartData({
-  required int selectedPeriod,
+  required Map<VitalCategory, List<double>> series,
   required AppThemeColors colors,
   required TextTheme textTheme,
 }) {
-  final shift = selectedPeriod * 6.0;
-  final bpValues = [68.0, 54.0, 65.0, 48.0, 76.0, 58.0, 84.0]
-      .map((v) => (v + shift).clamp(20.0, 95.0))
-      .toList();
-  final sugarValues = [46.0, 50.0, 52.0, 44.0, 54.0, 58.0, 62.0]
-      .map((v) => (v - shift * 0.5).clamp(20.0, 95.0))
-      .toList();
-  const weightValues = [30.0, 32.0, 34.0, 31.0, 36.0, 38.0, 41.0];
-  const hrValues = [48.0, 58.0, 44.0, 54.0, 46.0, 62.0, 70.0];
-  final oxygenValues = [95.0, 96.0, 97.0, 96.0, 98.0, 97.0, 98.0]
-      .map((v) => (v - shift * 0.2).clamp(20.0, 99.0))
-      .toList();
-  const tempValues = [36.6, 36.7, 36.8, 37.0, 36.8, 36.9, 36.7];
+  final allVals = series.values.expand((e) => e).toList();
+  final maxPoints = series.values.fold<int>(2, (m, v) => math.max(m, v.length));
+  final minVal = allVals.isEmpty ? 0.0 : allVals.reduce(math.min);
+  final maxVal = allVals.isEmpty ? 100.0 : allVals.reduce(math.max);
+  final minY = math.max(0.0, minVal - 15);
+  final maxY = maxVal + 15;
 
   return LineChartData(
     minX: 0,
-    maxX: 6,
-    minY: 15,
-    maxY: 100,
+    maxX: (maxPoints - 1).toDouble(),
+    minY: minY,
+    maxY: maxY == minY ? minY + 20 : maxY,
     gridData: FlGridData(
       show: true,
       drawVerticalLine: false,
-      horizontalInterval: 25,
-      getDrawingHorizontalLine: (value) => FlLine(
+      getDrawingHorizontalLine: (_) => FlLine(
         color: colors.borderColor.withValues(alpha: 0.7),
         strokeWidth: 1,
       ),
@@ -43,58 +37,38 @@ LineChartData buildHomeHealthChartData({
       touchTooltipData: LineTouchTooltipData(
         getTooltipColor: (_) => colors.cardBackground,
         tooltipBorder: BorderSide(color: colors.borderColor),
-        getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
-          return LineTooltipItem(
-            spot.y.toStringAsFixed(0),
-            textTheme.labelSmall!.copyWith(
-              fontSize: 10.sp,
-              fontWeight: FontWeight.bold,
-              color: spot.bar.color ?? colors.primaryText,
-            ),
-          );
-        }).toList(),
+        getTooltipItems: (spots) => spots
+            .map((spot) => LineTooltipItem(
+                  spot.y.toStringAsFixed(1),
+                  textTheme.labelSmall!.copyWith(
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.bold,
+                    color: spot.bar.color ?? colors.primaryText,
+                  ),
+                ))
+            .toList(),
       ),
     ),
     lineBarsData: [
-      _buildLineBar(
-        values: weightValues,
-        color: AppColors.successGreen,
-        dashed: true,
-        dotStrokeColor: colors.cardBackground,
-      ),
-      _buildLineBar(
-        values: hrValues,
-        color: AppColors.heartRateRed,
-        dashed: true,
-        dotStrokeColor: colors.cardBackground,
-      ),
-      _buildLineBar(
-        values: sugarValues,
-        color: colors.brandNavy,
-        dashed: true,
-        dotStrokeColor: colors.cardBackground,
-      ),
-      _buildLineBar(
-        values: bpValues,
-        color: AppColors.orangeBadge,
-        dashed: false,
-        dotStrokeColor: colors.cardBackground,
-      ),
-      _buildLineBar(
-        values: oxygenValues,
-        color: AppColors.primaryBlue,
-        dashed: true,
-        dotStrokeColor: colors.cardBackground,
-      ),
-      _buildLineBar(
-        values: tempValues,
-        color: AppColors.warningAmber,
-        dashed: true,
-        dotStrokeColor: colors.cardBackground,
-      ),
+      for (final entry in series.entries)
+        _buildLineBar(
+          values: entry.value,
+          color: _colorFor(entry.key, colors),
+          dashed: entry.key != VitalCategory.bloodPressure,
+          dotStrokeColor: colors.cardBackground,
+        ),
     ],
   );
 }
+
+Color _colorFor(VitalCategory cat, AppThemeColors colors) => switch (cat) {
+      VitalCategory.bloodPressure => AppColors.orangeBadge,
+      VitalCategory.bloodSugar => colors.brandNavy,
+      VitalCategory.weight => AppColors.successGreen,
+      VitalCategory.heartRate => AppColors.heartRateRed,
+      VitalCategory.oxygen => AppColors.primaryBlue,
+      VitalCategory.temperature => AppColors.warningAmber,
+    };
 
 LineChartBarData _buildLineBar({
   required List<double> values,
@@ -103,10 +77,7 @@ LineChartBarData _buildLineBar({
   required Color dotStrokeColor,
 }) {
   return LineChartBarData(
-    spots: List.generate(
-      values.length,
-      (i) => FlSpot(i.toDouble(), values[i]),
-    ),
+    spots: List.generate(values.length, (i) => FlSpot(i.toDouble(), values[i])),
     isCurved: true,
     preventCurveOverShooting: true,
     color: color,
@@ -115,8 +86,7 @@ LineChartBarData _buildLineBar({
     dashArray: dashed ? [5, 4] : null,
     dotData: FlDotData(
       show: !dashed,
-      checkToShowDot: (spot, _) => spot.x == 3 || spot.x == 6,
-      getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
+      getDotPainter: (_, _, _, _) => FlDotCirclePainter(
         radius: 3.5,
         color: color,
         strokeWidth: 1.5,

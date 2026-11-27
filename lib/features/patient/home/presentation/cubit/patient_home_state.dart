@@ -4,11 +4,15 @@ sealed class PatientHomeState {
   final String userName;
   final String userInitials;
   final Map<VitalCategory, VitalReadingModel> latestByCategory;
+  final int selectedChartPeriod;
+  final Map<VitalCategory, List<double>> chartSeries;
 
   const PatientHomeState({
     this.userName = '',
     this.userInitials = '',
     this.latestByCategory = const {},
+    this.selectedChartPeriod = 0,
+    this.chartSeries = const {},
   });
 }
 
@@ -17,6 +21,8 @@ class PatientHomeInitial extends PatientHomeState {
     super.userName,
     super.userInitials,
     super.latestByCategory,
+    super.selectedChartPeriod,
+    super.chartSeries,
   });
 }
 
@@ -25,6 +31,8 @@ class PatientHomeLoading extends PatientHomeState {
     super.userName,
     super.userInitials,
     super.latestByCategory,
+    super.selectedChartPeriod,
+    super.chartSeries,
   });
 }
 
@@ -33,5 +41,7 @@ class PatientHomeLoaded extends PatientHomeState {
     super.userName,
     super.userInitials,
     super.latestByCategory,
+    super.selectedChartPeriod,
+    super.chartSeries,
   });
 }
