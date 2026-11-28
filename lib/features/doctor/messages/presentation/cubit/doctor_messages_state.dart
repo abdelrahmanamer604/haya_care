@@ -21,4 +21,6 @@ class DoctorMessagesState {
     final idx = allThreads.indexWhere((t) => t.id == id);
     return idx == -1 ? null : allThreads[idx];
   }
+
+  int get totalUnread => allThreads.fold(0, (sum, t) => sum + t.unreadCount);
 }

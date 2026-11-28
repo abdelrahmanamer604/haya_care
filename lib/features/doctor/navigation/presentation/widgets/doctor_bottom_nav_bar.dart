@@ -9,9 +9,15 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorBottomNavBar extends StatelessWidget {
   final int currentIndex;
+  final int unreadMessages;
   final ValueChanged<int> onTap;
 
-  const DoctorBottomNavBar({super.key, required this.currentIndex, required this.onTap});
+  const DoctorBottomNavBar({
+    super.key,
+    required this.currentIndex,
+    this.unreadMessages = 0,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +83,22 @@ class DoctorBottomNavBar extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(isSelected ? item.activeIcon : item.icon, size: 24.sp, color: isSelected ? AppColors.orangeBadge : colors.secondaryText),
+                                  Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      Icon(isSelected ? item.activeIcon : item.icon, size: 24.sp, color: isSelected ? AppColors.orangeBadge : colors.secondaryText),
+                                      if (index == 2 && unreadMessages > 0)
+                                        PositionedDirectional(
+                                          top: -4,
+                                          end: -6,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                                            decoration: const BoxDecoration(color: AppColors.orangeBadge, shape: BoxShape.circle),
+                                            child: Text('$unreadMessages', style: textTheme.labelSmall?.copyWith(fontSize: 8.5.sp, fontWeight: FontWeight.bold, color: AppColors.white)),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                                   if (isSelected) ...[
                                     const SizedBox(height: 2),
                                     Text(

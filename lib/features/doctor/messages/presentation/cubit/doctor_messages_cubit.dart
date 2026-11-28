@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_care_models.dart';
+import 'package:haya_care/core/local_store/local_chat_read_store.dart';
 import 'package:haya_care/features/doctor/messages/data/models/doctor_message_models.dart';
 import 'package:haya_care/features/doctor/messages/data/repositories/doctor_messages_repository_impl.dart';
 import 'package:haya_care/features/doctor/messages/domain/repositories/doctor_messages_repository.dart';
@@ -23,6 +24,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
         super(const DoctorMessagesState()) {
     LocalCareBridge.revision.addListener(_reload);
     LocalAuthStore.revision.addListener(_reload);
+    LocalChatReadStore.revision.addListener(_reload);
   }
 
   void _reload() {
@@ -56,13 +58,14 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
         );
       }).toList();
       final last = mapped.isNotEmpty ? mapped.last : null;
+      final unread = await LocalChatReadStore.getUnreadForThread(patientId: req.patientId, doctorId: _doctorId, readerRole: 'doctor');
       _repository.receiveThread(DoctorMessageThreadModel(
         id: req.patientId,
         initials: _initials(req.patientName),
         patientName: req.patientName,
         lastMessage: last?.text ?? '',
         timeAgo: last?.timeLabel ?? '',
-        unreadCount: 0,
+        unreadCount: unread,
         peerLastSeenIso: patientUser?.lastSeenIso ?? '',
         peerAvatarPath: patientUser?.avatarPath ?? '',
         messages: mapped,
@@ -106,7 +109,10 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
     _emitState();
   }
 
-  void markRead(String threadId) {
+  Future<void> markRead(String threadId) async {
+    if (_doctorId.isNotEmpty) {
+      await LocalChatReadStore.markRead(threadId, _doctorId, 'doctor');
+    }
     final t = state.findById(threadId);
     if (t == null || t.unreadCount == 0) return;
     _repository.receiveThread(t.copyWith(unreadCount: 0));
@@ -128,6 +134,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
       timestampIso: DateTime.now().toIso8601String(),
       replyToText: reply,
     ));
+    await LocalChatReadStore.markRead(threadId, _doctorId, 'doctor');
     if (_lastS != null) await syncLocalThreads(_lastS!);
   }
 
@@ -142,6 +149,7 @@ class DoctorMessagesCubit extends Cubit<DoctorMessagesState> {
   Future<void> close() {
     LocalCareBridge.revision.removeListener(_reload);
     LocalAuthStore.revision.removeListener(_reload);
+    LocalChatReadStore.revision.removeListener(_reload);
     return super.close();
   }
 }

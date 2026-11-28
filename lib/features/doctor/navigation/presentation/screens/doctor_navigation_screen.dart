@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/features/doctor/dashboard/presentation/cubit/doctor_dashboard_cubit.dart';
 import 'package:haya_care/features/doctor/dashboard/presentation/screens/doctor_dashboard_screen.dart';
 import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_cubit.dart';
+import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_state.dart';
 import 'package:haya_care/features/doctor/messages/presentation/screens/doctor_messages_screen.dart';
 import 'package:haya_care/features/doctor/navigation/presentation/widgets/doctor_bottom_nav_bar.dart';
 import 'package:haya_care/features/doctor/notifications/data/repositories/doctor_notifications_repository_impl.dart';
@@ -122,7 +124,14 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
           index: _currentIndex,
           children: List.generate(screens.length, (i) => TickerMode(enabled: _currentIndex == i, child: screens[i])),
         ),
-        bottomNavigationBar: DoctorBottomNavBar(currentIndex: _currentIndex, onTap: (i) => setState(() => _currentIndex = i)),
+        bottomNavigationBar: BlocBuilder<DoctorMessagesCubit, DoctorMessagesState>(
+          bloc: _messagesCubit,
+          builder: (_, msgState) => DoctorBottomNavBar(
+            currentIndex: _currentIndex,
+            unreadMessages: msgState.totalUnread,
+            onTap: (i) => setState(() => _currentIndex = i),
+          ),
+        ),
       ),
     );
   }

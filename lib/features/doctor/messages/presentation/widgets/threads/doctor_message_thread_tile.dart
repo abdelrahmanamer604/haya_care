@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/doctor/messages/data/models/doctor_message_models.dart';
 
 class DoctorMessageThreadTile extends StatelessWidget {
@@ -21,13 +22,7 @@ class DoctorMessageThreadTile extends StatelessWidget {
         decoration: BoxDecoration(border: Border(bottom: BorderSide(color: colors.borderColor))),
         child: Row(
           children: [
-            Container(
-              width: 48.w,
-              height: 48.w,
-              decoration: BoxDecoration(color: colors.navySurface, borderRadius: BorderRadius.circular(14.r)),
-              alignment: Alignment.center,
-              child: Text(thread.initials, style: context.textTheme.labelLarge?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
-            ),
+            UserAvatarWidget(avatarPath: thread.peerAvatarPath, initials: thread.initials, size: 48),
             SizedBox(width: 12.w),
             Expanded(
               child: Column(
