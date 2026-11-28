@@ -2578,4 +2578,7 @@ class SEn extends S {
   String fileSelectedHint(String name) {
     return 'Selected: $name';
   }
+
+  @override
+  String get criticalStatus => 'Critical';
 }

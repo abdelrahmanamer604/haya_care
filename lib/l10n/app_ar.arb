@@ -860,5 +860,6 @@
   "openSettingsAction": "الإعدادات",
   "profilePhotoOptionalLabel": "الصورة الشخصية (اختياري)",
   "photoSelectedHint": "تم اختيار صورة",
-  "fileSelectedHint": "تم اختيار: {name}"
+  "fileSelectedHint": "تم اختيار: {name}",
+  "criticalStatus": "حرج"
 }

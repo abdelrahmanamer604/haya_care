@@ -922,5 +922,6 @@
     "placeholders": {
       "name": { "type": "String" }
     }
-  }
+  },
+  "criticalStatus": "Critical"
 }

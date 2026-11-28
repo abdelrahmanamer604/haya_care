@@ -4992,6 +4992,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Selected: {name}'**
   String fileSelectedHint(String name);
+
+  /// No description provided for @criticalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get criticalStatus;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
