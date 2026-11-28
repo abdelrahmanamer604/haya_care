@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 
 class MessageThreadTile extends StatelessWidget {
   final String name;
@@ -39,7 +40,7 @@ class MessageThreadTile extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Row(
           children: [
-            _buildAvatar(context),
+            UserAvatarWidget(avatarPath: imagePath ?? '', initials: initials, size: 48),
             SizedBox(width: 12.w),
             Expanded(
               child: Column(
@@ -100,38 +101,6 @@ class MessageThreadTile extends StatelessWidget {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAvatar(BuildContext context) {
-    final colors = context.appColors;
-    final textTheme = context.textTheme;
-    if (imagePath != null) {
-      return ClipOval(
-        child: Image.asset(
-          imagePath!,
-          width: 48.r,
-          height: 48.r,
-          fit: BoxFit.cover,
-        ),
-      );
-    }
-    return Container(
-      width: 48.r,
-      height: 48.r,
-      decoration: BoxDecoration(
-        color: colors.navySurface,
-        borderRadius: BorderRadius.circular(14.r),
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        initials,
-        style: textTheme.labelMedium?.copyWith(
-          fontSize: 14.sp,
-          fontWeight: FontWeight.bold,
-          color: colors.brandNavy,
         ),
       ),
     );

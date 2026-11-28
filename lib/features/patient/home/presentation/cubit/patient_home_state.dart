@@ -7,6 +7,8 @@ sealed class PatientHomeState {
   final Map<VitalCategory, VitalReadingModel> latestByCategory;
   final int selectedChartPeriod;
   final Map<VitalCategory, List<double>> chartSeries;
+  final int unreadMessagesCount;
+  final int unreadNotificationsCount;
 
   const PatientHomeState({
     this.userName = '',
@@ -15,6 +17,8 @@ sealed class PatientHomeState {
     this.latestByCategory = const {},
     this.selectedChartPeriod = 0,
     this.chartSeries = const {},
+    this.unreadMessagesCount = 0,
+    this.unreadNotificationsCount = 0,
   });
 }
 
@@ -26,6 +30,8 @@ class PatientHomeInitial extends PatientHomeState {
     super.latestByCategory,
     super.selectedChartPeriod,
     super.chartSeries,
+    super.unreadMessagesCount,
+    super.unreadNotificationsCount,
   });
 }
 
@@ -37,6 +43,8 @@ class PatientHomeLoading extends PatientHomeState {
     super.latestByCategory,
     super.selectedChartPeriod,
     super.chartSeries,
+    super.unreadMessagesCount,
+    super.unreadNotificationsCount,
   });
 }
 
@@ -48,5 +56,7 @@ class PatientHomeLoaded extends PatientHomeState {
     super.latestByCategory,
     super.selectedChartPeriod,
     super.chartSeries,
+    super.unreadMessagesCount,
+    super.unreadNotificationsCount,
   });
 }

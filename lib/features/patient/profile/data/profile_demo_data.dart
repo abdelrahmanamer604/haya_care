@@ -16,6 +16,7 @@ class ReportPeriodSummary {
 
 class MessageThreadModel {
   final String id, name, lastMessage, time, initials;
+  final String? imagePath;
   final int unreadCount;
   const MessageThreadModel({
     required this.id,
@@ -23,6 +24,7 @@ class MessageThreadModel {
     required this.lastMessage,
     required this.time,
     required this.initials,
+    this.imagePath,
     this.unreadCount = 0,
   });
 }

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_care_models.dart';
+import 'package:haya_care/core/local_store/local_chat_read_store.dart';
 import 'package:haya_care/features/patient/doctors/data/models/chat_message_model.dart';
 import 'package:haya_care/features/patient/doctors/presentation/cubit/doctor_chat_state.dart';
 import 'package:intl/intl.dart';
@@ -26,6 +27,9 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
     final user = await LocalAuthStore.getCurrentUser();
     _patientId = user?.id ?? 'guest';
     final docUser = await LocalAuthStore.getUserById(_doctorId);
+    if (user != null) {
+      await LocalChatReadStore.markRead(_patientId, _doctorId, 'patient');
+    }
     final raw = await LocalCareBridge.getMessages(_patientId, _doctorId);
     final mapped = raw.map((m) {
       final dt = DateTime.tryParse(m.timestampIso) ?? DateTime.now();
@@ -44,6 +48,7 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
         messages: mapped,
         replyingTo: _replyingTo,
         peerLastSeenIso: docUser?.lastSeenIso ?? '',
+        peerAvatarPath: docUser?.avatarPath ?? '',
         patientInitials: user?.initials ?? 'HC',
         patientAvatarPath: user?.avatarPath ?? '',
       ));

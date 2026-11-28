@@ -48,15 +48,27 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: context.appColors.cardBackground,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24.r))),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
       builder: (_) => AddVitalReadingSheet(
         category: _cubit.state.selectedCategory,
         initialReading: initialReading,
         onSave: (value, note, measuredAt) {
           if (initialReading != null) {
-            _cubit.updateReading(original: initialReading, value: value, note: note, measuredAt: measuredAt);
+            _cubit.updateReading(
+              original: initialReading,
+              value: value,
+              note: note,
+              measuredAt: measuredAt,
+            );
           } else {
-            _cubit.addReading(s: s, value: value, note: note, measuredAt: measuredAt);
+            _cubit.addReading(
+              s: s,
+              value: value,
+              note: note,
+              measuredAt: measuredAt,
+            );
           }
         },
         onDelete: initialReading != null
@@ -89,21 +101,47 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
               child: StickyPullHeaderScrollView(
                 headerHeight: 56,
                 header: VitalsHeader(
-                  onAnalyticsTap: () => Navigator.of(context).pushNamed(Routes.patientAnalytics),
+                  onAnalyticsTap: () =>
+                      Navigator.of(context).pushNamed(Routes.patientAnalytics),
                 ),
                 children: [
                   SizedBox(height: 10.h),
-                  Text(s.vitalsNav, style: textTheme.headlineMedium?.copyWith(fontSize: 26.sp, fontWeight: FontWeight.bold, color: colors.brandNavy)),
+                  Text(
+                    s.vitalsNav,
+                    style: textTheme.headlineMedium?.copyWith(
+                      fontSize: 26.sp,
+                      fontWeight: FontWeight.bold,
+                      color: colors.brandNavy,
+                    ),
+                  ),
                   SizedBox(height: 2.h),
-                  Text(s.readingsHistorySubtitle, style: textTheme.bodySmall?.copyWith(fontSize: 12.5.sp, color: colors.secondaryText)),
+                  Text(
+                    s.readingsHistorySubtitle,
+                    style: textTheme.bodySmall?.copyWith(
+                      fontSize: 12.5.sp,
+                      color: colors.secondaryText,
+                    ),
+                  ),
                   SizedBox(height: 16.h),
-                  VitalsTabBar(selectedCategory: state.selectedCategory, onChanged: _cubit.selectCategory),
+                  VitalsTabBar(
+                    selectedCategory: state.selectedCategory,
+                    onChanged: _cubit.selectCategory,
+                  ),
                   SizedBox(height: 14.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(s.readingsCount(readings.length), style: textTheme.labelSmall?.copyWith(fontSize: 12.sp, color: colors.secondaryText)),
-                      VitalsDateDropdown(selectedFilter: state.selectedFilter, onChanged: _cubit.selectFilter),
+                      Text(
+                        s.readingsCount(readings.length),
+                        style: textTheme.labelSmall?.copyWith(
+                          fontSize: 12.sp,
+                          color: colors.secondaryText,
+                        ),
+                      ),
+                      VitalsDateDropdown(
+                        selectedFilter: state.selectedFilter,
+                        onChanged: _cubit.selectFilter,
+                      ),
                     ],
                   ),
                   SizedBox(height: 12.h),
@@ -111,7 +149,8 @@ class _PatientVitalsScreenState extends State<PatientVitalsScreen> {
                     readings: readings,
                     category: state.selectedCategory,
                     filter: state.selectedFilter,
-                    onReadingTap: (r) => _openAddReadingSheet(s, initialReading: r),
+                    onReadingTap: (r) =>
+                        _openAddReadingSheet(s, initialReading: r),
                   ),
                   SizedBox(height: 18.h),
                   AppButton(

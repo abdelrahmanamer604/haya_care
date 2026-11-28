@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
-import 'package:haya_care/features/patient/data/models/vital_item_model.dart';
+import 'package:haya_care/features/patient/home/data/home_vital_mapper.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_vital_card.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
-import 'package:intl/intl.dart';
 
 class HomeVitalsSection extends StatelessWidget {
   final Map<VitalCategory, VitalReadingModel> latestByCategory;
@@ -26,7 +24,13 @@ class HomeVitalsSection extends StatelessWidget {
     final colors = context.appColors;
 
     final vitals = latestByCategory.entries
-        .map((e) => _toVitalItem(s, colors, e.key, e.value))
+        .map((e) => mapReadingToVitalItem(
+              s: s,
+              colors: colors,
+              category: e.key,
+              reading: e.value,
+              onTap: () => onCategoryTap?.call(e.key),
+            ))
         .toList();
 
     return Column(
@@ -71,38 +75,6 @@ class HomeVitalsSection extends StatelessWidget {
             },
           ),
       ],
-    );
-  }
-
-  VitalItemModel _toVitalItem(
-    S s,
-    dynamic colors,
-    VitalCategory cat,
-    VitalReadingModel reading,
-  ) {
-    final (label, unit, icon, color, bg) = switch (cat) {
-      VitalCategory.bloodPressure => (s.bloodPressure, s.bloodPressureUnit, Icons.monitor_heart_outlined, AppColors.orangeBadge, colors.orangeSurface as Color),
-      VitalCategory.bloodSugar => (s.bloodSugar, s.bloodSugarUnit, Icons.water_drop_outlined, colors.brandNavy as Color, colors.navySurface as Color),
-      VitalCategory.weight => (s.weight, s.weightUnit, Icons.person_outline_rounded, AppColors.successGreen, colors.greenSurface as Color),
-      VitalCategory.heartRate => (s.heartRate, s.heartRateUnit, Icons.favorite_border_rounded, AppColors.heartRateRed, colors.redSurface as Color),
-      VitalCategory.oxygen => (s.oxygenLabel, s.oxygenUnit, Icons.air_rounded, AppColors.primaryBlue, colors.navySurface as Color),
-      VitalCategory.temperature => (s.temperatureLabel, s.temperatureUnit, Icons.thermostat_rounded, AppColors.warningAmber, colors.orangeSurface as Color),
-    };
-    final ms = int.tryParse(reading.id);
-    final localizedTime = ms != null
-        ? DateFormat('h:mm a · d MMM', s.localeName)
-            .format(DateTime.fromMillisecondsSinceEpoch(ms))
-        : reading.timeLabel;
-    return VitalItemModel(
-      label: label,
-      value: reading.value,
-      unit: unit,
-      timestamp: localizedTime,
-      icon: icon,
-      iconColor: color,
-      iconBgColor: bg,
-      status: reading.status,
-      onTap: () => onCategoryTap?.call(cat),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
+import 'package:haya_care/core/local_store/local_chat_read_store.dart';
 import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_messages_state.dart';
@@ -13,6 +14,7 @@ class PatientMessagesCubit extends Cubit<PatientMessagesState> {
   PatientMessagesCubit() : super(const PatientMessagesState()) {
     LocalCareBridge.revision.addListener(_reload);
     LocalAuthStore.revision.addListener(_reload);
+    LocalChatReadStore.revision.addListener(_reload);
   }
 
   void _reload() {
@@ -30,24 +32,29 @@ class PatientMessagesCubit extends Cubit<PatientMessagesState> {
 
     final entries = <PatientMessageEntry>[];
     for (final req in accepted) {
+      final docUser = await LocalAuthStore.getUserById(req.doctorId);
       final msgs = await LocalCareBridge.getMessages(patient.id, req.doctorId);
+      final unread = await LocalChatReadStore.getUnreadForThread(patientId: patient.id, doctorId: req.doctorId, readerRole: 'patient');
       final last = msgs.isNotEmpty ? msgs.last : null;
       final dt = last != null ? DateTime.tryParse(last.timestampIso) : null;
-      final timeLabel = dt != null ? DateFormat('h:mm a').format(dt) : s.justNow;
+      final timeLabel = dt != null ? DateFormat('h:mm a', s.localeName).format(dt) : s.justNow;
       final initials = _initials(req.doctorName);
+      final docAvatar = docUser?.avatarPath ?? '';
       entries.add(PatientMessageEntry(
         thread: MessageThreadModel(
           id: req.doctorId,
           name: req.doctorName,
           lastMessage: last?.text ?? s.doctorEmptyMessagesSub,
           time: timeLabel,
-          unreadCount: 0,
+          unreadCount: unread,
+          imagePath: docAvatar.isNotEmpty ? docAvatar : null,
           initials: initials,
         ),
         doctor: DoctorModel(
           id: req.doctorId,
           name: req.doctorName,
           initials: initials,
+          avatarPath: docAvatar,
           specialty: req.doctorSpecialty.isNotEmpty
               ? req.doctorSpecialty
               : s.familyMedicine,
@@ -91,6 +98,7 @@ class PatientMessagesCubit extends Cubit<PatientMessagesState> {
   Future<void> close() {
     LocalCareBridge.revision.removeListener(_reload);
     LocalAuthStore.revision.removeListener(_reload);
+    LocalChatReadStore.revision.removeListener(_reload);
     return super.close();
   }
 }

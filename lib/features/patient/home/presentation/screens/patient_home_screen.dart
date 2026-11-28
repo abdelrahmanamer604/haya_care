@@ -54,6 +54,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                 header: HomeHeader(
                   userInitials: state.userInitials,
                   avatarPath: state.avatarPath,
+                  unreadMessagesCount: state.unreadMessagesCount,
+                  unreadNotificationsCount: state.unreadNotificationsCount,
                   onMessagesTap: () => Navigator.of(context).pushNamed(Routes.patientMessages),
                   onNotificationTap: () => Navigator.of(context).pushNamed(Routes.patientNotifications),
                   onProfileTap: widget.onOpenProfile,

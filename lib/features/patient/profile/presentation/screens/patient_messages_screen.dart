@@ -109,6 +109,7 @@ class _PatientMessagesScreenState extends State<PatientMessagesScreen> {
                                 lastMessage: item.lastMessage,
                                 time: item.time,
                                 unreadCount: item.unreadCount,
+                                imagePath: item.imagePath,
                                 initials: item.initials,
                                 onTap: () => context.pushNamed(Routes.doctorChat, arguments: entry.doctor),
                               ),

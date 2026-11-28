@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/utils/initials_helper.dart';
 import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/family_emergency/emergency_card_parts.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -33,12 +34,6 @@ class EmergencyMedicalCard extends StatelessWidget {
     required this.onShareTap,
     required this.onEditTap,
   });
-
-  String _initials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty && p != '—').toList();
-    if (parts.length >= 2) return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    return parts.isNotEmpty ? parts[0].substring(0, parts[0].length >= 2 ? 2 : 1).toUpperCase() : '—';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +81,7 @@ class EmergencyMedicalCard extends StatelessWidget {
                   children: [
                     UserAvatarWidget(
                       avatarPath: avatarPath,
-                      initials: _initials(patientName),
+                      initials: computeInitials(patientName, fallback: '—'),
                       size: 54,
                       backgroundColor: AppColors.onboardingPeach,
                       textColor: AppColors.splashBackground,

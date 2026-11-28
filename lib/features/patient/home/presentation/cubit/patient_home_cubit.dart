@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_care_bridge.dart';
+import 'package:haya_care/core/local_store/local_chat_read_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/features/patient/home/presentation/cubit/patient_home_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
@@ -11,10 +13,14 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
   String _userInitials = '';
   String _avatarPath = '';
   int _chartPeriod = 0;
+  int _unreadMessages = 0;
+  int _unreadNotifications = 0;
 
   PatientHomeCubit() : super(const PatientHomeInitial()) {
     LocalAuthStore.revision.addListener(_onStoreChanged);
     LocalPatientDataStore.revision.addListener(_onStoreChanged);
+    LocalCareBridge.revision.addListener(_onStoreChanged);
+    LocalChatReadStore.revision.addListener(_onStoreChanged);
   }
 
   void _onStoreChanged() => loadHomeData();
@@ -27,6 +33,9 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
     final uid = user?.id ?? 'guest';
     final raw = await LocalPatientDataStore.loadVitals(uid);
     final th = await LocalPatientDataStore.loadThresholds(uid);
+    final notifs = await LocalPatientDataStore.loadPatientNotifications(uid);
+    _unreadNotifications = notifs.where((n) => n['isUnread'] == true).length;
+    _unreadMessages = await LocalChatReadStore.getTotalUnreadForPatient(uid);
     _allReadings = VitalsAnalyticsCalculator.fromRawList(
       raw,
       bpMax: th['bpMax'] ?? 135,
@@ -56,6 +65,8 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
         _allReadings,
         _chartPeriod,
       ),
+      unreadMessagesCount: _unreadMessages,
+      unreadNotificationsCount: _unreadNotifications,
     ));
   }
 
@@ -63,6 +74,8 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
   Future<void> close() {
     LocalAuthStore.revision.removeListener(_onStoreChanged);
     LocalPatientDataStore.revision.removeListener(_onStoreChanged);
+    LocalCareBridge.revision.removeListener(_onStoreChanged);
+    LocalChatReadStore.revision.removeListener(_onStoreChanged);
     return super.close();
   }
 }

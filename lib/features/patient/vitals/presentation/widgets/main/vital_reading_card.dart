@@ -90,8 +90,8 @@ class VitalReadingCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           reading.timeLabel,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                          softWrap: true,
                           style: textTheme.labelSmall?.copyWith(
                             fontSize: 10.5.sp,
                             color: colors.secondaryText,

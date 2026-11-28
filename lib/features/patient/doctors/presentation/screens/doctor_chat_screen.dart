@@ -81,6 +81,7 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
             children: [
               DoctorChatHeader(
                 doctor: widget.doctor,
+                avatarPath: state.peerAvatarPath ?? widget.doctor.avatarPath,
                 onBack: () => context.pop(),
                 onClearChat: () => _confirmClear(s),
                 statusText: formatLastSeen(state.peerLastSeenIso, s),
@@ -108,7 +109,7 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
                       final msg = state.messages[index - 1];
                       return msg.type == ChatMessageType.vitalReading
                           ? DoctorChatVitalCard(message: msg)
-                          : DoctorChatBubble(message: msg, senderInitials: msg.isFromPatient ? (state.patientInitials ?? 'HC') : widget.doctor.initials, senderAvatarPath: msg.isFromPatient ? (state.patientAvatarPath ?? '') : widget.doctor.avatarPath, onReply: () => _cubit.setReplyingTo(msg));
+                          : DoctorChatBubble(message: msg, senderInitials: msg.isFromPatient ? (state.patientInitials ?? 'HC') : widget.doctor.initials, senderAvatarPath: msg.isFromPatient ? (state.patientAvatarPath ?? '') : (state.peerAvatarPath ?? widget.doctor.avatarPath), onReply: () => _cubit.setReplyingTo(msg));
                     },
                   ),
                 ),

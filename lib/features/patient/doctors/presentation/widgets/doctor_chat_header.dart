@@ -9,6 +9,7 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorChatHeader extends StatelessWidget {
   final DoctorModel doctor;
+  final String? avatarPath;
   final VoidCallback onBack;
   final VoidCallback? onClearChat;
   final String? statusText;
@@ -17,6 +18,7 @@ class DoctorChatHeader extends StatelessWidget {
   const DoctorChatHeader({
     super.key,
     required this.doctor,
+    this.avatarPath,
     required this.onBack,
     this.onClearChat,
     this.statusText,
@@ -57,7 +59,7 @@ class DoctorChatHeader extends StatelessWidget {
               ),
               SizedBox(width: 12.w),
               UserAvatarWidget(
-                avatarPath: doctor.avatarPath,
+                avatarPath: avatarPath ?? doctor.avatarPath,
                 initials: doctor.initials,
                 size: 44,
               ),
