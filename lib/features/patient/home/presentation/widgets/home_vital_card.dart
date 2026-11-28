@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/tap_scale_widget.dart';
 import 'package:haya_care/features/patient/data/models/vital_item_model.dart';
+import 'package:haya_care/features/patient/vitals/presentation/widgets/main/vital_reading_style.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class HomeVitalCard extends StatelessWidget {
@@ -15,6 +17,8 @@ class HomeVitalCard extends StatelessWidget {
     final s = S.of(context)!;
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
+    final (statusLabel, statusColor, _) =
+        resolveVitalStatusStyle(vital.status, s, context.appColors);
 
     return TapScaleWidget(
       onTap: vital.onTap,
@@ -57,9 +61,9 @@ class HomeVitalCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      s.normalStatus,
+                      statusLabel,
                       style: textTheme.labelSmall?.copyWith(
-                        color: AppColors.successGreen,
+                        color: statusColor,
                         fontSize: 10.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -68,8 +72,8 @@ class HomeVitalCard extends StatelessWidget {
                     Container(
                       width: 6.r,
                       height: 6.r,
-                      decoration: const BoxDecoration(
-                        color: AppColors.successGreen,
+                      decoration: BoxDecoration(
+                        color: statusColor,
                         shape: BoxShape.circle,
                       ),
                     ),

@@ -65,6 +65,11 @@ import 'package:haya_care/l10n/app_localizations.dart';
         AppColors.warningAmber,
         colors.warningSurface,
       ),
+    VitalStatus.critical => (
+        s.criticalStatus,
+        AppColors.heartRateRed,
+        colors.redSurface,
+      ),
   };
 }
 

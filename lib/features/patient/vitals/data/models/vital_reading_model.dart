@@ -11,6 +11,7 @@ enum VitalStatus {
   normal,
   stable,
   followUp,
+  critical,
 }
 
 enum VitalDateFilter {

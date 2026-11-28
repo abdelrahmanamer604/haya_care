@@ -24,8 +24,14 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
     _userName = user?.fullName ?? '';
     _userInitials = user?.initials ?? '';
     _avatarPath = user?.avatarPath ?? '';
-    final raw = await LocalPatientDataStore.loadVitals(user?.id ?? 'guest');
-    _allReadings = VitalsAnalyticsCalculator.fromRawList(raw);
+    final uid = user?.id ?? 'guest';
+    final raw = await LocalPatientDataStore.loadVitals(uid);
+    final th = await LocalPatientDataStore.loadThresholds(uid);
+    _allReadings = VitalsAnalyticsCalculator.fromRawList(
+      raw,
+      bpMax: th['bpMax'] ?? 135,
+      sugarMax: th['sugarMax'] ?? 140,
+    );
     if (!isClosed) _emitLoaded();
   }
 

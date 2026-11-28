@@ -1,18 +1,24 @@
 import 'dart:math' as math;
 import 'package:haya_care/features/patient/vitals/data/models/analytics_metric_data.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
+import 'package:haya_care/features/patient/vitals/data/vital_status_evaluator.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_state.dart';
 import 'package:intl/intl.dart';
 
 class VitalsAnalyticsCalculator {
   VitalsAnalyticsCalculator._();
 
-  static List<VitalReadingModel> fromRawList(List<Map<String, dynamic>> raw) {
+  static List<VitalReadingModel> fromRawList(
+    List<Map<String, dynamic>> raw, {
+    int bpMax = 135,
+    int sugarMax = 140,
+  }) {
     return raw.map((j) {
       final cat = VitalCategory.values.firstWhere(
         (c) => c.name == j['category'],
         orElse: () => VitalCategory.bloodPressure,
       );
+      final val = j['value'] as String? ?? '';
       final ms = int.tryParse(j['id'] as String? ?? '');
       final ts = DateTime.tryParse(j['timestampIso'] as String? ?? '') ??
           (ms != null ? DateTime.fromMillisecondsSinceEpoch(ms) : null);
@@ -21,11 +27,11 @@ class VitalsAnalyticsCalculator {
       return VitalReadingModel(
         id: j['id'] as String? ?? '',
         category: cat,
-        value: j['value'] as String? ?? '',
+        value: val,
         unit: j['unit'] as String? ?? '',
         timeLabel: localeLabel,
         note: j['note'] as String? ?? '',
-        status: VitalStatus.normal,
+        status: VitalStatusEvaluator.evaluate(category: cat, value: val, bpMax: bpMax, sugarMax: sugarMax),
         daysAgo: daysAgo,
       );
     }).toList();

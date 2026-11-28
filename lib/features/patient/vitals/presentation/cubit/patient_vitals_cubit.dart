@@ -3,6 +3,7 @@ import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/core/utils/app_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
+import 'package:haya_care/features/patient/vitals/data/vital_status_evaluator.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +12,8 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
   final List<VitalReadingModel> _readings = [];
   String _uid = 'guest';
   bool _loaded = false;
+  int _bpMax = 135;
+  int _sugarMax = 140;
 
   PatientVitalsCubit() : super(const PatientVitalsState()) {
     _loadInitial();
@@ -20,6 +23,9 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
     final user = await LocalAuthStore.getCurrentUser();
     _uid = user?.id ?? 'guest';
     final raw = await LocalPatientDataStore.loadVitals(_uid);
+    final th = await LocalPatientDataStore.loadThresholds(_uid);
+    _bpMax = th['bpMax'] ?? 135;
+    _sugarMax = th['sugarMax'] ?? 140;
     _readings
       ..clear()
       ..addAll(raw.map(_fromJson));
@@ -76,7 +82,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
         unit: _unitForCategory(s, cat),
         timeLabel: outerTime,
         note: resolvedNote,
-        status: VitalStatus.normal,
+        status: VitalStatusEvaluator.evaluate(category: cat, value: value, bpMax: _bpMax, sugarMax: _sugarMax),
         daysAgo: recorded.difference(measured).inDays.clamp(0, 3650),
       ),
     );
@@ -100,7 +106,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
       unit: original.unit,
       timeLabel: original.timeLabel,
       note: note,
-      status: original.status,
+      status: VitalStatusEvaluator.evaluate(category: original.category, value: value, bpMax: _bpMax, sugarMax: _sugarMax),
       daysAgo: days,
     );
     _emitUpdated();
@@ -141,14 +147,16 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
   VitalReadingModel _fromJson(Map<String, dynamic> j) {
     final ts = DateTime.tryParse(j['timestampIso'] as String? ?? '');
     final computedDays = ts != null ? DateTime.now().difference(ts).inDays : (j['daysAgo'] as int? ?? 0);
+    final cat = VitalCategory.values.firstWhere((c) => c.name == j['category'], orElse: () => VitalCategory.bloodPressure);
+    final val = j['value'] as String? ?? '';
     return VitalReadingModel(
       id: j['id'] as String? ?? '',
-      category: VitalCategory.values.firstWhere((c) => c.name == j['category'], orElse: () => VitalCategory.bloodPressure),
-      value: j['value'] as String? ?? '',
+      category: cat,
+      value: val,
       unit: j['unit'] as String? ?? '',
       timeLabel: j['timeLabel'] as String? ?? '',
       note: j['note'] as String? ?? '',
-      status: VitalStatus.values.firstWhere((s) => s.name == j['status'], orElse: () => VitalStatus.normal),
+      status: VitalStatusEvaluator.evaluate(category: cat, value: val, bpMax: _bpMax, sugarMax: _sugarMax),
       daysAgo: computedDays,
     );
   }

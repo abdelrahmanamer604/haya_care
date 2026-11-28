@@ -7,6 +7,7 @@ import 'package:haya_care/features/patient/data/models/vital_item_model.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_vital_card.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class HomeVitalsSection extends StatelessWidget {
   final Map<VitalCategory, VitalReadingModel> latestByCategory;
@@ -87,14 +88,20 @@ class HomeVitalsSection extends StatelessWidget {
       VitalCategory.oxygen => (s.oxygenLabel, s.oxygenUnit, Icons.air_rounded, AppColors.primaryBlue, colors.navySurface as Color),
       VitalCategory.temperature => (s.temperatureLabel, s.temperatureUnit, Icons.thermostat_rounded, AppColors.warningAmber, colors.orangeSurface as Color),
     };
+    final ms = int.tryParse(reading.id);
+    final localizedTime = ms != null
+        ? DateFormat('h:mm a · d MMM', s.localeName)
+            .format(DateTime.fromMillisecondsSinceEpoch(ms))
+        : reading.timeLabel;
     return VitalItemModel(
       label: label,
       value: reading.value,
       unit: unit,
-      timestamp: reading.timeLabel,
+      timestamp: localizedTime,
       icon: icon,
       iconColor: color,
       iconBgColor: bg,
+      status: reading.status,
       onTap: () => onCategoryTap?.call(cat),
     );
   }

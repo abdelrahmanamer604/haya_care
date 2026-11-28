@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 
 class VitalItemModel {
   final String label;
@@ -8,6 +9,7 @@ class VitalItemModel {
   final IconData icon;
   final Color iconColor;
   final Color iconBgColor;
+  final VitalStatus status;
   final VoidCallback? onTap;
 
   const VitalItemModel({
@@ -18,6 +20,7 @@ class VitalItemModel {
     required this.icon,
     required this.iconColor,
     required this.iconBgColor,
+    this.status = VitalStatus.normal,
     this.onTap,
   });
 }
