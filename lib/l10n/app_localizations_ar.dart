@@ -2554,4 +2554,7 @@ class SAr extends S {
   String fileSelectedHint(String name) {
     return 'تم اختيار: $name';
   }
+
+  @override
+  String get criticalStatus => 'حرج';
 }
