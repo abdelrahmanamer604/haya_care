@@ -2689,4 +2689,16 @@ class SEn extends S {
   @override
   String get doctorLockedUntilApprovedMsg =>
       'Controls are locked until admin approval';
+
+  @override
+  String get adminRejectAction => 'Reject';
+
+  @override
+  String get adminDoctorRejectedMsg => 'Doctor application rejected';
+
+  @override
+  String get adminMessageGmailAction => 'Message via Gmail';
+
+  @override
+  String get adminSendMessageAction => 'Send Message';
 }

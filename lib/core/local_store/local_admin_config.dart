@@ -6,7 +6,7 @@ class LocalAdminConfig {
   static const String superAdminId = 'super_admin_amr';
   static const String superAdminEmail = 'amr6049@gmail.com';
   static const String superAdminPassword = '123456789aa';
-  static const String superAdminName = 'Amr Admin';
+  static const String superAdminName = 'دعم HayaCare';
 
   static LocalUser buildSeedSuperAdmin() => LocalUser(
         id: superAdminId,

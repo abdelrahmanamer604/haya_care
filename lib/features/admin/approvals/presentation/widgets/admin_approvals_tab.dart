@@ -7,6 +7,7 @@ import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_appr
 import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_approvals_state.dart';
 import 'package:haya_care/features/admin/approvals/presentation/widgets/admin_doctor_approval_card.dart';
 import 'package:haya_care/features/admin/approvals/presentation/widgets/admin_doctor_detail_sheet.dart';
+import 'package:haya_care/features/patient/doctors/presentation/screens/doctor_chat_screen.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class AdminApprovalsTab extends StatelessWidget {
@@ -38,13 +39,34 @@ class AdminApprovalsTab extends StatelessWidget {
           separatorBuilder: (_, _) => SizedBox(height: 12.h),
           itemBuilder: (context, index) {
             final doctor = state.doctors[index];
-            Future<void> toggle() async {
-              final next = !doctor.isApproved;
-              await cubit.setDoctorApproval(doctor.id, next);
+            Future<void> approve() async {
+              await cubit.setDoctorApproval(doctor.id, true);
+              if (context.mounted) {
+                AppFeedback.showSuccess(context, s.adminDoctorApprovedMsg);
+              }
+            }
+
+            Future<void> revoke() async {
+              await cubit.setDoctorApproval(doctor.id, false);
+              if (context.mounted) {
+                AppFeedback.showInfo(context, s.adminDoctorRevokedMsg);
+              }
+            }
+
+            Future<void> reject() async {
+              await cubit.rejectDoctor(doctor.id);
+              if (context.mounted) {
+                AppFeedback.showInfo(context, s.adminDoctorRejectedMsg);
+              }
+            }
+
+            Future<void> openChat() async {
+              final docModel = await cubit.prepareDoctorChat(doctor);
               if (!context.mounted) return;
-              AppFeedback.showSuccess(
-                context,
-                next ? s.adminDoctorApprovedMsg : s.adminDoctorRevokedMsg,
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => DoctorChatScreen(doctor: docModel),
+                ),
               );
             }
 
@@ -53,9 +75,13 @@ class AdminApprovalsTab extends StatelessWidget {
               onTap: () => showAdminDoctorDetailSheet(
                 context: context,
                 doctor: doctor,
-                onToggleApproval: toggle,
+                onApprove: approve,
+                onRevoke: revoke,
+                onOpenChat: openChat,
               ),
-              onToggleApproval: toggle,
+              onApprove: approve,
+              onReject: reject,
+              onRevoke: revoke,
             );
           },
         );

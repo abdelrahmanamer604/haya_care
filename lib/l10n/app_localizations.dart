@@ -5208,6 +5208,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Controls are locked until admin approval'**
   String get doctorLockedUntilApprovedMsg;
+
+  /// No description provided for @adminRejectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminRejectAction;
+
+  /// No description provided for @adminDoctorRejectedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor application rejected'**
+  String get adminDoctorRejectedMsg;
+
+  /// No description provided for @adminMessageGmailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Message via Gmail'**
+  String get adminMessageGmailAction;
+
+  /// No description provided for @adminSendMessageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Message'**
+  String get adminSendMessageAction;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
