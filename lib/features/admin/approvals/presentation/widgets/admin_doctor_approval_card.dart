@@ -7,11 +7,13 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class AdminDoctorApprovalCard extends StatelessWidget {
   final LocalUser doctor;
+  final VoidCallback onTap;
   final VoidCallback onToggleApproval;
 
   const AdminDoctorApprovalCard({
     super.key,
     required this.doctor,
+    required this.onTap,
     required this.onToggleApproval,
   });
 
@@ -24,8 +26,11 @@ class AdminDoctorApprovalCard extends StatelessWidget {
     final badgeColor = approved ? AppColors.successGreen : AppColors.orangeBadge;
     final badgeBg = approved ? colors.greenSurface : colors.orangeSurface;
 
-    return Container(
-      padding: EdgeInsets.all(14.w),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18.r),
+      child: Container(
+        padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
         color: colors.cardBackground,
         borderRadius: BorderRadius.circular(18.r),
@@ -113,6 +118,7 @@ class AdminDoctorApprovalCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

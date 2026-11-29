@@ -6,6 +6,7 @@ import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_approvals_cubit.dart';
 import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_approvals_state.dart';
 import 'package:haya_care/features/admin/approvals/presentation/widgets/admin_doctor_approval_card.dart';
+import 'package:haya_care/features/admin/approvals/presentation/widgets/admin_doctor_detail_sheet.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class AdminApprovalsTab extends StatelessWidget {
@@ -37,17 +38,24 @@ class AdminApprovalsTab extends StatelessWidget {
           separatorBuilder: (_, _) => SizedBox(height: 12.h),
           itemBuilder: (context, index) {
             final doctor = state.doctors[index];
+            Future<void> toggle() async {
+              final next = !doctor.isApproved;
+              await cubit.setDoctorApproval(doctor.id, next);
+              if (!context.mounted) return;
+              AppFeedback.showSuccess(
+                context,
+                next ? s.adminDoctorApprovedMsg : s.adminDoctorRevokedMsg,
+              );
+            }
+
             return AdminDoctorApprovalCard(
               doctor: doctor,
-              onToggleApproval: () async {
-                final next = !doctor.isApproved;
-                await cubit.setDoctorApproval(doctor.id, next);
-                if (!context.mounted) return;
-                AppFeedback.showSuccess(
-                  context,
-                  next ? s.adminDoctorApprovedMsg : s.adminDoctorRevokedMsg,
-                );
-              },
+              onTap: () => showAdminDoctorDetailSheet(
+                context: context,
+                doctor: doctor,
+                onToggleApproval: toggle,
+              ),
+              onToggleApproval: toggle,
             );
           },
         );
