@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/user_avatar_widget.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class AdminDoctorApprovalCard extends StatelessWidget {
@@ -47,16 +48,12 @@ class AdminDoctorApprovalCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 22.r,
+          UserAvatarWidget(
+            avatarPath: doctor.avatarPath,
+            initials: doctor.initials,
+            size: 44,
             backgroundColor: AppColors.primaryBlue.withValues(alpha: 0.14),
-            child: Text(
-              doctor.initials,
-              style: textTheme.titleSmall?.copyWith(
-                color: AppColors.primaryBlue,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            textColor: AppColors.primaryBlue,
           ),
           SizedBox(width: 12.w),
           Expanded(
