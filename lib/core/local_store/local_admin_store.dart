@@ -1,6 +1,8 @@
 import 'package:haya_care/core/local_store/local_admin_config.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
+import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 
 enum AdminPromoteResult { success, notFound, isDoctor, alreadyAdmin }
 
@@ -21,6 +23,58 @@ class LocalAdminStore {
       }
     }
     await LocalAuthStore.saveUsers(users);
+  }
+
+  static Future<void> rejectDoctor(String doctorId) async {
+    final users = await LocalAuthStore.getAllUsers();
+    users.removeWhere((u) => u.id == doctorId && u.role == 'doctor');
+    await LocalAuthStore.saveUsers(users);
+  }
+
+  static Future<DoctorModel> ensureAdminDoctorChat(LocalUser doctor) async {
+    final admin = await LocalAuthStore.getCurrentUser() ??
+        LocalAdminConfig.buildSeedSuperAdmin();
+    final all = await LocalCareBridge.getAllRequests();
+    final existing = all
+        .where((r) => r.patientId == admin.id && r.doctorId == doctor.id)
+        .firstOrNull;
+    if (existing == null) {
+      await LocalCareBridge.sendRequest(
+        patient: admin,
+        doctor: doctor,
+        shareHealthData: false,
+      );
+      final updated = await LocalCareBridge.getAllRequests();
+      final created = updated
+          .where((r) => r.patientId == admin.id && r.doctorId == doctor.id)
+          .firstOrNull;
+      if (created != null) {
+        await LocalCareBridge.respondToRequest(
+          requestId: created.id,
+          accept: true,
+        );
+      }
+    } else if (existing.status != 'accepted') {
+      await LocalCareBridge.respondToRequest(
+        requestId: existing.id,
+        accept: true,
+      );
+    }
+    return DoctorModel(
+      id: doctor.id,
+      name: doctor.fullName,
+      initials: doctor.initials,
+      avatarPath: doctor.avatarPath,
+      specialty: doctor.specialty,
+      specialtyTitle: doctor.specialty,
+      filter: DoctorSpecialtyFilter.all,
+      yearsExperience: int.tryParse(doctor.experience) ?? 5,
+      rating: 4.9,
+      patientsCount: '0',
+      availabilityStatus: '',
+      bio: doctor.bio,
+      slots: const [],
+    );
   }
 
   static Future<List<LocalUser>> getAdminUsers() async {

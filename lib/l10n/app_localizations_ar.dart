@@ -2665,4 +2665,16 @@ class SAr extends S {
   @override
   String get doctorLockedUntilApprovedMsg =>
       'التحكم في الحساب مقفل حتى موافقة الإدارة';
+
+  @override
+  String get adminRejectAction => 'رفض';
+
+  @override
+  String get adminDoctorRejectedMsg => 'تم رفض طلب الطبيب';
+
+  @override
+  String get adminMessageGmailAction => 'مراسلة عبر الجيميل';
+
+  @override
+  String get adminSendMessageAction => 'إرسال رسالة';
 }

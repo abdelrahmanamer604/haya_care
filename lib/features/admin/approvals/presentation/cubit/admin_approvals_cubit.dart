@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_admin_store.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_approvals_state.dart';
+import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 
 class AdminApprovalsCubit extends Cubit<AdminApprovalsState> {
   AdminApprovalsCubit() : super(const AdminApprovalsState()) {
@@ -21,6 +23,14 @@ class AdminApprovalsCubit extends Cubit<AdminApprovalsState> {
 
   Future<void> setDoctorApproval(String doctorId, bool approved) async {
     await LocalAdminStore.setDoctorApproval(doctorId, approved);
+  }
+
+  Future<void> rejectDoctor(String doctorId) async {
+    await LocalAdminStore.rejectDoctor(doctorId);
+  }
+
+  Future<DoctorModel> prepareDoctorChat(LocalUser doctor) {
+    return LocalAdminStore.ensureAdminDoctorChat(doctor);
   }
 
   @override

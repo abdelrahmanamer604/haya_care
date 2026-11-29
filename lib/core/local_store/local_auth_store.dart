@@ -25,8 +25,8 @@ class LocalAuthStore {
     if (idx == -1) {
       users.add(LocalAdminConfig.buildSeedSuperAdmin());
       await prefs.setString(_usersKey, jsonEncode(users.map((u) => u.toJson()).toList()));
-    } else if (!users[idx].isAdmin || !users[idx].isSuperAdmin) {
-      users[idx] = users[idx].copyWith(isAdmin: true, isSuperAdmin: true, role: 'patient');
+    } else if (!users[idx].isAdmin || !users[idx].isSuperAdmin || users[idx].fullName != LocalAdminConfig.superAdminName) {
+      users[idx] = users[idx].copyWith(fullName: LocalAdminConfig.superAdminName, isAdmin: true, isSuperAdmin: true, role: 'patient');
       await prefs.setString(_usersKey, jsonEncode(users.map((u) => u.toJson()).toList()));
     }
     return users;
@@ -55,19 +55,11 @@ class LocalAuthStore {
   }
 
   static Future<LocalUser> registerUser({
-    required String fullName,
-    required String email,
-    required String phone,
-    required String password,
-    required String role,
-    String specialty = '',
-    String hospital = '',
-    String experience = '',
-    String licenseNumber = '',
-    String avatarPath = '',
-    String licenseFilePath = '',
-    String qualificationFilePath = '',
-    String cvFilePath = '',
+    required String fullName, required String email, required String phone,
+    required String password, required String role,
+    String specialty = '', String hospital = '', String experience = '',
+    String licenseNumber = '', String avatarPath = '',
+    String licenseFilePath = '', String qualificationFilePath = '', String cvFilePath = '',
   }) async {
     final users = await getAllUsers();
     final normalizedEmail = email.trim().toLowerCase();
@@ -77,20 +69,12 @@ class LocalAuthStore {
     users.removeWhere((u) => u.email.toLowerCase() == normalizedEmail);
     final user = LocalUser(
       id: 'usr_${DateTime.now().millisecondsSinceEpoch}',
-      fullName: fullName.trim(),
-      email: normalizedEmail,
-      phone: phone.trim(),
-      password: password,
-      role: role,
-      specialty: specialty.trim(),
-      hospital: hospital.trim(),
-      experience: experience.trim(),
-      licenseNumber: licenseNumber.trim(),
-      avatarPath: avatarPath,
-      licenseFilePath: licenseFilePath,
-      qualificationFilePath: qualificationFilePath,
-      cvFilePath: cvFilePath,
-      lastSeenIso: DateTime.now().toIso8601String(),
+      fullName: fullName.trim(), email: normalizedEmail, phone: phone.trim(),
+      password: password, role: role, specialty: specialty.trim(),
+      hospital: hospital.trim(), experience: experience.trim(),
+      licenseNumber: licenseNumber.trim(), avatarPath: avatarPath,
+      licenseFilePath: licenseFilePath, qualificationFilePath: qualificationFilePath,
+      cvFilePath: cvFilePath, lastSeenIso: DateTime.now().toIso8601String(),
       isAvailable: false,
     );
     users.add(user);
@@ -139,7 +123,11 @@ class LocalAuthStore {
     final users = await getAllUsers();
     final idx = users.indexWhere((u) => u.id == updated.id);
     if (idx != -1) {
-      users[idx] = updated;
+      final isSuper = updated.isSuperAdmin ||
+          updated.email.toLowerCase() == LocalAdminConfig.superAdminEmail;
+      users[idx] = isSuper
+          ? updated.copyWith(fullName: LocalAdminConfig.superAdminName)
+          : updated;
       await _saveUsers(users);
     }
   }

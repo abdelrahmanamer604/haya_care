@@ -958,5 +958,9 @@
   "adminDoctorDetailsTitle": "Doctor Application",
   "adminDoctorDocumentsTitle": "Submitted Documents",
   "adminNotUploaded": "Not uploaded",
-  "doctorLockedUntilApprovedMsg": "Controls are locked until admin approval"
+  "doctorLockedUntilApprovedMsg": "Controls are locked until admin approval",
+  "adminRejectAction": "Reject",
+  "adminDoctorRejectedMsg": "Doctor application rejected",
+  "adminMessageGmailAction": "Message via Gmail",
+  "adminSendMessageAction": "Send Message"
 }

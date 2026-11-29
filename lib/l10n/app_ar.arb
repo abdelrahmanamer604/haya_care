@@ -896,5 +896,9 @@
   "adminDoctorDetailsTitle": "ملف طلب الطبيب",
   "adminDoctorDocumentsTitle": "المستندات المرفقة",
   "adminNotUploaded": "غير مرفق",
-  "doctorLockedUntilApprovedMsg": "التحكم في الحساب مقفل حتى موافقة الإدارة"
+  "doctorLockedUntilApprovedMsg": "التحكم في الحساب مقفل حتى موافقة الإدارة",
+  "adminRejectAction": "رفض",
+  "adminDoctorRejectedMsg": "تم رفض طلب الطبيب",
+  "adminMessageGmailAction": "مراسلة عبر الجيميل",
+  "adminSendMessageAction": "إرسال رسالة"
 }
