@@ -26,10 +26,12 @@ class AdminDoctorApprovalCard extends StatelessWidget {
     final badgeColor = approved ? AppColors.successGreen : AppColors.orangeBadge;
     final badgeBg = approved ? colors.greenSurface : colors.orangeSurface;
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18.r),
-      child: Container(
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18.r),
+        child: Container(
         padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
         color: colors.cardBackground,
@@ -104,6 +106,8 @@ class AdminDoctorApprovalCard extends StatelessWidget {
               foregroundColor:
                   approved ? AppColors.heartRateRed : AppColors.white,
               elevation: 0,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
@@ -118,6 +122,7 @@ class AdminDoctorApprovalCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
       ),
     );
