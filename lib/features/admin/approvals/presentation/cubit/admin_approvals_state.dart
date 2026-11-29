@@ -1,20 +1,21 @@
-sealed class AdminApprovalsState {
-  const AdminApprovalsState();
-}
+import 'package:haya_care/core/local_store/local_user_model.dart';
 
-class AdminApprovalsInitial extends AdminApprovalsState {
-  const AdminApprovalsInitial();
-}
+class AdminApprovalsState {
+  final List<LocalUser> doctors;
+  final bool isLoading;
 
-class AdminApprovalsLoading extends AdminApprovalsState {
-  const AdminApprovalsLoading();
-}
+  const AdminApprovalsState({
+    this.doctors = const [],
+    this.isLoading = false,
+  });
 
-class AdminApprovalsLoaded extends AdminApprovalsState {
-  const AdminApprovalsLoaded();
-}
-
-class AdminApprovalsError extends AdminApprovalsState {
-  final String message;
-  const AdminApprovalsError(this.message);
+  AdminApprovalsState copyWith({
+    List<LocalUser>? doctors,
+    bool? isLoading,
+  }) {
+    return AdminApprovalsState(
+      doctors: doctors ?? this.doctors,
+      isLoading: isLoading ?? this.isLoading,
+    );
+  }
 }
