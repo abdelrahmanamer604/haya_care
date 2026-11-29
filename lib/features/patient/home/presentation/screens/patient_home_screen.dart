@@ -12,6 +12,7 @@ import 'package:haya_care/features/patient/home/presentation/widgets/home_sos_ca
 import 'package:haya_care/features/patient/home/presentation/widgets/home_vitals_section.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_welcome_banner.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
 
 class PatientHomeScreen extends StatefulWidget {
   final ValueChanged<VitalCategory?>? onOpenVitals;
@@ -27,9 +28,9 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   final PatientHomeCubit _cubit = PatientHomeCubit();
 
   @override
-  void initState() {
-    super.initState();
-    _cubit.loadHomeData();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cubit.loadHomeData(localeName: S.of(context)!.localeName);
   }
 
   @override

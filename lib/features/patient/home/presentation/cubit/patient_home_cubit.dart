@@ -15,6 +15,7 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
   int _chartPeriod = 0;
   int _unreadMessages = 0;
   int _unreadNotifications = 0;
+  String _localeName = 'en';
 
   PatientHomeCubit() : super(const PatientHomeInitial()) {
     LocalAuthStore.revision.addListener(_onStoreChanged);
@@ -25,7 +26,8 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
 
   void _onStoreChanged() => loadHomeData();
 
-  Future<void> loadHomeData() async {
+  Future<void> loadHomeData({String? localeName}) async {
+    if (localeName != null) _localeName = localeName;
     final user = await LocalAuthStore.getCurrentUser();
     _userName = user?.fullName ?? '';
     _userInitials = user?.initials ?? '';
@@ -38,6 +40,7 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
     _unreadMessages = await LocalChatReadStore.getTotalUnreadForPatient(uid);
     _allReadings = VitalsAnalyticsCalculator.fromRawList(
       raw,
+      localeName: _localeName,
       bpMax: th['bpMax'] ?? 135,
       sugarMax: th['sugarMax'] ?? 140,
     );

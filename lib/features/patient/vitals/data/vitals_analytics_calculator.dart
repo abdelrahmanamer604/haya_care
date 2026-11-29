@@ -1,15 +1,16 @@
 import 'dart:math' as math;
+import 'package:haya_care/core/utils/date_label_formatter.dart';
 import 'package:haya_care/features/patient/vitals/data/models/analytics_metric_data.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/data/vital_status_evaluator.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_analytics_state.dart';
-import 'package:intl/intl.dart';
 
 class VitalsAnalyticsCalculator {
   VitalsAnalyticsCalculator._();
 
   static List<VitalReadingModel> fromRawList(
     List<Map<String, dynamic>> raw, {
+    String localeName = 'en',
     int bpMax = 135,
     int sugarMax = 140,
   }) {
@@ -18,14 +19,20 @@ class VitalsAnalyticsCalculator {
         (c) => c.name == j['category'],
         orElse: () => VitalCategory.bloodPressure,
       );
+      final id = j['id'] as String? ?? '';
       final val = j['value'] as String? ?? '';
-      final ms = int.tryParse(j['id'] as String? ?? '');
+      final ms = int.tryParse(id);
       final ts = DateTime.tryParse(j['timestampIso'] as String? ?? '') ??
           (ms != null ? DateTime.fromMillisecondsSinceEpoch(ms) : null);
       final daysAgo = ts != null ? DateTime.now().difference(ts).inDays : (j['daysAgo'] as int? ?? 0);
-      final localeLabel = ts != null ? DateFormat('h:mm a · d MMM', Intl.getCurrentLocale()).format(ts) : (j['timeLabel'] as String? ?? '');
+      final localeLabel = formatReadingTimestamp(
+        id: id,
+        timestampIso: j['timestampIso'] as String?,
+        fallback: j['timeLabel'] as String? ?? '',
+        localeName: localeName,
+      );
       return VitalReadingModel(
-        id: j['id'] as String? ?? '',
+        id: id,
         category: cat,
         value: val,
         unit: j['unit'] as String? ?? '',

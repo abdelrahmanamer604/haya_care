@@ -7,11 +7,11 @@ import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_ana
 
 class PatientAnalyticsCubit extends Cubit<PatientAnalyticsState> {
   List<VitalReadingModel> _allReadings = [];
+  String _localeName = 'en';
 
   PatientAnalyticsCubit() : super(const PatientAnalyticsState()) {
     LocalPatientDataStore.revision.addListener(_reload);
     LocalAuthStore.revision.addListener(_reload);
-    loadAnalytics();
   }
 
   void _reload() => loadAnalytics();
@@ -21,10 +21,18 @@ class PatientAnalyticsCubit extends Cubit<PatientAnalyticsState> {
     _emitForPeriod(period);
   }
 
-  Future<void> loadAnalytics() async {
+  Future<void> loadAnalytics({String? localeName}) async {
+    if (localeName != null) _localeName = localeName;
     final user = await LocalAuthStore.getCurrentUser();
-    final raw = await LocalPatientDataStore.loadVitals(user?.id ?? 'guest');
-    _allReadings = VitalsAnalyticsCalculator.fromRawList(raw);
+    final uid = user?.id ?? 'guest';
+    final raw = await LocalPatientDataStore.loadVitals(uid);
+    final th = await LocalPatientDataStore.loadThresholds(uid);
+    _allReadings = VitalsAnalyticsCalculator.fromRawList(
+      raw,
+      localeName: _localeName,
+      bpMax: th['bpMax'] ?? 135,
+      sugarMax: th['sugarMax'] ?? 140,
+    );
     if (!isClosed) _emitForPeriod(state.selectedPeriod);
   }
 

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_text_field.dart';
-import 'package:haya_care/features/patient/vitals/presentation/controllers/vital_value_stepper.dart';
+import 'package:haya_care/features/patient/vitals/data/vital_value_stepper.dart';
 
 class VitalUnitField extends StatelessWidget {
   final String label;

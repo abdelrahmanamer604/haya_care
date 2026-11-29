@@ -24,6 +24,12 @@ class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
   final PatientAnalyticsCubit _cubit = PatientAnalyticsCubit();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cubit.loadAnalytics(localeName: S.of(context)!.localeName);
+  }
+
+  @override
   void dispose() {
     _cubit.close();
     super.dispose();
