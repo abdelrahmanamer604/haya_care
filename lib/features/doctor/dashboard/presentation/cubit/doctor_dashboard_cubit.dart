@@ -94,11 +94,7 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
       }
     }
     for (final req in acceptedReqs) {
-      final model = await DoctorPatientTriageHelper.buildPatient(
-        req: req,
-        doctorName: _doctorName,
-        s: s,
-      );
+      final model = await DoctorPatientTriageHelper.buildPatient(req: req, doctorName: _doctorName, s: s);
       _patientsRepo.removePatient(req.patientId);
       _patientsRepo.addPatient(model);
     }
@@ -124,16 +120,19 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
   }
 
   void setAvailable(bool value) {
+    if (_isUnderReview) return;
     _isAvailable = value;
     refresh();
   }
 
   Future<void> acceptRequest(String id, S s) async {
+    if (_isUnderReview) return;
     await LocalCareBridge.respondToRequest(requestId: id, accept: true);
     await _syncFromLocalStore(s);
   }
 
   Future<void> rejectRequest(String id) async {
+    if (_isUnderReview) return;
     await LocalCareBridge.respondToRequest(requestId: id, accept: false);
     if (_lastS != null) await _syncFromLocalStore(_lastS!);
   }

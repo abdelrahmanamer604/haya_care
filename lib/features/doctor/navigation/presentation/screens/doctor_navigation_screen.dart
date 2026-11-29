@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/features/doctor/dashboard/presentation/cubit/doctor_dashboard_cubit.dart';
+import 'package:haya_care/features/doctor/dashboard/presentation/cubit/doctor_dashboard_state.dart';
 import 'package:haya_care/features/doctor/dashboard/presentation/screens/doctor_dashboard_screen.dart';
 import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_cubit.dart';
 import 'package:haya_care/features/doctor/messages/presentation/cubit/doctor_messages_state.dart';
@@ -19,6 +20,7 @@ import 'package:haya_care/features/doctor/patients/presentation/screens/doctor_p
 import 'package:haya_care/features/doctor/profile/presentation/cubit/doctor_profile_cubit.dart';
 import 'package:haya_care/features/doctor/profile/presentation/screens/doctor_profile_screen.dart';
 import 'package:haya_care/features/doctor/shared/data/repositories/doctor_care_requests_repository_impl.dart';
+import 'package:haya_care/features/doctor/shared/presentation/widgets/doctor_approval_lock_view.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorNavigationScreen extends StatefulWidget {
@@ -83,14 +85,7 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
 
   Future<void> _showExitDialog() async {
     final s = S.of(context)!;
-    final exit = await AppFeedback.showConfirmDialog(
-      context,
-      title: s.exitAppTitle,
-      message: s.exitAppMessage,
-      confirmLabel: s.exitButton,
-      cancelLabel: s.stayButton,
-      confirmColor: AppColors.orangeBadge,
-    );
+    final exit = await AppFeedback.showConfirmDialog(context, title: s.exitAppTitle, message: s.exitAppMessage, confirmLabel: s.exitButton, cancelLabel: s.stayButton, confirmColor: AppColors.orangeBadge);
     if (exit) await SystemNavigator.pop();
   }
 
@@ -124,9 +119,17 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
       child: Scaffold(
         extendBody: true,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        body: IndexedStack(
-          index: _currentIndex,
-          children: List.generate(screens.length, (i) => TickerMode(enabled: _currentIndex == i, child: screens[i])),
+        body: BlocBuilder<DoctorDashboardCubit, DoctorDashboardState>(
+          bloc: _dashboardCubit,
+          builder: (_, dashState) {
+            final tabScreens = [
+              screens[0],
+              dashState.isUnderReview ? const DoctorApprovalLockView() : screens[1],
+              dashState.isUnderReview ? const DoctorApprovalLockView() : screens[2],
+              screens[3],
+            ];
+            return IndexedStack(index: _currentIndex, children: List.generate(tabScreens.length, (i) => TickerMode(enabled: _currentIndex == i, child: tabScreens[i])));
+          },
         ),
         bottomNavigationBar: BlocBuilder<DoctorMessagesCubit, DoctorMessagesState>(
           bloc: _messagesCubit,

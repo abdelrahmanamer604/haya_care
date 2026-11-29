@@ -32,9 +32,11 @@ class DoctorAvailabilityCard extends StatelessWidget {
           SizedBox(height: 10.h),
           DoctorToggleRow(
             title: s.doctorAvailableFollowUp,
-            subtitle: s.doctorAvailableFollowUpSub,
-            value: profile.isAvailable,
-            onChanged: onAvailabilityChanged,
+            subtitle: profile.isVerified
+                ? s.doctorAvailableFollowUpSub
+                : s.doctorLockedUntilApprovedMsg,
+            value: profile.isVerified && profile.isAvailable,
+            onChanged: profile.isVerified ? onAvailabilityChanged : null,
           ),
           Divider(height: 18.h, color: colors.borderColor),
           DoctorToggleRow(

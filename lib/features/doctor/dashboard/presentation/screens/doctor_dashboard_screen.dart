@@ -63,27 +63,28 @@ class DoctorDashboardScreen extends StatelessWidget {
                       if (state.isUnderReview) ...[
                         SizedBox(height: 14.h),
                         const DoctorReviewBanner(),
-                      ],
-                      SizedBox(height: 18.h),
-                      DoctorTriageSection(
-                        patients: state.triagePatients,
-                        onViewAllTap: onViewAllPatients,
-                        onPatientTap: (p) => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => DoctorPatientDetailScreen(cubit: patientsCubit, patientId: p.id)),
+                      ] else ...[
+                        SizedBox(height: 18.h),
+                        DoctorTriageSection(
+                          patients: state.triagePatients,
+                          onViewAllTap: onViewAllPatients,
+                          onPatientTap: (p) => Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => DoctorPatientDetailScreen(cubit: patientsCubit, patientId: p.id)),
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 18.h),
-                      DoctorRequestsSection(
-                        requests: state.requests,
-                        onAccept: (id) {
-                          cubit.acceptRequest(id, s);
-                          AppFeedback.showSuccess(context, s.doctorRequestAcceptedMsg);
-                        },
-                        onReject: (id) {
-                          cubit.rejectRequest(id);
-                          AppFeedback.showInfo(context, s.doctorRequestRejectedMsg);
-                        },
-                      ),
+                        SizedBox(height: 18.h),
+                        DoctorRequestsSection(
+                          requests: state.requests,
+                          onAccept: (id) {
+                            cubit.acceptRequest(id, s);
+                            AppFeedback.showSuccess(context, s.doctorRequestAcceptedMsg);
+                          },
+                          onReject: (id) {
+                            cubit.rejectRequest(id);
+                            AppFeedback.showInfo(context, s.doctorRequestRejectedMsg);
+                          },
+                        ),
+                      ],
                     ],
                   ),
                 ),

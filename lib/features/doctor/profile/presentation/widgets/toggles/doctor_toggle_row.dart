@@ -7,7 +7,7 @@ class DoctorToggleRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool value;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool>? onChanged;
 
   const DoctorToggleRow({
     super.key,
