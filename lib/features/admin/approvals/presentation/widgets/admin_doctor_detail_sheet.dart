@@ -4,10 +4,13 @@ import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/user_avatar_widget.dart';
+import 'package:haya_care/features/admin/approvals/presentation/screens/admin_document_viewer_screen.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 String _docFileName(String path, S s) {
   if (path.trim().isEmpty) return s.adminNotUploaded;
+  if (path.startsWith('data:application/pdf')) return 'PDF';
+  if (path.startsWith('data:image/')) return 'Image';
   return path.split(RegExp(r'[/\\]')).last.replaceFirst('web_doc:', '');
 }
 
@@ -36,10 +39,10 @@ Future<void> showAdminDoctorDetailSheet({
         (s.experienceYears, doctor.experience.isNotEmpty ? doctor.experience : '—'),
         (s.medicalLicenseNumber, doctor.licenseNumber.isNotEmpty ? doctor.licenseNumber : '—'),
       ];
-      final docs = <(IconData, String, String)>[
-        (Icons.badge_outlined, s.medicalLicenseFile, _docFileName(doctor.licenseFilePath, s)),
-        (Icons.school_outlined, s.qualificationFile, _docFileName(doctor.qualificationFilePath, s)),
-        (Icons.description_outlined, s.cvFileLabel, _docFileName(doctor.cvFilePath, s)),
+      final docs = <(IconData, String, String, String)>[
+        (Icons.badge_outlined, s.medicalLicenseFile, _docFileName(doctor.licenseFilePath, s), doctor.licenseFilePath),
+        (Icons.school_outlined, s.qualificationFile, _docFileName(doctor.qualificationFilePath, s), doctor.qualificationFilePath),
+        (Icons.description_outlined, s.cvFileLabel, _docFileName(doctor.cvFilePath, s), doctor.cvFilePath),
       ];
       return DraggableScrollableSheet(
         expand: false,
@@ -84,24 +87,34 @@ Future<void> showAdminDoctorDetailSheet({
             SizedBox(height: 14.h),
             Text(s.adminDoctorDocumentsTitle, style: textTheme.titleSmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.bold)),
             SizedBox(height: 8.h),
-            ...docs.map((d) => Container(
-                  margin: EdgeInsets.only(bottom: 8.h),
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-                  decoration: BoxDecoration(color: colors.inputBackground, borderRadius: BorderRadius.circular(12.r)),
-                  child: Row(
-                    children: [
-                      Icon(d.$1, size: 18.sp, color: AppColors.primaryBlue),
-                      SizedBox(width: 10.w),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+            ...docs.map((d) => Padding(
+                  padding: EdgeInsets.only(bottom: 8.h),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12.r),
+                      onTap: d.$4.isEmpty ? null : () => Navigator.of(ctx).push(MaterialPageRoute(builder: (_) => AdminDocumentViewerScreen(title: d.$2, filePath: d.$4))),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                        decoration: BoxDecoration(color: colors.inputBackground, borderRadius: BorderRadius.circular(12.r)),
+                        child: Row(
                           children: [
-                            Text(d.$2, style: textTheme.labelSmall?.copyWith(color: colors.secondaryText)),
-                            Text(d.$3, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.bodySmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.w600)),
+                            Icon(d.$1, size: 18.sp, color: AppColors.primaryBlue),
+                            SizedBox(width: 10.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(d.$2, style: textTheme.labelSmall?.copyWith(color: colors.secondaryText)),
+                                  Text(d.$3, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.bodySmall?.copyWith(color: colors.brandNavy, fontWeight: FontWeight.w600)),
+                                ],
+                              ),
+                            ),
+                            if (d.$4.isNotEmpty) Icon(Icons.open_in_new_rounded, size: 16.sp, color: AppColors.primaryBlue),
                           ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 )),
             SizedBox(height: 12.h),

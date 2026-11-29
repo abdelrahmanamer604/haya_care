@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -53,6 +54,16 @@ Future<String?> persistPickedDocument(
   final dest = '${dir.path}/${prefix}_${userId}_${DateTime.now().millisecondsSinceEpoch}.$ext';
   await File(srcPath).copy(dest);
   return dest;
+}
+
+Future<Uint8List?> readLocalFileBytes(String path) async {
+  if (path.isEmpty) return null;
+  if (path.startsWith('data:')) {
+    final comma = path.indexOf(',');
+    return comma == -1 ? null : base64Decode(path.substring(comma + 1));
+  }
+  final f = File(path);
+  return await f.exists() ? f.readAsBytes() : null;
 }
 
 Future<void> deleteLocalFile(String? path) async {
