@@ -33,6 +33,17 @@ class LocalChatReadStore {
     revision.value++;
   }
 
+  static Future<DateTime?> getPeerLastRead({
+    required String patientId,
+    required String doctorId,
+    required String peerRole,
+  }) async {
+    final map = await _loadMap();
+    return DateTime.tryParse(
+      map[_entryKey(patientId, doctorId, peerRole)] ?? '',
+    );
+  }
+
   static Future<int> getUnreadForThread({
     required String patientId,
     required String doctorId,
