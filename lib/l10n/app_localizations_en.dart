@@ -2673,4 +2673,20 @@ class SEn extends S {
   @override
   String get adminReadOnlyTeamNote =>
       'Only the Super Admin can add or remove admins';
+
+  @override
+  String get cvFileLabel => 'CV / Resume';
+
+  @override
+  String get adminDoctorDetailsTitle => 'Doctor Application';
+
+  @override
+  String get adminDoctorDocumentsTitle => 'Submitted Documents';
+
+  @override
+  String get adminNotUploaded => 'Not uploaded';
+
+  @override
+  String get doctorLockedUntilApprovedMsg =>
+      'Controls are locked until admin approval';
 }

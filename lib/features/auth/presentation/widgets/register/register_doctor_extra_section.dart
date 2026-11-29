@@ -15,22 +15,15 @@ class RegisterDoctorExtraSection extends StatefulWidget {
   final String avatarPath;
   final String licenseFilePath;
   final String qualificationFilePath;
-  final VoidCallback? onPickAvatar;
-  final VoidCallback? onPickLicense;
-  final VoidCallback? onPickQualification;
+  final String cvFilePath;
+  final VoidCallback? onPickAvatar, onPickLicense, onPickQualification, onPickCv;
 
   const RegisterDoctorExtraSection({
     super.key,
-    required this.specialtyController,
-    required this.experienceController,
-    required this.licenseController,
-    required this.hospitalController,
-    this.avatarPath = '',
-    this.licenseFilePath = '',
-    this.qualificationFilePath = '',
-    this.onPickAvatar,
-    this.onPickLicense,
-    this.onPickQualification,
+    required this.specialtyController, required this.experienceController,
+    required this.licenseController, required this.hospitalController,
+    this.avatarPath = '', this.licenseFilePath = '', this.qualificationFilePath = '', this.cvFilePath = '',
+    this.onPickAvatar, this.onPickLicense, this.onPickQualification, this.onPickCv,
   });
 
   @override
@@ -138,6 +131,13 @@ class _RegisterDoctorExtraSectionState
             hint: widget.qualificationFilePath.isNotEmpty ? s.fileSelectedHint(widget.qualificationFilePath.split(RegExp(r'[/\\]')).last.replaceFirst('web_doc:', '')) : s.fileFormatHint,
             buttonText: s.chooseFile,
             onTap: widget.onPickQualification,
+          ),
+          SizedBox(height: 10.h),
+          RegisterFileUploadCard(
+            title: s.cvFileLabel,
+            hint: widget.cvFilePath.isNotEmpty ? s.fileSelectedHint(widget.cvFilePath.split(RegExp(r'[/\\]')).last.replaceFirst('web_doc:', '')) : s.fileFormatHint,
+            buttonText: s.chooseFile,
+            onTap: widget.onPickCv,
           ),
         ],
       ),

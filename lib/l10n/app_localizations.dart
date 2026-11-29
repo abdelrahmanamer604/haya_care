@@ -5178,6 +5178,36 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Only the Super Admin can add or remove admins'**
   String get adminReadOnlyTeamNote;
+
+  /// No description provided for @cvFileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CV / Resume'**
+  String get cvFileLabel;
+
+  /// No description provided for @adminDoctorDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Application'**
+  String get adminDoctorDetailsTitle;
+
+  /// No description provided for @adminDoctorDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted Documents'**
+  String get adminDoctorDocumentsTitle;
+
+  /// No description provided for @adminNotUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not uploaded'**
+  String get adminNotUploaded;
+
+  /// No description provided for @doctorLockedUntilApprovedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls are locked until admin approval'**
+  String get doctorLockedUntilApprovedMsg;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

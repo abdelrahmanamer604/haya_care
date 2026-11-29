@@ -22,12 +22,8 @@ class RegisterFormCard extends StatelessWidget {
   final TextEditingController experienceController;
   final TextEditingController licenseController;
   final TextEditingController hospitalController;
-  final String doctorAvatarPath;
-  final String licenseFilePath;
-  final String qualificationFilePath;
-  final VoidCallback? onPickDoctorAvatar;
-  final VoidCallback? onPickLicense;
-  final VoidCallback? onPickQualification;
+  final String doctorAvatarPath, licenseFilePath, qualificationFilePath, cvFilePath;
+  final VoidCallback? onPickDoctorAvatar, onPickLicense, onPickQualification, onPickCv;
 
   const RegisterFormCard({
     super.key,
@@ -46,9 +42,11 @@ class RegisterFormCard extends StatelessWidget {
     this.doctorAvatarPath = '',
     this.licenseFilePath = '',
     this.qualificationFilePath = '',
+    this.cvFilePath = '',
     this.onPickDoctorAvatar,
     this.onPickLicense,
     this.onPickQualification,
+    this.onPickCv,
   });
 
   @override
@@ -125,11 +123,8 @@ class RegisterFormCard extends StatelessWidget {
                       licenseController: licenseController,
                       hospitalController: hospitalController,
                       avatarPath: doctorAvatarPath,
-                      licenseFilePath: licenseFilePath,
-                      qualificationFilePath: qualificationFilePath,
-                      onPickAvatar: onPickDoctorAvatar,
-                      onPickLicense: onPickLicense,
-                      onPickQualification: onPickQualification,
+                      licenseFilePath: licenseFilePath, qualificationFilePath: qualificationFilePath, cvFilePath: cvFilePath,
+                      onPickAvatar: onPickDoctorAvatar, onPickLicense: onPickLicense, onPickQualification: onPickQualification, onPickCv: onPickCv,
                     ),
             ),
           ),

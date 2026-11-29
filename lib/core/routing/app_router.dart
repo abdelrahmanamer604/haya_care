@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:haya_care/core/routing/routes.dart';
-import 'package:haya_care/features/admin/navigation/presentation/screens/admin_navigation_screen.dart';
+import 'package:haya_care/features/admin/panel/presentation/screens/admin_panel_screen.dart';
 import 'package:haya_care/features/auth/presentation/screens/email_verification_screen.dart';
 import 'package:haya_care/features/auth/presentation/screens/login_screen.dart';
 import 'package:haya_care/features/auth/presentation/screens/password_recovery_screen.dart';
@@ -130,7 +130,7 @@ class AppRouter {
       case Routes.adminHome:
         return PageRouteBuilder(
           settings: settings,
-          pageBuilder: (_, _, _) => const AdminNavigationScreen(),
+          pageBuilder: (_, _, _) => const AdminPanelScreen(),
           transitionsBuilder: (_, animation, _, child) =>
               FadeTransition(opacity: animation, child: child),
           transitionDuration: const Duration(milliseconds: 400),

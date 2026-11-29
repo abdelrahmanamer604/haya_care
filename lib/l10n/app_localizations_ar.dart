@@ -2649,4 +2649,20 @@ class SAr extends S {
   @override
   String get adminReadOnlyTeamNote =>
       'المشرف الأساسي فقط يملك صلاحية إضافة أو إزالة المشرفين';
+
+  @override
+  String get cvFileLabel => 'السيرة الذاتية (CV)';
+
+  @override
+  String get adminDoctorDetailsTitle => 'ملف طلب الطبيب';
+
+  @override
+  String get adminDoctorDocumentsTitle => 'المستندات المرفقة';
+
+  @override
+  String get adminNotUploaded => 'غير مرفق';
+
+  @override
+  String get doctorLockedUntilApprovedMsg =>
+      'التحكم في الحساب مقفل حتى موافقة الإدارة';
 }

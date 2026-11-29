@@ -57,6 +57,7 @@ class AuthCubit extends Cubit<AuthState> {
     String avatarPath = '',
     String licenseFilePath = '',
     String qualificationFilePath = '',
+    String cvFilePath = '',
   }) async {
     emit(const AuthLoading());
     final local = await LocalAuthStore.registerUser(
@@ -72,6 +73,7 @@ class AuthCubit extends Cubit<AuthState> {
       avatarPath: avatarPath,
       licenseFilePath: licenseFilePath,
       qualificationFilePath: qualificationFilePath,
+      cvFilePath: cvFilePath,
     );
     final entity = UserEntity(
       id: local.id,
