@@ -3,6 +3,7 @@ class EmergencyQrPayloadBuilder {
 
   static const String baseEmergencyUrl = 'https://hayacare.app/e';
 
+  /// Reserved for backend integration when `/e/<token>` public page is hosted.
   static String buildPublicUrl(String secretToken) =>
       '$baseEmergencyUrl/$secretToken';
 
@@ -16,15 +17,15 @@ class EmergencyQrPayloadBuilder {
     required String emergencyContact,
     required String emergencyPhone,
   }) {
-    final url = buildPublicUrl(secretToken);
     return [
-      url,
+      'HayaCare Emergency Card',
+      'ID: $secretToken',
       'Name: $patientName',
-      'Blood: $bloodType',
+      'Blood Type: $bloodType',
       'Conditions: $conditions',
       'Allergy: $allergy',
       'Medications: $medications',
-      'Contact: $emergencyContact ($emergencyPhone)',
+      'Emergency Contact: $emergencyContact ($emergencyPhone)',
     ].join('\n');
   }
 }
