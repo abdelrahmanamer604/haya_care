@@ -34,6 +34,8 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
       remindersEnabled: prefs['reminders'] ?? true,
       shareHealthData: prefs['shareHealthData'] ?? false,
       assistantAccess: prefs['assistantAccess'] ?? false,
+      isAdmin: _currentUser?.isAdmin ?? false,
+      isSuperAdmin: _currentUser?.isSuperAdmin ?? false,
       initialized: true,
     ));
   }

@@ -30,10 +30,12 @@ class MessageThreadModel {
 }
 
 class HealthTipModel {
+  final String id;
   final int categoryId;
   final IconData icon;
   final String category, title, description;
   const HealthTipModel({
+    this.id = '',
     required this.categoryId,
     required this.icon,
     required this.category,

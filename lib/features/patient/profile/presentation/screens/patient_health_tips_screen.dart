@@ -5,7 +5,6 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/app_segmented_toggle.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
-import 'package:haya_care/features/patient/profile/data/profile_demo_data.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_health_tips_cubit.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_health_tips_state.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/health_tips/health_tip_card.dart';
@@ -22,6 +21,16 @@ class PatientHealthTipsScreen extends StatefulWidget {
 
 class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
   final PatientHealthTipsCubit _cubit = PatientHealthTipsCubit();
+  bool _loaded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_loaded) {
+      _loaded = true;
+      _cubit.loadTips(S.of(context)!);
+    }
+  }
 
   @override
   void dispose() {
@@ -34,7 +43,6 @@ class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
     final s = S.of(context)!;
     final colors = context.appColors;
     final textTheme = context.textTheme;
-    final allTips = getDemoHealthTips(s);
 
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
@@ -45,7 +53,7 @@ class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
           child: BlocBuilder<PatientHealthTipsCubit, PatientHealthTipsState>(
             bloc: _cubit,
             builder: (context, state) {
-              final tips = _cubit.filterTips(allTips);
+              final tips = _cubit.filterTips(state.tips);
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 28.h),

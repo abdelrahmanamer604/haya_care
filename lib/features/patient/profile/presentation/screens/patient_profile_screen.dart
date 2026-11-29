@@ -9,9 +9,11 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/profile_photo_actions.dart';
 import 'package:haya_care/core/widgets/sticky_pull_header_scroll_view.dart';
+import 'package:haya_care/features/admin/panel/presentation/screens/admin_panel_screen.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctors_brand_header.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_cubit.dart';
 import 'package:haya_care/features/patient/profile/presentation/cubit/patient_profile_state.dart';
+import 'package:haya_care/features/patient/profile/presentation/widgets/main/admin_entry_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_edit_personal_card.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_logout_button.dart';
 import 'package:haya_care/features/patient/profile/presentation/widgets/main/profile_menu_card.dart';
@@ -108,6 +110,10 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                         AppFeedback.showSuccess(context, s.personalInfoUpdatedSuccess);
                       },
                     ),
+                  ],
+                  if (state.isAdmin) ...[
+                    SizedBox(height: 16.h),
+                    AdminEntryCard(isSuperAdmin: state.isSuperAdmin, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AdminPanelScreen()))),
                   ],
                   SizedBox(height: 16.h),
                   ProfileMenuCard(

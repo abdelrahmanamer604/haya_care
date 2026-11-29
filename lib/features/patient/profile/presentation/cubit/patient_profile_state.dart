@@ -7,6 +7,8 @@ class PatientProfileState {
   final bool remindersEnabled;
   final bool shareHealthData;
   final bool assistantAccess;
+  final bool isAdmin;
+  final bool isSuperAdmin;
   final bool isLoading;
   final String? errorMessage;
   final bool initialized;
@@ -20,6 +22,8 @@ class PatientProfileState {
     this.remindersEnabled = true,
     this.shareHealthData = false,
     this.assistantAccess = false,
+    this.isAdmin = false,
+    this.isSuperAdmin = false,
     this.isLoading = false,
     this.errorMessage,
     this.initialized = false,
@@ -34,6 +38,8 @@ class PatientProfileState {
     bool? remindersEnabled,
     bool? shareHealthData,
     bool? assistantAccess,
+    bool? isAdmin,
+    bool? isSuperAdmin,
     bool? isLoading,
     String? errorMessage,
     bool? initialized,
@@ -47,6 +53,8 @@ class PatientProfileState {
       remindersEnabled: remindersEnabled ?? this.remindersEnabled,
       shareHealthData: shareHealthData ?? this.shareHealthData,
       assistantAccess: assistantAccess ?? this.assistantAccess,
+      isAdmin: isAdmin ?? this.isAdmin,
+      isSuperAdmin: isSuperAdmin ?? this.isSuperAdmin,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage,
       initialized: initialized ?? this.initialized,
