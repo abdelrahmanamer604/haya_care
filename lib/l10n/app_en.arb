@@ -923,5 +923,6 @@
       "name": { "type": "String" }
     }
   },
-  "criticalStatus": "Critical"
+  "criticalStatus": "Critical",
+  "emergencyQrDisabledMsg": "Emergency QR sharing is paused"
 }

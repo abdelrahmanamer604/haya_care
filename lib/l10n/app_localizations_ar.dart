@@ -2557,4 +2557,7 @@ class SAr extends S {
 
   @override
   String get criticalStatus => 'حرج';
+
+  @override
+  String get emergencyQrDisabledMsg => 'مشاركة رمز الطوارئ متوقفة حالياً';
 }
