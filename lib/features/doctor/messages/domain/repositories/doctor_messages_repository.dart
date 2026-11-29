@@ -6,5 +6,6 @@ import 'package:haya_care/l10n/app_localizations.dart';
 abstract class DoctorMessagesRepository {
   List<DoctorMessageThreadModel> getThreads();
   void receiveThread(DoctorMessageThreadModel thread);
+  void replaceThreads(List<DoctorMessageThreadModel> threads);
   void loadDemoThreads(S s);
 }

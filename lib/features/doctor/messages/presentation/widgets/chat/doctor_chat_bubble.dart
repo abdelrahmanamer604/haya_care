@@ -82,6 +82,16 @@ class DoctorChatBubble extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text('${message.dayLabel} · ${message.timeLabel}', style: context.textTheme.labelSmall?.copyWith(color: subColor, fontSize: 9.5.sp)),
+                if (isDoc) ...[
+                  SizedBox(width: 4.w),
+                  Icon(
+                    Icons.done_all_rounded,
+                    size: 13.sp,
+                    color: message.isSeen
+                        ? AppColors.darkPrimaryText
+                        : AppColors.white.withValues(alpha: 0.8),
+                  ),
+                ],
                 SizedBox(width: 8.w),
                 InkWell(
                   onTap: () => _copy(context, s),

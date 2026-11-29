@@ -2,13 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
-import 'package:haya_care/core/local_store/local_care_models.dart';
+import 'package:haya_care/core/local_store/local_doctor_notifications_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/features/doctor/dashboard/data/models/doctor_dashboard_models.dart';
 import 'package:haya_care/features/doctor/dashboard/data/repositories/doctor_dashboard_repository_impl.dart';
 import 'package:haya_care/features/doctor/dashboard/domain/repositories/doctor_dashboard_repository.dart';
 import 'package:haya_care/features/doctor/dashboard/presentation/cubit/doctor_dashboard_state.dart';
 import 'package:haya_care/features/doctor/notifications/domain/repositories/doctor_notifications_repository.dart';
+import 'package:haya_care/features/doctor/patients/data/doctor_patient_triage_helper.dart';
 import 'package:haya_care/features/doctor/patients/data/models/doctor_patient_model.dart';
 import 'package:haya_care/features/doctor/patients/domain/repositories/doctor_patients_repository.dart';
 import 'package:haya_care/features/doctor/shared/domain/repositories/doctor_care_requests_repository.dart';
@@ -41,6 +42,8 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
         super(const DoctorDashboardState()) {
     LocalCareBridge.revision.addListener(_onBridgeChanged);
     LocalAuthStore.revision.addListener(_onBridgeChanged);
+    LocalPatientDataStore.revision.addListener(_onBridgeChanged);
+    LocalDoctorNotificationsStore.revision.addListener(_onBridgeChanged);
   }
 
   void _onBridgeChanged() {
@@ -54,7 +57,7 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
     final snap = _dashboardRepo.loadSnapshot(s);
     _doctorName = snap.doctorName;
     _specialty = snap.specialty;
-    _notifsRepo.initIfNeeded(s);
+    await _notifsRepo.initIfNeeded(s);
     await _syncFromLocalStore(s);
   }
 
@@ -75,46 +78,31 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
         .where((r) => r.status == 'pending')
         .map((r) => DoctorPatientRequestModel(
               id: r.id,
-              initials: _initials(r.patientName),
+              initials: DoctorPatientTriageHelper.initials(r.patientName),
               name: r.patientName,
               requestedAgo: s.justNow,
               hasSharedData: r.shareHealthData,
             ))
         .toList();
 
-    for (final req in forDoc.where((r) => r.status == 'accepted')) {
-      final model = await _buildAcceptedPatient(req, s);
+    await _notifsRepo.refresh(s);
+    final acceptedReqs = forDoc.where((r) => r.status == 'accepted').toList();
+    final acceptedIds = acceptedReqs.map((r) => r.patientId).toSet();
+    for (final existing in _patientsRepo.getPatients()) {
+      if (!acceptedIds.contains(existing.id)) {
+        _patientsRepo.removePatient(existing.id);
+      }
+    }
+    for (final req in acceptedReqs) {
+      final model = await DoctorPatientTriageHelper.buildPatient(
+        req: req,
+        doctorName: _doctorName,
+        s: s,
+      );
       _patientsRepo.removePatient(req.patientId);
       _patientsRepo.addPatient(model);
     }
     if (!isClosed) { refresh(); onPatientsChanged?.call(); }
-  }
-
-  Future<DoctorPatientModel> _buildAcceptedPatient(CareRequestRecord req, S s) async {
-    final readings = <DoctorPatientReading>[];
-    if (req.shareHealthData) {
-      for (final r in await LocalPatientDataStore.loadVitals(req.patientId)) {
-        readings.add(DoctorPatientReading(
-          label: r['category'] as String? ?? s.bloodPressure, value: r['value'] as String? ?? '',
-          unit: r['unit'] as String? ?? '', timeAgo: r['timeLabel'] as String? ?? s.justNow,
-        ));
-      }
-    }
-    final summary = req.shareHealthData
-        ? (readings.isNotEmpty ? '${readings.first.value} ${readings.first.unit}' : s.patientDataSharedLabel)
-        : s.patientDataNotShared;
-    return DoctorPatientModel(
-      id: req.patientId, initials: _initials(req.patientName), name: req.patientName, summary: summary,
-      statusHint: req.shareHealthData ? s.doctorFilterStable : s.patientDataNotShared,
-      priority: req.shareHealthData ? DoctorPatientPriority.normal : DoctorPatientPriority.restricted,
-      hasConsented: req.shareHealthData, thresholdSetBy: _doctorName, readings: readings,
-    );
-  }
-
-  String _initials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
-    if (parts.length >= 2) return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    return parts.isNotEmpty ? parts[0].substring(0, parts[0].length >= 2 ? 2 : 1).toUpperCase() : 'P';
   }
 
   void refresh() {
@@ -140,15 +128,6 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
     refresh();
   }
 
-  Future<void> simulateAdminApproval(S s) async {
-    _isUnderReview = false;
-    final user = await LocalAuthStore.getCurrentUser();
-    if (user != null && user.role == 'doctor') {
-      await LocalAuthStore.updateUser(user.copyWith(isApproved: true));
-    }
-    if (!isClosed) refresh();
-  }
-
   Future<void> acceptRequest(String id, S s) async {
     await LocalCareBridge.respondToRequest(requestId: id, accept: true);
     await _syncFromLocalStore(s);
@@ -163,6 +142,8 @@ class DoctorDashboardCubit extends Cubit<DoctorDashboardState> {
   Future<void> close() {
     LocalCareBridge.revision.removeListener(_onBridgeChanged);
     LocalAuthStore.revision.removeListener(_onBridgeChanged);
+    LocalPatientDataStore.revision.removeListener(_onBridgeChanged);
+    LocalDoctorNotificationsStore.revision.removeListener(_onBridgeChanged);
     return super.close();
   }
 }

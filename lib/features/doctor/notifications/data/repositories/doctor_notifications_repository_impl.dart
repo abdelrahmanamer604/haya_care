@@ -55,6 +55,26 @@ class DoctorNotificationsRepositoryImpl implements DoctorNotificationsRepository
           severity: DoctorNotifSeverity.urgent,
           isUnread: isUnread,
         );
+      case 'criticalReading':
+        return DoctorNotificationModel(
+          id: id,
+          title: '${s.doctorNotifUrgentTitle} · ${s.criticalStatus}',
+          body: m['body'] as String? ?? name,
+          timeAgo: timeAgo,
+          icon: Icons.warning_amber_rounded,
+          severity: DoctorNotifSeverity.urgent,
+          isUnread: isUnread,
+        );
+      case 'followUpReading':
+        return DoctorNotificationModel(
+          id: id,
+          title: '${s.doctorNotifUrgentTitle} · ${s.followUpStatus}',
+          body: m['body'] as String? ?? name,
+          timeAgo: timeAgo,
+          icon: Icons.monitor_heart_outlined,
+          severity: DoctorNotifSeverity.followUp,
+          isUnread: isUnread,
+        );
       case 'patientMessage':
         return DoctorNotificationModel(
           id: id,

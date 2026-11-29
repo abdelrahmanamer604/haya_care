@@ -87,7 +87,10 @@ class _DoctorChatDetailScreenState extends State<DoctorChatDetailScreen> {
           child: BlocConsumer<DoctorMessagesCubit, DoctorMessagesState>(
             bloc: widget.cubit,
             listenWhen: (p, c) => p.findById(widget.threadId)?.messages.length != c.findById(widget.threadId)?.messages.length,
-            listener: (_, _) => _scrollToBottom(),
+            listener: (_, _) {
+              widget.cubit.markRead(widget.threadId);
+              _scrollToBottom();
+            },
             builder: (context, state) {
               final thread = state.findById(widget.threadId);
               if (thread == null) return const SizedBox.shrink();

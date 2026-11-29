@@ -12,6 +12,7 @@ import 'package:haya_care/features/doctor/navigation/presentation/widgets/doctor
 import 'package:haya_care/features/doctor/notifications/data/repositories/doctor_notifications_repository_impl.dart';
 import 'package:haya_care/features/doctor/notifications/presentation/cubit/doctor_notifications_cubit.dart';
 import 'package:haya_care/features/doctor/notifications/presentation/screens/doctor_notifications_screen.dart';
+import 'package:haya_care/features/doctor/patients/data/models/doctor_patient_model.dart';
 import 'package:haya_care/features/doctor/patients/data/repositories/doctor_patients_repository_impl.dart';
 import 'package:haya_care/features/doctor/patients/presentation/cubit/doctor_patients_cubit.dart';
 import 'package:haya_care/features/doctor/patients/presentation/screens/doctor_patients_screen.dart';
@@ -99,7 +100,10 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
       DoctorDashboardScreen(
         cubit: _dashboardCubit,
         patientsCubit: _patientsCubit,
-        onViewAllPatients: () => setState(() => _currentIndex = 1),
+        onViewAllPatients: () {
+          _patientsCubit.setFilter(DoctorPatientFilter.needsFollowUp);
+          setState(() => _currentIndex = 1);
+        },
         onOpenNotifications: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorNotificationsScreen(cubit: _notifsCubit))),
       ),
       DoctorPatientsScreen(cubit: _patientsCubit),

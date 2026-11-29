@@ -20,6 +20,13 @@ class DoctorMessagesRepositoryImpl implements DoctorMessagesRepository {
   }
 
   @override
+  void replaceThreads(List<DoctorMessageThreadModel> threads) {
+    _threads
+      ..clear()
+      ..addAll(threads);
+  }
+
+  @override
   void loadDemoThreads(S s) {
     _threads
       ..clear()

@@ -4,6 +4,7 @@ class DoctorChatMessageModel {
   final String dayLabel;
   final String timeLabel;
   final bool isFromDoctor;
+  final bool isSeen;
   final String? replyToText;
 
   const DoctorChatMessageModel({
@@ -12,6 +13,7 @@ class DoctorChatMessageModel {
     required this.dayLabel,
     required this.timeLabel,
     required this.isFromDoctor,
+    this.isSeen = false,
     this.replyToText,
   });
 }
