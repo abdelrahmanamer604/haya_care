@@ -2560,4 +2560,93 @@ class SAr extends S {
 
   @override
   String get emergencyQrDisabledMsg => 'مشاركة رمز الطوارئ متوقفة حالياً';
+
+  @override
+  String get adminPanelTitle => 'لوحة الإدارة';
+
+  @override
+  String get adminPanelSubtitle => 'اعتماد الأطباء وإدارة النصائح والمشرفين';
+
+  @override
+  String get adminDoctorsTab => 'الأطباء';
+
+  @override
+  String get adminTipsTab => 'النصائح الصحية';
+
+  @override
+  String get adminTeamTab => 'المشرفون';
+
+  @override
+  String get adminApproveAction => 'اعتماد';
+
+  @override
+  String get adminRevokeAction => 'إلغاء الاعتماد';
+
+  @override
+  String get adminApprovedBadge => 'موثّق';
+
+  @override
+  String get adminDoctorApprovedMsg => 'تم اعتماد الطبيب بنجاح';
+
+  @override
+  String get adminDoctorRevokedMsg => 'تم إلغاء توثيق الطبيب';
+
+  @override
+  String get adminNoDoctorsMsg => 'لا يوجد أطباء مسجلون بعد';
+
+  @override
+  String get adminAddTipTitle => 'إضافة نصيحة صحية';
+
+  @override
+  String get adminEditTipTitle => 'تعديل نصيحة صحية';
+
+  @override
+  String get adminTipTitleLabel => 'عنوان النصيحة';
+
+  @override
+  String get adminTipDescLabel => 'تفاصيل النصيحة';
+
+  @override
+  String get adminTipCategoryLabel => 'التصنيف';
+
+  @override
+  String get adminTipSavedMsg => 'تم حفظ النصيحة الصحية';
+
+  @override
+  String get adminTipDeletedMsg => 'تم حذف النصيحة الصحية';
+
+  @override
+  String get adminSuperBadge => 'مشرف أساسي';
+
+  @override
+  String get adminSubBadge => 'مشرف';
+
+  @override
+  String get adminAddMemberTitle => 'إضافة مشرف بالبريد الإلكتروني';
+
+  @override
+  String get adminEmailHint => 'patient@example.com';
+
+  @override
+  String get adminAddButton => 'إضافة مشرف';
+
+  @override
+  String get adminPromotedSuccess => 'تمت ترقية المريض إلى مشرف';
+
+  @override
+  String get adminNotFoundError => 'لا يوجد حساب مسجل بهذا البريد الإلكتروني';
+
+  @override
+  String get adminDoctorCannotPromoteError =>
+      'لا يمكن ترقية حسابات الأطباء إلى مشرفين';
+
+  @override
+  String get adminAlreadyAdminError => 'هذا الحساب مشرف بالفعل';
+
+  @override
+  String get adminRemovedSuccess => 'تمت إزالة صلاحية المشرف';
+
+  @override
+  String get adminReadOnlyTeamNote =>
+      'المشرف الأساسي فقط يملك صلاحية إضافة أو إزالة المشرفين';
 }

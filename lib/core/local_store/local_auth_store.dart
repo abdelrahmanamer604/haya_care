@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:haya_care/core/local_store/local_admin_config.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,12 +14,25 @@ class LocalAuthStore {
   static Future<List<LocalUser>> getAllUsers() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_usersKey);
-    if (raw == null || raw.isEmpty) return [];
-    final list = jsonDecode(raw) as List<dynamic>;
-    return list
-        .map((e) => LocalUser.fromJson(Map<String, dynamic>.from(e as Map)))
-        .toList();
+    final users = (raw == null || raw.isEmpty)
+        ? <LocalUser>[]
+        : (jsonDecode(raw) as List<dynamic>)
+            .map((e) => LocalUser.fromJson(Map<String, dynamic>.from(e as Map)))
+            .toList();
+    final idx = users.indexWhere(
+      (u) => u.email.toLowerCase() == LocalAdminConfig.superAdminEmail,
+    );
+    if (idx == -1) {
+      users.add(LocalAdminConfig.buildSeedSuperAdmin());
+      await prefs.setString(_usersKey, jsonEncode(users.map((u) => u.toJson()).toList()));
+    } else if (!users[idx].isAdmin || !users[idx].isSuperAdmin) {
+      users[idx] = users[idx].copyWith(isAdmin: true, isSuperAdmin: true, role: 'patient');
+      await prefs.setString(_usersKey, jsonEncode(users.map((u) => u.toJson()).toList()));
+    }
+    return users;
   }
+
+  static Future<void> saveUsers(List<LocalUser> users) => _saveUsers(users);
 
   static Future<void> _saveUsers(List<LocalUser> users) async {
     final prefs = await SharedPreferences.getInstance();
@@ -56,6 +70,9 @@ class LocalAuthStore {
   }) async {
     final users = await getAllUsers();
     final normalizedEmail = email.trim().toLowerCase();
+    if (normalizedEmail == LocalAdminConfig.superAdminEmail) {
+      return users.firstWhere((u) => u.email.toLowerCase() == normalizedEmail);
+    }
     users.removeWhere((u) => u.email.toLowerCase() == normalizedEmail);
     final user = LocalUser(
       id: 'usr_${DateTime.now().millisecondsSinceEpoch}',

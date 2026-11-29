@@ -17,6 +17,8 @@ class LocalUser {
   final String lastSeenIso;
   final bool isAvailable;
   final bool isApproved;
+  final bool isAdmin;
+  final bool isSuperAdmin;
 
   const LocalUser({
     required this.id,
@@ -37,6 +39,8 @@ class LocalUser {
     this.lastSeenIso = '',
     this.isAvailable = false,
     this.isApproved = false,
+    this.isAdmin = false,
+    this.isSuperAdmin = false,
   });
 
   String get initials {
@@ -72,6 +76,8 @@ class LocalUser {
     String? lastSeenIso,
     bool? isAvailable,
     bool? isApproved,
+    bool? isAdmin,
+    bool? isSuperAdmin,
   }) {
     return LocalUser(
       id: id,
@@ -92,6 +98,8 @@ class LocalUser {
       lastSeenIso: lastSeenIso ?? this.lastSeenIso,
       isAvailable: isAvailable ?? this.isAvailable,
       isApproved: isApproved ?? this.isApproved,
+      isAdmin: isAdmin ?? this.isAdmin,
+      isSuperAdmin: isSuperAdmin ?? this.isSuperAdmin,
     );
   }
 
@@ -114,6 +122,8 @@ class LocalUser {
         'lastSeenIso': lastSeenIso,
         'isAvailable': isAvailable,
         'isApproved': isApproved,
+        'isAdmin': isAdmin,
+        'isSuperAdmin': isSuperAdmin,
       };
 
   factory LocalUser.fromJson(Map<String, dynamic> json) => LocalUser(
@@ -142,5 +152,7 @@ class LocalUser {
         lastSeenIso: json['lastSeenIso'] as String? ?? '',
         isAvailable: json['isAvailable'] as bool? ?? false,
         isApproved: json['isApproved'] as bool? ?? false,
+        isAdmin: json['isAdmin'] as bool? ?? false,
+        isSuperAdmin: json['isSuperAdmin'] as bool? ?? false,
       );
 }

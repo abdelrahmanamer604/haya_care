@@ -5004,6 +5004,180 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Emergency QR sharing is paused'**
   String get emergencyQrDisabledMsg;
+
+  /// No description provided for @adminPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Panel'**
+  String get adminPanelTitle;
+
+  /// No description provided for @adminPanelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify doctors, manage tips & admins'**
+  String get adminPanelSubtitle;
+
+  /// No description provided for @adminDoctorsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get adminDoctorsTab;
+
+  /// No description provided for @adminTipsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Tips'**
+  String get adminTipsTab;
+
+  /// No description provided for @adminTeamTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get adminTeamTab;
+
+  /// No description provided for @adminApproveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApproveAction;
+
+  /// No description provided for @adminRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get adminRevokeAction;
+
+  /// No description provided for @adminApprovedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminApprovedBadge;
+
+  /// No description provided for @adminDoctorApprovedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor approved successfully'**
+  String get adminDoctorApprovedMsg;
+
+  /// No description provided for @adminDoctorRevokedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor verification revoked'**
+  String get adminDoctorRevokedMsg;
+
+  /// No description provided for @adminNoDoctorsMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'No registered doctors yet'**
+  String get adminNoDoctorsMsg;
+
+  /// No description provided for @adminAddTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Health Tip'**
+  String get adminAddTipTitle;
+
+  /// No description provided for @adminEditTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Health Tip'**
+  String get adminEditTipTitle;
+
+  /// No description provided for @adminTipTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip Title'**
+  String get adminTipTitleLabel;
+
+  /// No description provided for @adminTipDescLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip Description'**
+  String get adminTipDescLabel;
+
+  /// No description provided for @adminTipCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get adminTipCategoryLabel;
+
+  /// No description provided for @adminTipSavedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Health tip saved'**
+  String get adminTipSavedMsg;
+
+  /// No description provided for @adminTipDeletedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Health tip deleted'**
+  String get adminTipDeletedMsg;
+
+  /// No description provided for @adminSuperBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin'**
+  String get adminSuperBadge;
+
+  /// No description provided for @adminSubBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminSubBadge;
+
+  /// No description provided for @adminAddMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Admin by Email'**
+  String get adminAddMemberTitle;
+
+  /// No description provided for @adminEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'patient@example.com'**
+  String get adminEmailHint;
+
+  /// No description provided for @adminAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Admin'**
+  String get adminAddButton;
+
+  /// No description provided for @adminPromotedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient promoted to Admin'**
+  String get adminPromotedSuccess;
+
+  /// No description provided for @adminNotFoundError.
+  ///
+  /// In en, this message translates to:
+  /// **'No registered account found for this email'**
+  String get adminNotFoundError;
+
+  /// No description provided for @adminDoctorCannotPromoteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor accounts cannot be promoted to Admin'**
+  String get adminDoctorCannotPromoteError;
+
+  /// No description provided for @adminAlreadyAdminError.
+  ///
+  /// In en, this message translates to:
+  /// **'This user is already an Admin'**
+  String get adminAlreadyAdminError;
+
+  /// No description provided for @adminRemovedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin removed'**
+  String get adminRemovedSuccess;
+
+  /// No description provided for @adminReadOnlyTeamNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the Super Admin can add or remove admins'**
+  String get adminReadOnlyTeamNote;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
