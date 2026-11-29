@@ -2584,4 +2584,93 @@ class SEn extends S {
 
   @override
   String get emergencyQrDisabledMsg => 'Emergency QR sharing is paused';
+
+  @override
+  String get adminPanelTitle => 'Admin Panel';
+
+  @override
+  String get adminPanelSubtitle => 'Verify doctors, manage tips & admins';
+
+  @override
+  String get adminDoctorsTab => 'Doctors';
+
+  @override
+  String get adminTipsTab => 'Health Tips';
+
+  @override
+  String get adminTeamTab => 'Admins';
+
+  @override
+  String get adminApproveAction => 'Approve';
+
+  @override
+  String get adminRevokeAction => 'Revoke';
+
+  @override
+  String get adminApprovedBadge => 'Verified';
+
+  @override
+  String get adminDoctorApprovedMsg => 'Doctor approved successfully';
+
+  @override
+  String get adminDoctorRevokedMsg => 'Doctor verification revoked';
+
+  @override
+  String get adminNoDoctorsMsg => 'No registered doctors yet';
+
+  @override
+  String get adminAddTipTitle => 'Add Health Tip';
+
+  @override
+  String get adminEditTipTitle => 'Edit Health Tip';
+
+  @override
+  String get adminTipTitleLabel => 'Tip Title';
+
+  @override
+  String get adminTipDescLabel => 'Tip Description';
+
+  @override
+  String get adminTipCategoryLabel => 'Category';
+
+  @override
+  String get adminTipSavedMsg => 'Health tip saved';
+
+  @override
+  String get adminTipDeletedMsg => 'Health tip deleted';
+
+  @override
+  String get adminSuperBadge => 'Super Admin';
+
+  @override
+  String get adminSubBadge => 'Admin';
+
+  @override
+  String get adminAddMemberTitle => 'Add Admin by Email';
+
+  @override
+  String get adminEmailHint => 'patient@example.com';
+
+  @override
+  String get adminAddButton => 'Add Admin';
+
+  @override
+  String get adminPromotedSuccess => 'Patient promoted to Admin';
+
+  @override
+  String get adminNotFoundError => 'No registered account found for this email';
+
+  @override
+  String get adminDoctorCannotPromoteError =>
+      'Doctor accounts cannot be promoted to Admin';
+
+  @override
+  String get adminAlreadyAdminError => 'This user is already an Admin';
+
+  @override
+  String get adminRemovedSuccess => 'Admin removed';
+
+  @override
+  String get adminReadOnlyTeamNote =>
+      'Only the Super Admin can add or remove admins';
 }

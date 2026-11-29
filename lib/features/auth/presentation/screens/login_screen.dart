@@ -39,11 +39,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _handleLogin() async {
     final s = S.of(context)!;
     final email = _emailController.text.trim().toLowerCase();
-    if (email.contains('admin')) {
-      Navigator.of(context)
-          .pushNamedAndRemoveUntil(Routes.adminHome, (_) => false);
-      return;
-    }
     final user = await _authCubit.loginLocal(
       email: email,
       password: _passwordController.text,
