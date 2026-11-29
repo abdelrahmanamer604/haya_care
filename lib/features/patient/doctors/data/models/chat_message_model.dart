@@ -3,6 +3,7 @@ enum ChatMessageType { text, vitalReading }
 class ChatMessageModel {
   final String id;
   final bool isFromPatient;
+  final bool isSeen;
   final ChatMessageType type;
   final String text;
   final String dayLabel;
@@ -15,6 +16,7 @@ class ChatMessageModel {
   const ChatMessageModel({
     required this.id,
     required this.isFromPatient,
+    this.isSeen = false,
     required this.type,
     required this.text,
     this.dayLabel = '',

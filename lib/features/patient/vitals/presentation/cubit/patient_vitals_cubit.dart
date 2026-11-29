@@ -3,6 +3,7 @@ import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/core/utils/app_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
+import 'package:haya_care/features/patient/vitals/data/vital_doctor_alert_helper.dart';
 import 'package:haya_care/features/patient/vitals/data/vital_status_evaluator.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/patient_vitals_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -28,7 +29,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
     _sugarMax = th['sugarMax'] ?? 140;
     _readings
       ..clear()
-      ..addAll(raw.map(_fromJson));
+      ..addAll(raw.map((j) => VitalDoctorAlertHelper.fromJson(j, bpMax: _bpMax, sugarMax: _sugarMax)));
     _loaded = true;
     if (!isClosed) _emitUpdated();
   }
@@ -41,7 +42,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
     }
     await LocalPatientDataStore.saveVitals(
       _uid,
-      _readings.map(_toJson).toList(),
+      _readings.map(VitalDoctorAlertHelper.toJson).toList(),
     );
   }
 
@@ -73,21 +74,29 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
         ? (note.trim().isEmpty ? s.fastingTag : '${s.fastingTag} · ${note.trim()}')
         : note.trim();
     final resolvedNote = baseNote.isEmpty ? measuredTime : '$measuredTime · $baseNote';
+    final unit = VitalDoctorAlertHelper.unitForCategory(s, cat);
+    final status = VitalStatusEvaluator.evaluate(category: cat, value: value, bpMax: _bpMax, sugarMax: _sugarMax);
     _readings.insert(
       0,
       VitalReadingModel(
         id: recorded.millisecondsSinceEpoch.toString(),
         category: cat,
         value: value,
-        unit: _unitForCategory(s, cat),
+        unit: unit,
         timeLabel: outerTime,
         note: resolvedNote,
-        status: VitalStatusEvaluator.evaluate(category: cat, value: value, bpMax: _bpMax, sugarMax: _sugarMax),
+        status: status,
         daysAgo: recorded.difference(measured).inDays.clamp(0, 3650),
       ),
     );
     _emitUpdated();
     _persist();
+    VitalDoctorAlertHelper.notifyIfAbnormal(
+      status: status,
+      categoryLabel: VitalDoctorAlertHelper.labelForCategory(s, cat),
+      value: value,
+      unit: unit,
+    );
   }
 
   void updateReading({
@@ -123,7 +132,7 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
     final all = _readings.where((r) => r.category == state.selectedCategory).map((r) {
       final ms = int.tryParse(r.id);
       final label = ms != null ? DateFormat('h:mm a · d MMM', s.localeName).format(DateTime.fromMillisecondsSinceEpoch(ms)) : r.timeLabel;
-      return VitalReadingModel(id: r.id, category: r.category, value: r.value, unit: _unitForCategory(s, r.category), timeLabel: label, note: r.note, status: r.status, daysAgo: r.daysAgo);
+      return VitalReadingModel(id: r.id, category: r.category, value: r.value, unit: VitalDoctorAlertHelper.unitForCategory(s, r.category), timeLabel: label, note: r.note, status: r.status, daysAgo: r.daysAgo);
     }).toList();
     return switch (state.selectedFilter) {
       VitalDateFilter.last7Days => all.where((r) => r.daysAgo <= 7).toList(),
@@ -131,42 +140,4 @@ class PatientVitalsCubit extends Cubit<PatientVitalsState> {
       VitalDateFilter.all => all,
     };
   }
-
-  Map<String, dynamic> _toJson(VitalReadingModel r) => {
-        'id': r.id,
-        'category': r.category.name,
-        'value': r.value,
-        'unit': r.unit,
-        'timeLabel': r.timeLabel,
-        'note': r.note,
-        'status': r.status.name,
-        'daysAgo': r.daysAgo,
-        'timestampIso': DateTime.now().subtract(Duration(days: r.daysAgo)).toIso8601String(),
-      };
-
-  VitalReadingModel _fromJson(Map<String, dynamic> j) {
-    final ts = DateTime.tryParse(j['timestampIso'] as String? ?? '');
-    final computedDays = ts != null ? DateTime.now().difference(ts).inDays : (j['daysAgo'] as int? ?? 0);
-    final cat = VitalCategory.values.firstWhere((c) => c.name == j['category'], orElse: () => VitalCategory.bloodPressure);
-    final val = j['value'] as String? ?? '';
-    return VitalReadingModel(
-      id: j['id'] as String? ?? '',
-      category: cat,
-      value: val,
-      unit: j['unit'] as String? ?? '',
-      timeLabel: j['timeLabel'] as String? ?? '',
-      note: j['note'] as String? ?? '',
-      status: VitalStatusEvaluator.evaluate(category: cat, value: val, bpMax: _bpMax, sugarMax: _sugarMax),
-      daysAgo: computedDays,
-    );
-  }
-
-  String _unitForCategory(S s, VitalCategory category) => switch (category) {
-        VitalCategory.bloodPressure => s.bloodPressureUnit,
-        VitalCategory.bloodSugar => s.bloodSugarUnit,
-        VitalCategory.weight => s.weightUnit,
-        VitalCategory.heartRate => s.heartRateUnit,
-        VitalCategory.oxygen => s.oxygenUnit,
-        VitalCategory.temperature => s.temperatureUnit,
-      };
 }

@@ -15,6 +15,7 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
 
   DoctorChatCubit() : super(const DoctorChatState()) {
     LocalCareBridge.revision.addListener(_reload);
+    LocalChatReadStore.revision.addListener(_reload);
   }
 
   void _reload() {
@@ -31,11 +32,20 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
       await LocalChatReadStore.markRead(_patientId, _doctorId, 'patient');
     }
     final raw = await LocalCareBridge.getMessages(_patientId, _doctorId);
+    final peerLastRead = await LocalChatReadStore.getPeerLastRead(
+      patientId: _patientId,
+      doctorId: _doctorId,
+      peerRole: 'doctor',
+    );
     final mapped = raw.map((m) {
       final dt = DateTime.tryParse(m.timestampIso) ?? DateTime.now();
+      final seen = m.senderRole == 'patient' &&
+          peerLastRead != null &&
+          !dt.isAfter(peerLastRead);
       return ChatMessageModel(
         id: m.id,
         isFromPatient: m.senderRole == 'patient',
+        isSeen: seen,
         type: ChatMessageType.text,
         text: m.text,
         dayLabel: DateFormat('EEEE', _localeName).format(dt),
@@ -109,6 +119,7 @@ class DoctorChatCubit extends Cubit<DoctorChatState> {
   @override
   Future<void> close() {
     LocalCareBridge.revision.removeListener(_reload);
+    LocalChatReadStore.revision.removeListener(_reload);
     return super.close();
   }
 }
