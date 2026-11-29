@@ -5,9 +5,7 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorReviewBanner extends StatelessWidget {
-  final VoidCallback? onSimulateApproval;
-
-  const DoctorReviewBanner({super.key, this.onSimulateApproval});
+  const DoctorReviewBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,15 +48,6 @@ class DoctorReviewBanner extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(s.doctorUnderReviewSubtitle, style: context.textTheme.bodySmall?.copyWith(color: colors.secondaryText, fontSize: 11.5.sp)),
-                if (onSimulateApproval != null) ...[
-                  SizedBox(height: 8.h),
-                  TextButton.icon(
-                    onPressed: onSimulateApproval,
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                    icon: Icon(Icons.verified_outlined, size: 15.sp, color: AppColors.orangeBadge),
-                    label: Text(s.doctorSimulateApprovalBtn, style: context.textTheme.labelSmall?.copyWith(color: AppColors.orangeBadge, fontWeight: FontWeight.bold)),
-                  ),
-                ],
               ],
             ),
           ),

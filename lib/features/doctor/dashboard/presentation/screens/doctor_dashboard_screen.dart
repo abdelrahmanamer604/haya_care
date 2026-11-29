@@ -62,12 +62,7 @@ class DoctorDashboardScreen extends StatelessWidget {
                       ),
                       if (state.isUnderReview) ...[
                         SizedBox(height: 14.h),
-                        DoctorReviewBanner(
-                          onSimulateApproval: () {
-                            cubit.simulateAdminApproval(s);
-                            AppFeedback.showSuccess(context, s.doctorAccountApprovedMsg);
-                          },
-                        ),
+                        const DoctorReviewBanner(),
                       ],
                       SizedBox(height: 18.h),
                       DoctorTriageSection(
