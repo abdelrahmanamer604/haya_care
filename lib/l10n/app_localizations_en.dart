@@ -2581,4 +2581,7 @@ class SEn extends S {
 
   @override
   String get criticalStatus => 'Critical';
+
+  @override
+  String get emergencyQrDisabledMsg => 'Emergency QR sharing is paused';
 }

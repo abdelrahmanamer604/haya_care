@@ -4998,6 +4998,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Critical'**
   String get criticalStatus;
+
+  /// No description provided for @emergencyQrDisabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency QR sharing is paused'**
+  String get emergencyQrDisabledMsg;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

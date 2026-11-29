@@ -861,5 +861,6 @@
   "profilePhotoOptionalLabel": "الصورة الشخصية (اختياري)",
   "photoSelectedHint": "تم اختيار صورة",
   "fileSelectedHint": "تم اختيار: {name}",
-  "criticalStatus": "حرج"
+  "criticalStatus": "حرج",
+  "emergencyQrDisabledMsg": "مشاركة رمز الطوارئ متوقفة حالياً"
 }
