@@ -953,5 +953,10 @@
   "adminDoctorCannotPromoteError": "Doctor accounts cannot be promoted to Admin",
   "adminAlreadyAdminError": "This user is already an Admin",
   "adminRemovedSuccess": "Admin removed",
-  "adminReadOnlyTeamNote": "Only the Super Admin can add or remove admins"
+  "adminReadOnlyTeamNote": "Only the Super Admin can add or remove admins",
+  "cvFileLabel": "CV / Resume",
+  "adminDoctorDetailsTitle": "Doctor Application",
+  "adminDoctorDocumentsTitle": "Submitted Documents",
+  "adminNotUploaded": "Not uploaded",
+  "doctorLockedUntilApprovedMsg": "Controls are locked until admin approval"
 }

@@ -24,7 +24,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final AuthCubit _authCubit = AuthCubit();
   bool _isDoctor = false;
-  String _doctorAvatarPath = '', _licenseFilePath = '', _qualificationFilePath = '';
+  String _doctorAvatarPath = '', _licenseFilePath = '', _qualificationFilePath = '', _cvFilePath = '';
 
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -70,6 +70,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       avatarPath: _isDoctor ? _doctorAvatarPath : '',
       licenseFilePath: _isDoctor ? _licenseFilePath : '',
       qualificationFilePath: _isDoctor ? _qualificationFilePath : '',
+      cvFilePath: _isDoctor ? _cvFilePath : '',
     );
     if (!mounted) return;
     AppFeedback.showSuccess(context, s.authRegisterSuccess);
@@ -113,10 +114,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           licenseController: _licenseController,
                           hospitalController: _hospitalController,
                           doctorAvatarPath: _doctorAvatarPath,
-                          licenseFilePath: _licenseFilePath,
-                          qualificationFilePath: _qualificationFilePath,
+                          licenseFilePath: _licenseFilePath, qualificationFilePath: _qualificationFilePath, cvFilePath: _cvFilePath,
                           onPickLicense: () async { final p = await _authCubit.pickDoctorDocument('license'); if (p != null && mounted) setState(() => _licenseFilePath = p); },
                           onPickQualification: () async { final p = await _authCubit.pickDoctorDocument('qual'); if (p != null && mounted) setState(() => _qualificationFilePath = p); },
+                          onPickCv: () async { final p = await _authCubit.pickDoctorDocument('cv'); if (p != null && mounted) setState(() => _cvFilePath = p); },
                           onPickDoctorAvatar: () => openProfilePhotoManager(
                             context: context,
                             avatarPath: _doctorAvatarPath,

@@ -13,6 +13,7 @@ class LocalUser {
   final String avatarPath;
   final String licenseFilePath;
   final String qualificationFilePath;
+  final String cvFilePath;
   final List<Map<String, String>> availabilitySlots;
   final String lastSeenIso;
   final bool isAvailable;
@@ -35,6 +36,7 @@ class LocalUser {
     this.avatarPath = '',
     this.licenseFilePath = '',
     this.qualificationFilePath = '',
+    this.cvFilePath = '',
     this.availabilitySlots = const [],
     this.lastSeenIso = '',
     this.isAvailable = false,
@@ -72,6 +74,7 @@ class LocalUser {
     String? avatarPath,
     String? licenseFilePath,
     String? qualificationFilePath,
+    String? cvFilePath,
     List<Map<String, String>>? availabilitySlots,
     String? lastSeenIso,
     bool? isAvailable,
@@ -94,6 +97,7 @@ class LocalUser {
       avatarPath: avatarPath ?? this.avatarPath,
       licenseFilePath: licenseFilePath ?? this.licenseFilePath,
       qualificationFilePath: qualificationFilePath ?? this.qualificationFilePath,
+      cvFilePath: cvFilePath ?? this.cvFilePath,
       availabilitySlots: availabilitySlots ?? this.availabilitySlots,
       lastSeenIso: lastSeenIso ?? this.lastSeenIso,
       isAvailable: isAvailable ?? this.isAvailable,
@@ -118,6 +122,7 @@ class LocalUser {
         'avatarPath': avatarPath,
         'licenseFilePath': licenseFilePath,
         'qualificationFilePath': qualificationFilePath,
+        'cvFilePath': cvFilePath,
         'availabilitySlots': availabilitySlots,
         'lastSeenIso': lastSeenIso,
         'isAvailable': isAvailable,
@@ -141,6 +146,7 @@ class LocalUser {
         avatarPath: json['avatarPath'] as String? ?? '',
         licenseFilePath: json['licenseFilePath'] as String? ?? '',
         qualificationFilePath: json['qualificationFilePath'] as String? ?? '',
+        cvFilePath: json['cvFilePath'] as String? ?? '',
         availabilitySlots: (json['availabilitySlots'] as List<dynamic>?)
                 ?.whereType<Map>()
                 .map((e) => {

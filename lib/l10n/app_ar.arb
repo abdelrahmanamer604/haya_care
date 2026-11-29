@@ -891,5 +891,10 @@
   "adminDoctorCannotPromoteError": "لا يمكن ترقية حسابات الأطباء إلى مشرفين",
   "adminAlreadyAdminError": "هذا الحساب مشرف بالفعل",
   "adminRemovedSuccess": "تمت إزالة صلاحية المشرف",
-  "adminReadOnlyTeamNote": "المشرف الأساسي فقط يملك صلاحية إضافة أو إزالة المشرفين"
+  "adminReadOnlyTeamNote": "المشرف الأساسي فقط يملك صلاحية إضافة أو إزالة المشرفين",
+  "cvFileLabel": "السيرة الذاتية (CV)",
+  "adminDoctorDetailsTitle": "ملف طلب الطبيب",
+  "adminDoctorDocumentsTitle": "المستندات المرفقة",
+  "adminNotUploaded": "غير مرفق",
+  "doctorLockedUntilApprovedMsg": "التحكم في الحساب مقفل حتى موافقة الإدارة"
 }

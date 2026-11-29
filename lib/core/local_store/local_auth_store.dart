@@ -67,6 +67,7 @@ class LocalAuthStore {
     String avatarPath = '',
     String licenseFilePath = '',
     String qualificationFilePath = '',
+    String cvFilePath = '',
   }) async {
     final users = await getAllUsers();
     final normalizedEmail = email.trim().toLowerCase();
@@ -88,6 +89,7 @@ class LocalAuthStore {
       avatarPath: avatarPath,
       licenseFilePath: licenseFilePath,
       qualificationFilePath: qualificationFilePath,
+      cvFilePath: cvFilePath,
       lastSeenIso: DateTime.now().toIso8601String(),
       isAvailable: false,
     );
