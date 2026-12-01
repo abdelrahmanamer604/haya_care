@@ -39,7 +39,16 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
   late final DoctorNotificationsCubit _notifsCubit;
   late final DoctorMessagesCubit _messagesCubit;
   late final DoctorProfileCubit _profileCubit;
+  final List<ScrollController> _tabControllers = List.generate(4, (_) => ScrollController());
   int _currentIndex = 0;
+
+  void _selectTab(int index) {
+    setState(() => _currentIndex = index);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctrl = _tabControllers[index];
+      if (ctrl.hasClients && ctrl.offset > 0) ctrl.jumpTo(0);
+    });
+  }
 
   @override
   void initState() {
@@ -75,11 +84,9 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
 
   @override
   void dispose() {
-    _dashboardCubit.close();
-    _patientsCubit.close();
-    _notifsCubit.close();
-    _messagesCubit.close();
-    _profileCubit.close();
+    for (final c in _tabControllers) { c.dispose(); }
+    _dashboardCubit.close(); _patientsCubit.close(); _notifsCubit.close();
+    _messagesCubit.close(); _profileCubit.close();
     super.dispose();
   }
 
@@ -95,10 +102,7 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
       DoctorDashboardScreen(
         cubit: _dashboardCubit,
         patientsCubit: _patientsCubit,
-        onViewAllPatients: () {
-          _patientsCubit.setFilter(DoctorPatientFilter.needsFollowUp);
-          setState(() => _currentIndex = 1);
-        },
+        onViewAllPatients: () { _patientsCubit.setFilter(DoctorPatientFilter.needsFollowUp); _selectTab(1); },
         onOpenNotifications: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorNotificationsScreen(cubit: _notifsCubit))),
       ),
       DoctorPatientsScreen(cubit: _patientsCubit),
@@ -110,10 +114,7 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        if (_currentIndex != 0) {
-          setState(() => _currentIndex = 0);
-          return;
-        }
+        if (_currentIndex != 0) { _selectTab(0); return; }
         _showExitDialog();
       },
       child: Scaffold(
@@ -128,16 +129,15 @@ class _DoctorNavigationScreenState extends State<DoctorNavigationScreen> {
               dashState.isUnderReview ? const DoctorApprovalLockView() : screens[2],
               screens[3],
             ];
-            return IndexedStack(index: _currentIndex, children: List.generate(tabScreens.length, (i) => TickerMode(enabled: _currentIndex == i, child: tabScreens[i])));
+            return IndexedStack(
+              index: _currentIndex,
+              children: List.generate(tabScreens.length, (i) => PrimaryScrollController(controller: _tabControllers[i], child: TickerMode(enabled: _currentIndex == i, child: tabScreens[i]))),
+            );
           },
         ),
         bottomNavigationBar: BlocBuilder<DoctorMessagesCubit, DoctorMessagesState>(
           bloc: _messagesCubit,
-          builder: (_, msgState) => DoctorBottomNavBar(
-            currentIndex: _currentIndex,
-            unreadMessages: msgState.totalUnread,
-            onTap: (i) => setState(() => _currentIndex = i),
-          ),
+          builder: (_, msgState) => DoctorBottomNavBar(currentIndex: _currentIndex, unreadMessages: msgState.totalUnread, onTap: _selectTab),
         ),
       ),
     );
