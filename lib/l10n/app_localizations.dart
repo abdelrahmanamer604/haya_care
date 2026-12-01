@@ -5256,6 +5256,126 @@ abstract class S {
   /// In en, this message translates to:
   /// **'New Message'**
   String get patientNotifNewMsgTitle;
+
+  /// No description provided for @contextTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Context Tags'**
+  String get contextTagsLabel;
+
+  /// No description provided for @tagPoorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor sleep'**
+  String get tagPoorSleep;
+
+  /// No description provided for @tagSaltyMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Salty meal'**
+  String get tagSaltyMeal;
+
+  /// No description provided for @tagStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get tagStress;
+
+  /// No description provided for @tagAfterMeds.
+  ///
+  /// In en, this message translates to:
+  /// **'After meds'**
+  String get tagAfterMeds;
+
+  /// No description provided for @healthScoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Score'**
+  String get healthScoreTitle;
+
+  /// No description provided for @healthScoreStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d streak'**
+  String healthScoreStreakDays(int days);
+
+  /// No description provided for @healthScoreConsistencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on daily logging & medication consistency'**
+  String get healthScoreConsistencyNote;
+
+  /// No description provided for @doctorNotifApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Approved'**
+  String get doctorNotifApprovedTitle;
+
+  /// No description provided for @doctorNotifApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin approved your account. You can now accept patients.'**
+  String get doctorNotifApprovedBody;
+
+  /// No description provided for @doctorNotifRevokedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval Paused'**
+  String get doctorNotifRevokedTitle;
+
+  /// No description provided for @doctorNotifRevokedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin paused your doctor account approval.'**
+  String get doctorNotifRevokedBody;
+
+  /// No description provided for @patientNotifPrescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Prescription'**
+  String get patientNotifPrescriptionTitle;
+
+  /// No description provided for @patientNotifPrescriptionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. {name} added a new medication to your plan'**
+  String patientNotifPrescriptionBody(String name);
+
+  /// No description provided for @patientNotifThresholdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thresholds Updated'**
+  String get patientNotifThresholdTitle;
+
+  /// No description provided for @patientNotifThresholdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. {name} updated your personal vital thresholds'**
+  String patientNotifThresholdBody(String name);
+
+  /// No description provided for @patientNotifAbnormalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading Outside Usual Range'**
+  String get patientNotifAbnormalTitle;
+
+  /// No description provided for @patientNotifFamilyAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent Family Check-in'**
+  String get patientNotifFamilyAlertTitle;
+
+  /// No description provided for @patientNotifFamilyAlertBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} may need your attention right now'**
+  String patientNotifFamilyAlertBody(String name);
+
+  /// No description provided for @doctorSilent3DaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading for 3+ days'**
+  String get doctorSilent3DaysHint;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

@@ -1,6 +1,7 @@
 import 'package:haya_care/core/local_store/local_admin_config.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
+import 'package:haya_care/core/local_store/local_doctor_notifications_store.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:haya_care/features/patient/doctors/data/models/doctor_model.dart';
 
@@ -23,6 +24,13 @@ class LocalAdminStore {
       }
     }
     await LocalAuthStore.saveUsers(users);
+    await LocalDoctorNotificationsStore.add(doctorId, {
+      'id': 'dn_${DateTime.now().microsecondsSinceEpoch}',
+      'type': approved ? 'accountApproved' : 'accountRevoked',
+      'patientName': LocalAdminConfig.superAdminName,
+      'timestampIso': DateTime.now().toIso8601String(),
+      'isUnread': true,
+    });
   }
 
   static Future<void> rejectDoctor(String doctorId) async {
