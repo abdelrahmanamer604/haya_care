@@ -1,6 +1,8 @@
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_doctor_notifications_store.dart';
+import 'package:haya_care/core/local_store/local_family_bridge.dart';
+import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/data/vital_status_evaluator.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
@@ -98,6 +100,25 @@ class VitalDoctorAlertHelper {
         'timestampIso': nowIso,
         'isUnread': true,
       });
+    }
+    await LocalPatientDataStore.addPatientNotification(user.id, {
+      'id': 'notif_${DateTime.now().microsecondsSinceEpoch}',
+      'type': 'abnormalReading',
+      'body': '$categoryLabel: $value $unit',
+      'timestampIso': nowIso,
+      'isUnread': true,
+    });
+    if (status == VitalStatus.critical) {
+      final links = await LocalFamilyBridge.getAllLinks();
+      for (final l in links.where((l) => l.patientId == user.id && l.status == 'accepted')) {
+        await LocalPatientDataStore.addPatientNotification(l.memberId, {
+          'id': 'notif_${DateTime.now().microsecondsSinceEpoch}',
+          'type': 'familyUrgentAlert',
+          'doctorName': user.fullName,
+          'timestampIso': nowIso,
+          'isUnread': true,
+        });
+      }
     }
   }
 }

@@ -3,6 +3,7 @@ import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_chat_read_store.dart';
 import 'package:haya_care/core/local_store/local_patient_data_store.dart';
+import 'package:haya_care/features/patient/home/data/health_score_calculator.dart';
 import 'package:haya_care/features/patient/home/presentation/cubit/patient_home_state.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/data/vitals_analytics_calculator.dart';
@@ -15,6 +16,8 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
   int _chartPeriod = 0;
   int _unreadMessages = 0;
   int _unreadNotifications = 0;
+  int _healthScore = 0;
+  int _streakDays = 0;
   String _localeName = 'en';
 
   PatientHomeCubit() : super(const PatientHomeInitial()) {
@@ -44,6 +47,10 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
       bpMax: th['bpMax'] ?? 135,
       sugarMax: th['sugarMax'] ?? 140,
     );
+    final meds = await LocalPatientDataStore.loadMeds(uid);
+    final scoreRes = HealthScoreCalculator.compute(readings: _allReadings, meds: meds);
+    _healthScore = scoreRes.score;
+    _streakDays = scoreRes.streakDays;
     if (!isClosed) _emitLoaded();
   }
 
@@ -70,6 +77,8 @@ class PatientHomeCubit extends Cubit<PatientHomeState> {
       ),
       unreadMessagesCount: _unreadMessages,
       unreadNotificationsCount: _unreadNotifications,
+      healthScore: _healthScore,
+      streakDays: _streakDays,
     ));
   }
 

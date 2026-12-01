@@ -9,6 +9,8 @@ sealed class PatientHomeState {
   final Map<VitalCategory, List<double>> chartSeries;
   final int unreadMessagesCount;
   final int unreadNotificationsCount;
+  final int healthScore;
+  final int streakDays;
 
   const PatientHomeState({
     this.userName = '',
@@ -19,6 +21,8 @@ sealed class PatientHomeState {
     this.chartSeries = const {},
     this.unreadMessagesCount = 0,
     this.unreadNotificationsCount = 0,
+    this.healthScore = 0,
+    this.streakDays = 0,
   });
 }
 
@@ -32,6 +36,8 @@ class PatientHomeInitial extends PatientHomeState {
     super.chartSeries,
     super.unreadMessagesCount,
     super.unreadNotificationsCount,
+    super.healthScore,
+    super.streakDays,
   });
 }
 
@@ -45,6 +51,8 @@ class PatientHomeLoading extends PatientHomeState {
     super.chartSeries,
     super.unreadMessagesCount,
     super.unreadNotificationsCount,
+    super.healthScore,
+    super.streakDays,
   });
 }
 
@@ -58,5 +66,7 @@ class PatientHomeLoaded extends PatientHomeState {
     super.chartSeries,
     super.unreadMessagesCount,
     super.unreadNotificationsCount,
+    super.healthScore,
+    super.streakDays,
   });
 }

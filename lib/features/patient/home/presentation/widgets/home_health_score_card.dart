@@ -6,133 +6,131 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class HomeHealthScoreCard extends StatelessWidget {
   final int score;
-  final int maxScore;
+  final int streakDays;
 
   const HomeHealthScoreCard({
     super.key,
-    this.score = 86,
-    this.maxScore = 100,
+    required this.score,
+    required this.streakDays,
   });
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context)!;
-    final textTheme = context.textTheme;
     final colors = context.appColors;
-    final progress = score / maxScore;
+    final textTheme = context.textTheme;
+    final progress = (score / 100).clamp(0.0, 1.0);
+    final accent = score >= 70
+        ? AppColors.successGreen
+        : score >= 40
+            ? AppColors.orangeBadge
+            : AppColors.primaryBlue;
 
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 18.h),
+      padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardTheme.color,
-        borderRadius: BorderRadius.circular(22.r),
+        color: colors.cardBackground,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: colors.borderColor),
         boxShadow: const [
           BoxShadow(
             color: AppColors.shadowColor,
-            blurRadius: 14,
-            offset: Offset(0, 4),
+            blurRadius: 10,
+            offset: Offset(0, 2),
           ),
         ],
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 3.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.navySurface,
-                    borderRadius: BorderRadius.circular(6.r),
-                  ),
-                  child: Text(
-                    s.healthScoreToday,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colors.brandNavy,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12.sp,
-                    ),
-                  ),
+          Row(
+            children: [
+              Container(
+                width: 36.r,
+                height: 36.r,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(11.r),
                 ),
-                SizedBox(height: 6.h),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
+                child: Icon(Icons.insights_rounded, color: accent, size: 20.sp),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '$score',
-                      style: textTheme.headlineMedium?.copyWith(
-                        fontSize: 34.sp,
-                        fontWeight: FontWeight.bold,
+                      s.healthScoreTitle,
+                      style: textTheme.titleSmall?.copyWith(
                         color: colors.brandNavy,
-                        height: 1.1,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(width: 6.w),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 6.w,
-                        vertical: 2.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.navySurface,
-                        borderRadius: BorderRadius.circular(6.r),
-                      ),
-                      child: Text(
-                        '/ $maxScore',
-                        style: textTheme.titleSmall?.copyWith(
-                          color: colors.brandNavy,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12.sp,
-                        ),
+                    Text(
+                      s.healthScoreConsistencyNote,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.secondaryText,
+                        fontSize: 10.sp,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 6.h),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 3.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.navySurface,
-                    borderRadius: BorderRadius.circular(6.r),
-                  ),
-                  child: Text(
-                    s.healthScoreStable,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colors.brandNavy,
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w600,
+              ),
+              SizedBox(width: 8.w),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: colors.orangeSurface,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.local_fire_department_rounded,
+                      color: AppColors.orangeBadge,
+                      size: 14.sp,
                     ),
+                    SizedBox(width: 3.w),
+                    Text(
+                      s.healthScoreStreakDays(streakDays),
+                      style: textTheme.labelSmall?.copyWith(
+                        color: AppColors.orangeBadge,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 10.5.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          Row(
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 7.h,
+                    backgroundColor: colors.inputBackground,
+                    valueColor: AlwaysStoppedAnimation<Color>(accent),
                   ),
                 ),
-              ],
-            ),
+              ),
+              SizedBox(width: 10.w),
+              Text(
+                '$score / 100',
+                style: textTheme.labelMedium?.copyWith(
+                  color: accent,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
-          SizedBox(width: 14.w),
-          SizedBox(
-            width: 68.r,
-            height: 68.r,
-            child: CircularProgressIndicator(
-              value: progress,
-              strokeWidth: 7.5,
-              strokeCap: StrokeCap.round,
-              backgroundColor: colors.borderColor,
-              color: AppColors.successGreen,
-            ),
-          ),
-
         ],
       ),
     );

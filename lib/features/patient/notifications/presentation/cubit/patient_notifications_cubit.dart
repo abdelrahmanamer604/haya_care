@@ -40,26 +40,37 @@ class PatientNotificationsCubit extends Cubit<PatientNotificationsState> {
         ? DateFormat('h:mm a · d MMM', s.localeName).format(dt)
         : s.justNow;
     final isUnread = m['isUnread'] as bool? ?? false;
-    if (type == 'newMessage') {
-      final body = (m['body'] as String? ?? '').trim();
-      return NotificationItemData(
-        title: '${s.patientNotifNewMsgTitle} · $name',
-        body: body.isNotEmpty ? body : name,
-        time: time,
-        icon: Icons.chat_bubble_outline_rounded,
-        isOrange: false,
-        isUnread: isUnread,
-      );
-    }
-    final isAccepted = type == 'requestAccepted';
-    return NotificationItemData(
-      title: isAccepted ? s.patientNotifAcceptedTitle : s.patientNotifDeclinedTitle,
-      body: isAccepted ? s.patientNotifAcceptedBody(name) : s.patientNotifDeclinedBody(name),
-      time: time,
-      icon: isAccepted ? Icons.check_circle_outline_rounded : Icons.info_outline_rounded,
-      isOrange: !isAccepted,
-      isUnread: isUnread,
-    );
+    return switch (type) {
+      'newMessage' => NotificationItemData(
+          title: '${s.patientNotifNewMsgTitle} · $name',
+          body: (m['body'] as String? ?? '').trim().isNotEmpty ? (m['body'] as String).trim() : name,
+          time: time, icon: Icons.chat_bubble_outline_rounded, isOrange: false, isUnread: isUnread,
+        ),
+      'newPrescription' => NotificationItemData(
+          title: s.patientNotifPrescriptionTitle, body: s.patientNotifPrescriptionBody(name),
+          time: time, icon: Icons.medication_outlined, isOrange: false, isUnread: isUnread,
+        ),
+      'thresholdsUpdated' => NotificationItemData(
+          title: s.patientNotifThresholdTitle, body: s.patientNotifThresholdBody(name),
+          time: time, icon: Icons.tune_rounded, isOrange: false, isUnread: isUnread,
+        ),
+      'abnormalReading' => NotificationItemData(
+          title: s.patientNotifAbnormalTitle, body: m['body'] as String? ?? '',
+          time: time, icon: Icons.monitor_heart_outlined, isOrange: true, isUnread: isUnread,
+        ),
+      'familyUrgentAlert' => NotificationItemData(
+          title: s.patientNotifFamilyAlertTitle, body: s.patientNotifFamilyAlertBody(name),
+          time: time, icon: Icons.emergency_outlined, isOrange: true, isUnread: isUnread,
+        ),
+      'requestDeclined' => NotificationItemData(
+          title: s.patientNotifDeclinedTitle, body: s.patientNotifDeclinedBody(name),
+          time: time, icon: Icons.info_outline_rounded, isOrange: true, isUnread: isUnread,
+        ),
+      _ => NotificationItemData(
+          title: s.patientNotifAcceptedTitle, body: s.patientNotifAcceptedBody(name),
+          time: time, icon: Icons.check_circle_outline_rounded, isOrange: false, isUnread: isUnread,
+        ),
+    };
   }
 
   void markAllRead() {

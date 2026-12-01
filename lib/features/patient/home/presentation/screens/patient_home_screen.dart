@@ -8,6 +8,7 @@ import 'package:haya_care/features/patient/home/presentation/cubit/patient_home_
 import 'package:haya_care/features/patient/home/presentation/cubit/patient_home_state.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_header.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_health_chart_card.dart';
+import 'package:haya_care/features/patient/home/presentation/widgets/home_health_score_card.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_sos_card.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_vitals_section.dart';
 import 'package:haya_care/features/patient/home/presentation/widgets/home_welcome_banner.dart';
@@ -66,6 +67,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                   HomeWelcomeBanner(userName: state.userName),
                   SizedBox(height: 14.h),
                   const HomeSosCard(),
+                  SizedBox(height: 14.h),
+                  HomeHealthScoreCard(score: state.healthScore, streakDays: state.streakDays),
                   SizedBox(height: 20.h),
                   HomeVitalsSection(
                     latestByCategory: state.latestByCategory,

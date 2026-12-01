@@ -4,6 +4,7 @@ import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/app_button.dart';
 import 'package:haya_care/core/widgets/app_delete_outline_button.dart';
+import 'package:haya_care/features/patient/vitals/presentation/widgets/add_reading/vital_context_tags_bar.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/add_reading/vital_picker_field.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -74,25 +75,12 @@ class VitalReadingFormFooter extends StatelessWidget {
           ],
         ),
         SizedBox(height: 14.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              s.notesLabel,
-              style: textTheme.labelMedium?.copyWith(
-                fontSize: 13.sp,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Text(
-              s.optionalLabel,
-              style: textTheme.labelSmall?.copyWith(
-                fontSize: 11.sp,
-                color: colors.secondaryText,
-              ),
-            ),
-          ],
-        ),
+        VitalContextTagsBar(notesController: notesController),
+        SizedBox(height: 12.h),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text(s.notesLabel, style: textTheme.labelMedium?.copyWith(fontSize: 13.sp, fontWeight: FontWeight.bold)),
+          Text(s.optionalLabel, style: textTheme.labelSmall?.copyWith(fontSize: 11.sp, color: colors.secondaryText)),
+        ]),
         SizedBox(height: 6.h),
         TextField(
           controller: notesController,
