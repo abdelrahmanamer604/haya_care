@@ -42,13 +42,13 @@ class _StickyPullHeaderScrollViewState
       children: [
         NotificationListener<ScrollNotification>(
           onNotification: (notification) {
-            if (notification.depth == 0 &&
-                notification is ScrollUpdateNotification) {
+            if (notification.depth == 0) {
               _scrollOffset.value = notification.metrics.pixels;
             }
             return false;
           },
           child: SingleChildScrollView(
+            primary: true,
             physics: const BouncingScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
