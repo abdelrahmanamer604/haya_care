@@ -900,5 +900,9 @@
   "adminRejectAction": "رفض",
   "adminDoctorRejectedMsg": "تم رفض طلب الطبيب",
   "adminMessageGmailAction": "مراسلة عبر الجيميل",
-  "adminSendMessageAction": "إرسال رسالة"
+  "adminSendMessageAction": "إرسال رسالة",
+  "supportTeamSubtitle": "الدعم الفني والطبي",
+  "selectVitalToShareTitle": "مشاركة قراءة مسجلة",
+  "noVitalsToShareMsg": "لا توجد قراءات مسجلة بعد، يرجى تسجيل قراءة أولاً",
+  "patientNotifNewMsgTitle": "رسالة جديدة"
 }

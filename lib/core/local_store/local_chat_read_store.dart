@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:haya_care/core/local_store/local_admin_config.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -68,12 +69,32 @@ class LocalChatReadStore {
       (r) => r.patientId == patientId && r.status == 'accepted',
     );
     var total = 0;
+    final checkedDocIds = <String>{};
     for (final r in accepted) {
+      checkedDocIds.add(r.doctorId);
       total += await getUnreadForThread(
         patientId: patientId,
         doctorId: r.doctorId,
         readerRole: 'patient',
       );
+    }
+    if (patientId != LocalAdminConfig.superAdminId &&
+        !checkedDocIds.contains(LocalAdminConfig.superAdminId)) {
+      total += await getUnreadForThread(
+        patientId: patientId,
+        doctorId: LocalAdminConfig.superAdminId,
+        readerRole: 'patient',
+      );
+    }
+    if (patientId == LocalAdminConfig.superAdminId) {
+      final pids = await LocalCareBridge.getPatientIdsForDoctorChat(patientId);
+      for (final pid in pids) {
+        total += await getUnreadForThread(
+          patientId: pid,
+          doctorId: patientId,
+          readerRole: 'doctor',
+        );
+      }
     }
     return total;
   }

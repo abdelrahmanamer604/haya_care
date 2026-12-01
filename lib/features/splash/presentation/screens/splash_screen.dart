@@ -1,9 +1,9 @@
-import 'dart:async';
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:haya_care/features/splash/presentation/widgets/splash_bubbles_painter.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
@@ -15,21 +15,17 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Timer? _timer;
+  final SplashCubit _cubit = SplashCubit();
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 5), () {
-      if (mounted) {
-        Navigator.of(context).pushReplacementNamed(Routes.onboarding);
-      }
-    });
+    _cubit.startTimer();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _cubit.close();
     super.dispose();
   }
 
@@ -39,7 +35,14 @@ class _SplashScreenState extends State<SplashScreen> {
     final textTheme = theme.textTheme;
     final s = S.of(context)!;
 
-    return Scaffold(
+    return BlocListener<SplashCubit, String?>(
+      bloc: _cubit,
+      listener: (context, route) {
+        if (route != null && context.mounted) {
+          Navigator.of(context).pushReplacementNamed(route);
+        }
+      },
+      child: Scaffold(
       backgroundColor: AppColors.splashBackground,
       body: CustomPaint(
         painter: const SplashBubblesPainter(),
@@ -129,6 +132,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

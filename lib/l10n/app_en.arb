@@ -962,5 +962,9 @@
   "adminRejectAction": "Reject",
   "adminDoctorRejectedMsg": "Doctor application rejected",
   "adminMessageGmailAction": "Message via Gmail",
-  "adminSendMessageAction": "Send Message"
+  "adminSendMessageAction": "Send Message",
+  "supportTeamSubtitle": "Technical & Medical Support",
+  "selectVitalToShareTitle": "Share a Recorded Reading",
+  "noVitalsToShareMsg": "No recorded readings yet. Record a vital reading first.",
+  "patientNotifNewMsgTitle": "New Message"
 }

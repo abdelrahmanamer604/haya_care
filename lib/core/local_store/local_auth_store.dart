@@ -9,7 +9,12 @@ class LocalAuthStore {
 
   static const _usersKey = 'hc_local_users_v1';
   static const _currentUserIdKey = 'hc_current_user_id_v1';
+  static const _onboardingSeenKey = 'hc_onboarding_seen_v1';
   static final ValueNotifier<int> revision = ValueNotifier<int>(0);
+
+  static Future<bool> hasSeenOnboarding() async => (await SharedPreferences.getInstance()).getBool(_onboardingSeenKey) ?? false;
+
+  static Future<void> markOnboardingSeen() async => (await SharedPreferences.getInstance()).setBool(_onboardingSeenKey, true);
 
   static Future<List<LocalUser>> getAllUsers() async {
     final prefs = await SharedPreferences.getInstance();
@@ -36,10 +41,7 @@ class LocalAuthStore {
 
   static Future<void> _saveUsers(List<LocalUser> users) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _usersKey,
-      jsonEncode(users.map((u) => u.toJson()).toList()),
-    );
+    await prefs.setString(_usersKey, jsonEncode(users.map((u) => u.toJson()).toList()));
     revision.value++;
   }
 
@@ -79,9 +81,7 @@ class LocalAuthStore {
     );
     users.add(user);
     await _saveUsers(users);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_currentUserIdKey, user.id);
-    revision.value++;
+    await markOnboardingSeen();
     return user;
   }
 
@@ -100,6 +100,7 @@ class LocalAuthStore {
         await _saveUsers(users);
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString(_currentUserIdKey, updated.id);
+        await prefs.setBool(_onboardingSeenKey, true);
         revision.value++;
         return updated;
       }

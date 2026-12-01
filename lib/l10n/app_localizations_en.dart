@@ -2701,4 +2701,17 @@ class SEn extends S {
 
   @override
   String get adminSendMessageAction => 'Send Message';
+
+  @override
+  String get supportTeamSubtitle => 'Technical & Medical Support';
+
+  @override
+  String get selectVitalToShareTitle => 'Share a Recorded Reading';
+
+  @override
+  String get noVitalsToShareMsg =>
+      'No recorded readings yet. Record a vital reading first.';
+
+  @override
+  String get patientNotifNewMsgTitle => 'New Message';
 }

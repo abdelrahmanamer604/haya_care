@@ -14,6 +14,7 @@ import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_c
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_header.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_input_bar.dart';
 import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_vital_card.dart';
+import 'package:haya_care/features/patient/doctors/presentation/widgets/doctor_chat_vital_picker_sheet.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 
 class DoctorChatScreen extends StatefulWidget {
@@ -136,10 +137,7 @@ class _DoctorChatScreenState extends State<DoctorChatScreen> {
                   _textController.clear();
                   _scrollToBottom();
                 },
-                onAttachVital: () {
-                  _cubit.sendVitalCard(title: s.bloodPressure, value: s.chatReadingValue, status: s.normalStatus, time: s.chatDemoVitalTime);
-                  _scrollToBottom();
-                },
+                onAttachVital: () => showDoctorChatVitalPickerSheet(context: context, cubit: _cubit, onSent: _scrollToBottom),
               ),
             ],
           ),

@@ -69,12 +69,22 @@ class DoctorChatVitalCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 2.h),
-                  Text(
-                    message.time,
-                    style: textTheme.labelSmall?.copyWith(
-                      fontSize: 10.5.sp,
-                      color: colors.secondaryText,
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        message.dayLabel.isNotEmpty ? '${message.dayLabel} · ${message.time}' : message.time,
+                        style: textTheme.labelSmall?.copyWith(fontSize: 10.5.sp, color: colors.secondaryText),
+                      ),
+                      if (message.isFromPatient) ...[
+                        SizedBox(width: 4.w),
+                        Icon(
+                          Icons.done_all_rounded,
+                          size: 13.sp,
+                          color: message.isSeen ? AppColors.primaryBlue : colors.secondaryText,
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),
