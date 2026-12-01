@@ -22,11 +22,26 @@ class VitalVoiceCubit extends Cubit<VitalVoiceState> {
     return '$left $right';
   }
 
+  bool _isContinuation(String prev, String next) {
+    final p = prev.trim().toLowerCase();
+    final n = next.trim().toLowerCase();
+    if (p.isEmpty || n.isEmpty) return true;
+    if (n.startsWith(p) || p.startsWith(n)) return true;
+    final pWords = p.split(RegExp(r'\s+'));
+    final nWords = n.split(RegExp(r'\s+'));
+    return pWords.isNotEmpty && nWords.isNotEmpty && pWords.first == nWords.first;
+  }
+
+  void _setText(String value) {
+    textController.text = value;
+    textController.selection = TextSelection.collapsed(offset: value.length);
+  }
+
   void _commitCurrentSegment() {
     if (_currentSegment.trim().isEmpty) return;
     _committedText = _join(_committedText, _currentSegment);
     _currentSegment = '';
-    textController.text = _committedText;
+    _setText(_committedText);
   }
 
   Future<void> initAndListen() async {
@@ -76,8 +91,11 @@ class VitalVoiceCubit extends Cubit<VitalVoiceState> {
       onResult: (res) {
         final spoken = res.recognizedWords.trim();
         if (spoken.isEmpty) return;
+        if (_currentSegment.isNotEmpty && !_isContinuation(_currentSegment, spoken)) {
+          _committedText = _join(_committedText, _currentSegment);
+        }
         _currentSegment = spoken;
-        textController.text = _join(_committedText, _currentSegment);
+        _setText(_join(_committedText, _currentSegment));
         if (res.finalResult) _commitCurrentSegment();
       },
     );

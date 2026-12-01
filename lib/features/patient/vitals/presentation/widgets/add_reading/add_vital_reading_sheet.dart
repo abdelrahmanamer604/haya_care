@@ -73,27 +73,14 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
 
   void _handleSave(S s) {
     final (value, note, error) = resolveVitalReadingInput(
-      s: s,
-      category: widget.category,
-      systolic: _systolicController.text,
-      diastolic: _diastolicController.text,
-      pulse: '',
-      singleValue: _singleValueController.text,
-      rawNote: _notesController.text,
+      s: s, category: widget.category, systolic: _systolicController.text,
+      diastolic: _diastolicController.text, pulse: '',
+      singleValue: _singleValueController.text, rawNote: _notesController.text,
       contextIndex: _selectedContextIndex,
     );
-    if (error != null || value == null) {
-      setState(() => _validationError = error);
-      return;
-    }
+    if (error != null || value == null) { setState(() => _validationError = error); return; }
     HapticFeedback.mediumImpact();
-    final measuredAt = DateTime(
-      _selectedDate.year,
-      _selectedDate.month,
-      _selectedDate.day,
-      _selectedTime.hour,
-      _selectedTime.minute,
-    );
+    final measuredAt = DateTime(_selectedDate.year, _selectedDate.month, _selectedDate.day, _selectedTime.hour, _selectedTime.minute);
     widget.onSave(value, note, measuredAt);
     setState(() { _validationError = null; _isSaved = true; });
     _autoCloseTimer = Timer(const Duration(milliseconds: 1700), () {
@@ -136,7 +123,14 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       if (parsed.contextIndex != null) _selectedContextIndex = parsed.contextIndex!;
       if (parsed.date != null) _selectedDate = parsed.date!;
       if (parsed.time != null) _selectedTime = parsed.time!;
-      if (parsed.remainingNotes.isNotEmpty) _notesController.text = parsed.remainingNotes;
+      if (parsed.remainingNotes.isNotEmpty) {
+        final existing = _notesController.text.trim();
+        _notesController.text = existing.isEmpty
+            ? parsed.remainingNotes
+            : existing.contains(parsed.remainingNotes)
+                ? existing
+                : '$existing · ${parsed.remainingNotes}';
+      }
     });
     AppFeedback.showInfo(context, s.voiceInputApplied);
   }

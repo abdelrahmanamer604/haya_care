@@ -6,8 +6,9 @@ import 'package:haya_care/features/patient/notifications/data/notifications_demo
 
 class NotificationItemCard extends StatelessWidget {
   final NotificationItemData item;
+  final VoidCallback? onTap;
 
-  const NotificationItemCard({super.key, required this.item});
+  const NotificationItemCard({super.key, required this.item, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,12 @@ class NotificationItemCard extends StatelessWidget {
     final iconBgColor =
         item.isOrange ? colors.orangeSurface : colors.navySurface;
 
-    return Container(
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18.r),
+        child: Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
         color: theme.cardTheme.color,
@@ -94,6 +100,8 @@ class NotificationItemCard extends StatelessWidget {
             child: Icon(item.icon, color: iconColor, size: 21.sp),
           ),
         ],
+      ),
+      ),
       ),
     );
   }

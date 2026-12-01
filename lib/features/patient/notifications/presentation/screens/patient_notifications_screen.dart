@@ -97,7 +97,10 @@ class _PatientNotificationsScreenState
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: state.items.length,
                       separatorBuilder: (_, _) => SizedBox(height: 12.h),
-                      itemBuilder: (context, index) => NotificationItemCard(item: state.items[index]),
+                      itemBuilder: (context, index) => NotificationItemCard(
+                        item: state.items[index],
+                        onTap: () => _cubit.markRead(index),
+                      ),
                     ),
                 ],
               ),

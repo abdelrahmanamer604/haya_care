@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
 import 'package:haya_care/core/local_store/local_doctor_notifications_store.dart';
+import 'package:haya_care/core/local_store/local_family_bridge.dart';
+import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/features/patient/home/presentation/cubit/home_sos_state.dart';
 
 class HomeSosCubit extends Cubit<HomeSosState> {
@@ -25,6 +27,22 @@ class HomeSosCubit extends Cubit<HomeSosState> {
         'isUnread': true,
       });
     }
+    final links = await LocalFamilyBridge.getAllLinks();
+    for (final l in links.where((l) => l.patientId == user.id && l.status == 'accepted')) {
+      await LocalPatientDataStore.addPatientNotification(l.memberId, {
+        'id': 'sos_fam_${DateTime.now().microsecondsSinceEpoch}',
+        'type': 'familyUrgentAlert',
+        'doctorName': user.fullName,
+        'timestampIso': nowIso,
+        'isUnread': true,
+      });
+    }
+    await LocalPatientDataStore.addPatientNotification(user.id, {
+      'id': 'sos_self_${DateTime.now().microsecondsSinceEpoch}',
+      'type': 'sosSent',
+      'timestampIso': nowIso,
+      'isUnread': true,
+    });
   }
 
   void triggerSos() {

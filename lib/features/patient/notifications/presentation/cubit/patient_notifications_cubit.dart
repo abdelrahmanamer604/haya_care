@@ -62,6 +62,14 @@ class PatientNotificationsCubit extends Cubit<PatientNotificationsState> {
           title: s.patientNotifFamilyAlertTitle, body: s.patientNotifFamilyAlertBody(name),
           time: time, icon: Icons.emergency_outlined, isOrange: true, isUnread: isUnread,
         ),
+      'sosSent' => NotificationItemData(
+          title: s.sosTitle, body: s.sosSentSuccess,
+          time: time, icon: Icons.emergency_outlined, isOrange: true, isUnread: isUnread,
+        ),
+      'familyInvite' => NotificationItemData(
+          title: s.familyEmergencyTitle, body: name.isNotEmpty ? name : s.familyEmergencySubtitle,
+          time: time, icon: Icons.group_add_outlined, isOrange: false, isUnread: isUnread,
+        ),
       'requestDeclined' => NotificationItemData(
           title: s.patientNotifDeclinedTitle, body: s.patientNotifDeclinedBody(name),
           time: time, icon: Icons.info_outline_rounded, isOrange: true, isUnread: isUnread,
@@ -71,6 +79,13 @@ class PatientNotificationsCubit extends Cubit<PatientNotificationsState> {
           time: time, icon: Icons.check_circle_outline_rounded, isOrange: false, isUnread: isUnread,
         ),
     };
+  }
+
+  void markRead(int index) {
+    if (index < 0 || index >= _rawItems.length) return;
+    if (_rawItems[index]['isUnread'] != true) return;
+    _rawItems[index] = {..._rawItems[index], 'isUnread': false};
+    LocalPatientDataStore.savePatientNotifications(_uid, _rawItems);
   }
 
   void markAllRead() {

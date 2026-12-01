@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
+import 'package:haya_care/core/utils/app_feedback.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/features/patient/ai_assistant/presentation/widgets/patient_ai_assistant_sheet.dart';
 import 'package:haya_care/features/patient/doctors/presentation/screens/patient_doctors_screen.dart';
@@ -26,75 +26,41 @@ class PatientNavigationScreen extends StatefulWidget {
 class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
   int _currentIndex = 0;
   final PatientVitalsCubit _vitalsCubit = PatientVitalsCubit();
+  final List<ScrollController> _tabControllers = List.generate(5, (_) => ScrollController());
 
   @override
   void dispose() {
+    for (final c in _tabControllers) {
+      c.dispose();
+    }
     _vitalsCubit.close();
     super.dispose();
   }
 
+  void _selectTab(int index) {
+    setState(() => _currentIndex = index);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctrl = _tabControllers[index];
+      if (ctrl.hasClients && ctrl.offset > 0) ctrl.jumpTo(0);
+    });
+  }
+
   void _openVitals(VitalCategory? category) {
-    if (category != null) {
-      _vitalsCubit.selectCategory(category);
-    }
-    setState(() => _currentIndex = 1);
+    if (category != null) _vitalsCubit.selectCategory(category);
+    _selectTab(1);
   }
 
   Future<void> _showExitConfirmationDialog() async {
     final s = S.of(context)!;
-    final textTheme = context.textTheme;
-    final colors = context.appColors;
-
-    final shouldExit = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: colors.cardBackground,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        title: Text(
-          s.exitAppTitle,
-          style: textTheme.titleMedium?.copyWith(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: colors.brandNavy,
-          ),
-        ),
-        content: Text(
-          s.exitAppMessage,
-          style: textTheme.bodySmall?.copyWith(
-            fontSize: 13.5.sp,
-            color: colors.secondaryText,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(
-              s.stayButton,
-              style: textTheme.labelMedium?.copyWith(
-                color: colors.brandNavy,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(
-              s.exitButton,
-              style: textTheme.labelMedium?.copyWith(
-                color: AppColors.orangeBadge,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
+    final shouldExit = await AppFeedback.showConfirmDialog(
+      context,
+      title: s.exitAppTitle,
+      message: s.exitAppMessage,
+      confirmLabel: s.exitButton,
+      cancelLabel: s.stayButton,
+      confirmColor: AppColors.orangeBadge,
     );
-
-    if (shouldExit == true) {
-      await SystemNavigator.pop();
-    }
+    if (shouldExit) await SystemNavigator.pop();
   }
 
   @override
@@ -102,7 +68,7 @@ class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
     final screens = [
       PatientHomeScreen(
         onOpenVitals: _openVitals,
-        onOpenProfile: () => setState(() => _currentIndex = 4),
+        onOpenProfile: () => _selectTab(4),
       ),
       PatientVitalsScreen(cubit: _vitalsCubit),
       const PatientMedicationsScreen(),
@@ -115,7 +81,7 @@ class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         if (_currentIndex != 0) {
-          setState(() => _currentIndex = 0);
+          _selectTab(0);
         } else {
           _showExitConfirmationDialog();
         }
@@ -125,7 +91,13 @@ class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
         backgroundColor: context.theme.scaffoldBackgroundColor,
         body: IndexedStack(
           index: _currentIndex,
-          children: screens,
+          children: List.generate(
+            screens.length,
+            (i) => PrimaryScrollController(
+              controller: _tabControllers[i],
+              child: TickerMode(enabled: _currentIndex == i, child: screens[i]),
+            ),
+          ),
         ),
         floatingActionButton: PatientAiFab(
           onTap: () => showPatientAiAssistantSheet(context),
@@ -133,11 +105,7 @@ class _PatientNavigationScreenState extends State<PatientNavigationScreen> {
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
         bottomNavigationBar: PatientBottomNavBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
+          onTap: _selectTab,
         ),
       ),
     );
