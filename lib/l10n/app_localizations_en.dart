@@ -2714,4 +2714,75 @@ class SEn extends S {
 
   @override
   String get patientNotifNewMsgTitle => 'New Message';
+
+  @override
+  String get contextTagsLabel => 'Context Tags';
+
+  @override
+  String get tagPoorSleep => 'Poor sleep';
+
+  @override
+  String get tagSaltyMeal => 'Salty meal';
+
+  @override
+  String get tagStress => 'Stress';
+
+  @override
+  String get tagAfterMeds => 'After meds';
+
+  @override
+  String get healthScoreTitle => 'Health Score';
+
+  @override
+  String healthScoreStreakDays(int days) {
+    return '${days}d streak';
+  }
+
+  @override
+  String get healthScoreConsistencyNote =>
+      'Based on daily logging & medication consistency';
+
+  @override
+  String get doctorNotifApprovedTitle => 'Account Approved';
+
+  @override
+  String get doctorNotifApprovedBody =>
+      'Admin approved your account. You can now accept patients.';
+
+  @override
+  String get doctorNotifRevokedTitle => 'Approval Paused';
+
+  @override
+  String get doctorNotifRevokedBody =>
+      'Admin paused your doctor account approval.';
+
+  @override
+  String get patientNotifPrescriptionTitle => 'New Prescription';
+
+  @override
+  String patientNotifPrescriptionBody(String name) {
+    return 'Dr. $name added a new medication to your plan';
+  }
+
+  @override
+  String get patientNotifThresholdTitle => 'Thresholds Updated';
+
+  @override
+  String patientNotifThresholdBody(String name) {
+    return 'Dr. $name updated your personal vital thresholds';
+  }
+
+  @override
+  String get patientNotifAbnormalTitle => 'Reading Outside Usual Range';
+
+  @override
+  String get patientNotifFamilyAlertTitle => 'Urgent Family Check-in';
+
+  @override
+  String patientNotifFamilyAlertBody(String name) {
+    return '$name may need your attention right now';
+  }
+
+  @override
+  String get doctorSilent3DaysHint => 'No reading for 3+ days';
 }

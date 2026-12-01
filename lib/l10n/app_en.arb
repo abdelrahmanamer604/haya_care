@@ -966,5 +966,53 @@
   "supportTeamSubtitle": "Technical & Medical Support",
   "selectVitalToShareTitle": "Share a Recorded Reading",
   "noVitalsToShareMsg": "No recorded readings yet. Record a vital reading first.",
-  "patientNotifNewMsgTitle": "New Message"
+  "patientNotifNewMsgTitle": "New Message",
+  "contextTagsLabel": "Context Tags",
+  "tagPoorSleep": "Poor sleep",
+  "tagSaltyMeal": "Salty meal",
+  "tagStress": "Stress",
+  "tagAfterMeds": "After meds",
+  "healthScoreTitle": "Health Score",
+  "healthScoreStreakDays": "{days}d streak",
+  "@healthScoreStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "healthScoreConsistencyNote": "Based on daily logging & medication consistency",
+  "doctorNotifApprovedTitle": "Account Approved",
+  "doctorNotifApprovedBody": "Admin approved your account. You can now accept patients.",
+  "doctorNotifRevokedTitle": "Approval Paused",
+  "doctorNotifRevokedBody": "Admin paused your doctor account approval.",
+  "patientNotifPrescriptionTitle": "New Prescription",
+  "patientNotifPrescriptionBody": "Dr. {name} added a new medication to your plan",
+  "@patientNotifPrescriptionBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "patientNotifThresholdTitle": "Thresholds Updated",
+  "patientNotifThresholdBody": "Dr. {name} updated your personal vital thresholds",
+  "@patientNotifThresholdBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "patientNotifAbnormalTitle": "Reading Outside Usual Range",
+  "patientNotifFamilyAlertTitle": "Urgent Family Check-in",
+  "patientNotifFamilyAlertBody": "{name} may need your attention right now",
+  "@patientNotifFamilyAlertBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorSilent3DaysHint": "No reading for 3+ days"
 }

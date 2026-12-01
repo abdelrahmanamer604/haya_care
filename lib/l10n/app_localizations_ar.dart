@@ -2690,4 +2690,75 @@ class SAr extends S {
 
   @override
   String get patientNotifNewMsgTitle => 'رسالة جديدة';
+
+  @override
+  String get contextTagsLabel => 'وسوم السياق';
+
+  @override
+  String get tagPoorSleep => 'نوم قليل';
+
+  @override
+  String get tagSaltyMeal => 'أكل مالح';
+
+  @override
+  String get tagStress => 'توتر';
+
+  @override
+  String get tagAfterMeds => 'بعد الدواء';
+
+  @override
+  String get healthScoreTitle => 'نقاط الصحة';
+
+  @override
+  String healthScoreStreakDays(int days) {
+    return 'سلسلة $days أيام';
+  }
+
+  @override
+  String get healthScoreConsistencyNote =>
+      'مبنية على انتظام التسجيل والالتزام بالأدوية';
+
+  @override
+  String get doctorNotifApprovedTitle => 'تم اعتماد حسابك';
+
+  @override
+  String get doctorNotifApprovedBody =>
+      'وافقت الإدارة على حسابك. يمكنك الآن تفعيل التوفر واستقبال المرضى.';
+
+  @override
+  String get doctorNotifRevokedTitle => 'تم تعليق الاعتماد';
+
+  @override
+  String get doctorNotifRevokedBody =>
+      'قامت الإدارة بتعليق اعتماد حسابك مؤقتاً.';
+
+  @override
+  String get patientNotifPrescriptionTitle => 'وصفة دواء جديدة';
+
+  @override
+  String patientNotifPrescriptionBody(String name) {
+    return 'أضاف د. $name دواءً جديداً لخطة علاجك';
+  }
+
+  @override
+  String get patientNotifThresholdTitle => 'تم تحديث حدود التنبيه';
+
+  @override
+  String patientNotifThresholdBody(String name) {
+    return 'حدّث د. $name حدود التنبيه الشخصية لقراءاتك';
+  }
+
+  @override
+  String get patientNotifAbnormalTitle => 'قراءة خارج النطاق المعتاد';
+
+  @override
+  String get patientNotifFamilyAlertTitle => 'تنبيه عائلي عاجل';
+
+  @override
+  String patientNotifFamilyAlertBody(String name) {
+    return '$name قد يحتاج انتباهك ومساعدتك الآن';
+  }
+
+  @override
+  String get doctorSilent3DaysHint => 'لم يسجل منذ 3+ أيام';
 }
