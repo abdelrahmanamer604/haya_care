@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:haya_care/core/local_store/local_care_bridge.dart';
+import 'package:haya_care/core/local_store/local_patient_data_store.dart';
 import 'package:haya_care/core/local_store/local_user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -96,6 +97,13 @@ class LocalFamilyBridge {
       status: 'pending',
     ));
     await _save(links);
+    await LocalPatientDataStore.addPatientNotification(member.id, {
+      'id': 'fam_inv_${DateTime.now().microsecondsSinceEpoch}',
+      'type': 'familyInvite',
+      'doctorName': patient.fullName,
+      'timestampIso': DateTime.now().toIso8601String(),
+      'isUnread': true,
+    });
   }
 
   static Future<void> acceptInvite(String id) async {
