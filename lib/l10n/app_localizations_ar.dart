@@ -2677,4 +2677,17 @@ class SAr extends S {
 
   @override
   String get adminSendMessageAction => 'إرسال رسالة';
+
+  @override
+  String get supportTeamSubtitle => 'الدعم الفني والطبي';
+
+  @override
+  String get selectVitalToShareTitle => 'مشاركة قراءة مسجلة';
+
+  @override
+  String get noVitalsToShareMsg =>
+      'لا توجد قراءات مسجلة بعد، يرجى تسجيل قراءة أولاً';
+
+  @override
+  String get patientNotifNewMsgTitle => 'رسالة جديدة';
 }

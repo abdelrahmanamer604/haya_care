@@ -8,6 +8,14 @@ import 'package:intl/intl.dart';
 class DoctorMessagesMapper {
   DoctorMessagesMapper._();
 
+  static String _formatText(String raw) {
+    if (raw.startsWith('__VITAL__|')) {
+      final p = raw.split('|');
+      if (p.length >= 4) return '${p[1]}: ${p[2]} (${p[3]})';
+    }
+    return raw;
+  }
+
   static Future<DoctorMessageThreadModel> buildThread({
     required CareRequestRecord req,
     required String doctorId,
@@ -26,12 +34,12 @@ class DoctorMessagesMapper {
           !dt.isAfter(peerLastRead);
       return DoctorChatMessageModel(
         id: m.id,
-        text: m.text,
+        text: _formatText(m.text),
         dayLabel: DateFormat('EEEE').format(dt),
         timeLabel: DateFormat('h:mm a').format(dt),
         isFromDoctor: m.senderRole == 'doctor',
         isSeen: seen,
-        replyToText: m.replyToText,
+        replyToText: m.replyToText != null ? _formatText(m.replyToText!) : null,
       );
     }).toList();
     final last = mapped.isNotEmpty ? mapped.last : null;

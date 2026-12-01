@@ -5232,6 +5232,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Send Message'**
   String get adminSendMessageAction;
+
+  /// No description provided for @supportTeamSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical & Medical Support'**
+  String get supportTeamSubtitle;
+
+  /// No description provided for @selectVitalToShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a Recorded Reading'**
+  String get selectVitalToShareTitle;
+
+  /// No description provided for @noVitalsToShareMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded readings yet. Record a vital reading first.'**
+  String get noVitalsToShareMsg;
+
+  /// No description provided for @patientNotifNewMsgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Message'**
+  String get patientNotifNewMsgTitle;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

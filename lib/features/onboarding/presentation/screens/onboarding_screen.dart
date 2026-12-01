@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/constants/app_assets.dart';
+import 'package:haya_care/core/local_store/local_auth_store.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
@@ -28,8 +29,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void _navigateToLogin() =>
-      Navigator.of(context).pushReplacementNamed(Routes.login);
+  Future<void> _navigateToLogin() async {
+    await LocalAuthStore.markOnboardingSeen();
+    if (mounted) Navigator.of(context).pushReplacementNamed(Routes.login);
+  }
 
   void _handleNext() {
     if (_currentPage == 3) {
