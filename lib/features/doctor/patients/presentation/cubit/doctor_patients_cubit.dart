@@ -72,12 +72,27 @@ class DoctorPatientsCubit extends Cubit<DoctorPatientsState> {
       'isTaken': false,
     });
     await LocalPatientDataStore.saveMeds(patientId, meds);
+    await LocalPatientDataStore.addPatientNotification(patientId, {
+      'id': 'notif_${DateTime.now().microsecondsSinceEpoch}',
+      'doctorName': docName,
+      'type': 'newPrescription',
+      'timestampIso': DateTime.now().toIso8601String(),
+      'isUnread': true,
+    });
     if (!isClosed) refresh();
   }
 
   Future<void> updateThresholds(String patientId, int bpMax, int sugarMax) async {
     _repository.updateThresholds(patientId, bpMax, sugarMax);
     await LocalPatientDataStore.saveThresholds(patientId, bpMax, sugarMax);
+    final doc = await LocalAuthStore.getCurrentUser();
+    await LocalPatientDataStore.addPatientNotification(patientId, {
+      'id': 'notif_${DateTime.now().microsecondsSinceEpoch}',
+      'doctorName': doc?.fullName ?? '',
+      'type': 'thresholdsUpdated',
+      'timestampIso': DateTime.now().toIso8601String(),
+      'isUnread': true,
+    });
     if (!isClosed) refresh();
   }
 

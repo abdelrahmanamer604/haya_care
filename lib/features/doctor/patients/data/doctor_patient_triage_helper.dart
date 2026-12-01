@@ -20,9 +20,24 @@ class DoctorPatientTriageHelper {
     final readings = <DoctorPatientReading>[];
     var hasCritical = false;
     var hasFollowUp = false;
+    var latestReadingAgeDays = 0;
 
     if (req.shareHealthData) {
       final raw = await LocalPatientDataStore.loadVitals(req.patientId);
+      if (raw.isEmpty) {
+        final created = DateTime.tryParse(req.createdAtIso);
+        if (created != null) {
+          latestReadingAgeDays = DateTime.now().difference(created).inDays;
+        }
+      } else {
+        final firstMs = int.tryParse(raw.first['id'] as String? ?? '');
+        final firstDt = firstMs != null
+            ? DateTime.fromMillisecondsSinceEpoch(firstMs)
+            : DateTime.tryParse(raw.first['timestampIso'] as String? ?? '');
+        if (firstDt != null) {
+          latestReadingAgeDays = DateTime.now().difference(firstDt).inDays;
+        }
+      }
       for (final r in raw) {
         final cat = VitalCategory.values.firstWhere(
           (c) => c.name == r['category'],
@@ -55,11 +70,12 @@ class DoctorPatientTriageHelper {
       }
     }
 
+    final silent3Days = req.shareHealthData && latestReadingAgeDays >= 3;
     final priority = !req.shareHealthData
         ? DoctorPatientPriority.restricted
         : hasCritical
             ? DoctorPatientPriority.high
-            : hasFollowUp
+            : (hasFollowUp || silent3Days)
                 ? DoctorPatientPriority.medium
                 : DoctorPatientPriority.normal;
 
@@ -69,7 +85,9 @@ class DoctorPatientTriageHelper {
             ? s.criticalStatus
             : hasFollowUp
                 ? s.followUpStatus
-                : s.doctorFilterStable;
+                : silent3Days
+                    ? s.doctorSilent3DaysHint
+                    : s.doctorFilterStable;
 
     final summary = req.shareHealthData
         ? (readings.isNotEmpty
