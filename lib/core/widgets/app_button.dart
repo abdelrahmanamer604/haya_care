@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
+import 'package:haya_care/core/widgets/app_loading_indicator.dart';
 
 enum AppButtonVariant { primary, outlined, orange }
 
@@ -78,14 +79,7 @@ class AppButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w),
         ),
         child: isLoading
-            ? SizedBox(
-                width: 22.r,
-                height: 22.r,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: fgColor,
-                ),
-              )
+            ? const AppLoadingIndicator(size: 34)
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
