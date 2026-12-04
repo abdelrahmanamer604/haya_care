@@ -7,12 +7,14 @@ import 'package:haya_care/l10n/app_localizations.dart';
 
 class RegisterActions extends StatelessWidget {
   final bool isDoctor;
+  final bool isLoading;
   final VoidCallback onRegisterPressed;
   final VoidCallback onLoginPressed;
 
   const RegisterActions({
     super.key,
     required this.isDoctor,
+    this.isLoading = false,
     required this.onRegisterPressed,
     required this.onLoginPressed,
   });
@@ -27,6 +29,7 @@ class RegisterActions extends StatelessWidget {
         AppButton(
           text: isDoctor ? s.submitDoctorRegistration : s.createAccountShort,
           trailingIcon: Icons.check_rounded,
+          isLoading: isLoading,
           onPressed: onRegisterPressed,
         ),
         SizedBox(height: 16.h),

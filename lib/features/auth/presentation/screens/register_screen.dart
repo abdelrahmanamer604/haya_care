@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/services/profile_image_service.dart';
@@ -7,6 +8,7 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/profile_photo_actions.dart';
 import 'package:haya_care/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:haya_care/features/auth/presentation/cubit/auth_state.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_background_bubbles.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_security_footer.dart';
@@ -39,15 +41,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   void dispose() {
     _authCubit.close();
-    _nameController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
-    _passwordController.dispose();
-    _confirmPasswordController.dispose();
-    _specialtyController.dispose();
-    _experienceController.dispose();
-    _licenseController.dispose();
-    _hospitalController.dispose();
+    for (final c in [_nameController, _emailController, _phoneController, _passwordController, _confirmPasswordController, _specialtyController, _experienceController, _licenseController, _hospitalController]) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -100,8 +96,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       SizedBox(height: 20.h),
                       Form(
                         key: _formKey,
-                        child: RegisterFormCard(
-                          isDoctor: _isDoctor,
+                        child: BlocBuilder<AuthCubit, AuthState>(
+                          bloc: _authCubit,
+                          builder: (_, authState) => RegisterFormCard(
+                            isDoctor: _isDoctor,
+                            isLoading: authState is AuthLoading,
                           onTypeChanged: (v) => setState(() => _isDoctor = v),
                           onRegisterPressed: _handleRegister,
                           nameController: _nameController,
@@ -133,6 +132,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               if (mounted) setState(() => _doctorAvatarPath = '');
                             },
                           ),
+                        ),
                         ),
                       ),
                       SizedBox(height: 20.h),
