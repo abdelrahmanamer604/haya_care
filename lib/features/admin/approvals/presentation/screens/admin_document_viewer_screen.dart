@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/local_image_helper.dart';
+import 'package:haya_care/core/widgets/app_loading_indicator.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
 import 'package:printing/printing.dart';
 
@@ -59,7 +60,7 @@ class AdminDocumentViewerScreen extends StatelessWidget {
                   future: readLocalFileBytes(filePath),
                   builder: (context, snap) {
                     if (snap.connectionState == ConnectionState.waiting) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const AppLoadingIndicator();
                     }
                     final bytes = snap.data;
                     if (bytes == null || bytes.isEmpty) {
