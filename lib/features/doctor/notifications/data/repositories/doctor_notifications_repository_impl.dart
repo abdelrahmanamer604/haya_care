@@ -1,0 +1,83 @@
+import 'package:haya_care/core/local_store/local_auth_store.dart';
+import 'package:haya_care/core/local_store/local_doctor_notifications_store.dart';
+import 'package:haya_care/features/doctor/notifications/data/doctor_notification_mapper.dart';
+import 'package:haya_care/features/doctor/notifications/data/models/doctor_notification_model.dart';
+import 'package:haya_care/features/doctor/notifications/domain/repositories/doctor_notifications_repository.dart';
+import 'package:haya_care/l10n/app_localizations.dart';
+
+class DoctorNotificationsRepositoryImpl implements DoctorNotificationsRepository {
+  final List<DoctorNotificationModel> _items = [];
+  List<Map<String, dynamic>> _raw = [];
+  String _doctorId = '';
+  bool _initialized = false;
+
+  @override
+  Future<void> initIfNeeded(S s) async {
+    if (_initialized) return;
+    _initialized = true;
+    await refresh(s);
+  }
+
+  @override
+  Future<void> refresh(S s) async {
+    final user = await LocalAuthStore.getCurrentUser();
+    _doctorId = user?.id ?? '';
+    if (_doctorId.isEmpty) {
+      _raw = [];
+      _items.clear();
+      return;
+    }
+    _raw = await LocalDoctorNotificationsStore.load(_doctorId);
+    _items
+      ..clear()
+      ..addAll(_raw.map((m) => DoctorNotificationMapper.map(m, s)));
+  }
+
+  @override
+  List<DoctorNotificationModel> getNotifications() => List.unmodifiable(_items);
+
+  @override
+  int get unreadCount => _items.where((i) => i.isUnread).length;
+
+  @override
+  Future<void> pushReadingAlert(S s) async {
+    if (_doctorId.isEmpty) return;
+    await LocalDoctorNotificationsStore.add(_doctorId, {
+      'id': 'dn_${DateTime.now().microsecondsSinceEpoch}',
+      'type': 'sosAlert',
+      'patientName': s.doctorNotifUrgentTitle,
+      'timestampIso': DateTime.now().toIso8601String(),
+      'isUnread': true,
+    });
+  }
+
+  @override
+  Future<void> markRead(int index) async {
+    if (index < 0 || index >= _items.length || !_items[index].isUnread) return;
+    _items[index] = _items[index].copyWith(isUnread: false);
+    if (index < _raw.length) _raw[index] = {..._raw[index], 'isUnread': false};
+    if (_doctorId.isNotEmpty) {
+      await LocalDoctorNotificationsStore.save(_doctorId, _raw);
+    }
+  }
+
+  @override
+  Future<void> markAllRead() async {
+    for (var i = 0; i < _items.length; i++) {
+      if (_items[i].isUnread) _items[i] = _items[i].copyWith(isUnread: false);
+    }
+    _raw = _raw.map((m) => {...m, 'isUnread': false}).toList();
+    if (_doctorId.isNotEmpty) {
+      await LocalDoctorNotificationsStore.save(_doctorId, _raw);
+    }
+  }
+
+  @override
+  Future<void> clearRead() async {
+    _items.removeWhere((item) => !item.isUnread);
+    _raw = _raw.where((m) => m['isUnread'] == true).toList();
+    if (_doctorId.isNotEmpty) {
+      await LocalDoctorNotificationsStore.save(_doctorId, _raw);
+    }
+  }
+}
