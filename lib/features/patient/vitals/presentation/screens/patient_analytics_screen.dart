@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
@@ -75,7 +76,7 @@ class _PatientAnalyticsScreenState extends State<PatientAnalyticsScreen> {
                     AnalyticsPeriodTabs(selectedPeriod: state.selectedPeriod, onSelected: _cubit.selectPeriod),
                     SizedBox(height: 18.h),
                     if (state.metrics.isEmpty)
-                      EmptyStateWidget(icon: Icons.analytics_outlined, title: s.noReadingsTitle, subtitle: s.noReadingsSubtitle)
+                      EmptyStateWidget(icon: Icons.analytics_outlined, lottieAsset: AppAssets.animEmptyVitals, title: s.noReadingsTitle, subtitle: s.noReadingsSubtitle)
                     else ...[
                       AnalyticsMetricCardsList(metrics: state.metrics, xLabels: xLabels),
                       SizedBox(height: 22.h),

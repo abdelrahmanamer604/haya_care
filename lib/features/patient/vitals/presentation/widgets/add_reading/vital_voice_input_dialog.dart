@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/vital_voice_cubit.dart';
 import 'package:haya_care/features/patient/vitals/presentation/cubit/vital_voice_state.dart';
 import 'package:haya_care/l10n/app_localizations.dart';
+import 'package:lottie/lottie.dart';
 
 Future<String?> showVitalVoiceInputDialog(BuildContext context, {required VitalCategory category}) {
   return showDialog<String>(context: context, builder: (_) => _VoiceInputDialog(category: category));
@@ -69,8 +71,10 @@ class _VoiceInputDialogState extends State<_VoiceInputDialog> {
             children: [
               InkWell(
                 onTap: _cubit.toggleListening,
-                borderRadius: BorderRadius.circular(36.r),
-                child: CircleAvatar(radius: 32.r, backgroundColor: activeColor.withValues(alpha: 0.14), child: Icon(state.isListening ? Icons.stop_rounded : Icons.mic_rounded, color: activeColor, size: 30.sp)),
+                borderRadius: BorderRadius.circular(40.r),
+                child: state.isListening
+                    ? Lottie.asset(AppAssets.animVoiceRecording, width: 76.r, height: 76.r, fit: BoxFit.contain)
+                    : CircleAvatar(radius: 32.r, backgroundColor: activeColor.withValues(alpha: 0.14), child: Icon(Icons.mic_rounded, color: activeColor, size: 30.sp)),
               ),
               SizedBox(height: 8.h),
               Text(

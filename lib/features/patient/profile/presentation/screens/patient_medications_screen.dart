@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
@@ -99,6 +100,7 @@ class _PatientMedicationsScreenState extends State<PatientMedicationsScreen> {
                   if (doses.isEmpty)
                     EmptyStateWidget(
                       icon: Icons.medication_outlined,
+                      lottieAsset: AppAssets.animEmptyMeds,
                       title: s.noMedicationsTitle,
                       subtitle: s.noMedicationsSubtitle,
                     )

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
@@ -84,6 +85,7 @@ class _PatientDoctorsScreenState extends State<PatientDoctorsScreen> {
                     if (filtered.isEmpty)
                       EmptyStateWidget(
                         icon: Icons.person_search_outlined,
+                        lottieAsset: isEmptyLibrary ? AppAssets.animEmptyRequests : AppAssets.animEmptySearch,
                         title: isEmptyLibrary ? s.noAvailableDoctorsTitle : s.noDoctorsFound,
                         subtitle: isEmptyLibrary ? s.noAvailableDoctorsSubtitle : s.noDoctorsFoundSub,
                         actionLabel: isEmptyLibrary ? null : s.resetSearchAction,

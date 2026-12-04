@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
@@ -90,7 +91,7 @@ class _PatientNotificationsScreenState
                   ),
                   SizedBox(height: 10.h),
                   if (state.items.isEmpty)
-                    EmptyStateWidget(icon: Icons.notifications_none_rounded, title: s.notificationsTitle, subtitle: s.notificationsSubtitle)
+                    EmptyStateWidget(icon: Icons.notifications_none_rounded, lottieAsset: AppAssets.animEmptyNotifications, title: s.notificationsTitle, subtitle: s.notificationsSubtitle)
                   else
                     ListView.separated(
                       shrinkWrap: true,

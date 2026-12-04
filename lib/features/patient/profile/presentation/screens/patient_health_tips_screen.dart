@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/core/widgets/app_segmented_toggle.dart';
@@ -79,6 +80,7 @@ class _PatientHealthTipsScreenState extends State<PatientHealthTipsScreen> {
                     if (tips.isEmpty)
                       EmptyStateWidget(
                         icon: Icons.lightbulb_outline_rounded,
+                        lottieAsset: AppAssets.animAllStable,
                         title: s.noTipsFound,
                         subtitle: s.noTipsFoundSub,
                         actionLabel: s.resetSearchAction,

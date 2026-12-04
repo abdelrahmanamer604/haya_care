@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/features/patient/home/data/home_vital_mapper.dart';
@@ -43,6 +44,7 @@ class HomeVitalsSection extends StatelessWidget {
         if (vitals.isEmpty)
           EmptyStateWidget(
             icon: Icons.monitor_heart_outlined,
+            lottieAsset: AppAssets.animEmptyVitals,
             title: s.noReadingsTitle,
             subtitle: s.noReadingsSubtitle,
           )

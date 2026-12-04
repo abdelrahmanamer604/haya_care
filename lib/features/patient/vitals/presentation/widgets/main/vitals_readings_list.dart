@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/features/patient/vitals/data/models/vital_reading_model.dart';
 import 'package:haya_care/features/patient/vitals/presentation/widgets/main/vital_reading_card.dart';
@@ -29,6 +30,7 @@ class VitalsReadingsList extends StatelessWidget {
           ? EmptyStateWidget(
               key: const ValueKey('empty_readings'),
               icon: Icons.monitor_heart_outlined,
+              lottieAsset: AppAssets.animEmptyVitals,
               title: s.noReadingsTitle,
               subtitle: s.noReadingsSubtitle,
             )
