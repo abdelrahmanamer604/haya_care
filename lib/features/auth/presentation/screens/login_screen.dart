@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:haya_care/core/routing/routes.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
@@ -7,6 +8,7 @@ import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
 import 'package:haya_care/features/auth/domain/entities/user_entity.dart';
 import 'package:haya_care/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:haya_care/features/auth/presentation/cubit/auth_state.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_background_bubbles.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:haya_care/features/auth/presentation/widgets/auth_security_footer.dart';
@@ -108,12 +110,16 @@ class _LoginScreenState extends State<LoginScreen> {
                             },
                           ),
                           SizedBox(height: 20.h),
-                          LoginButtons(
-                            onLoginPressed: _handleLogin,
-                            onRegisterPressed: () {
-                              Navigator.of(context)
-                                  .pushReplacementNamed(Routes.register);
-                            },
+                          BlocBuilder<AuthCubit, AuthState>(
+                            bloc: _authCubit,
+                            builder: (_, state) => LoginButtons(
+                              isLoading: state is AuthLoading,
+                              onLoginPressed: _handleLogin,
+                              onRegisterPressed: () {
+                                Navigator.of(context)
+                                    .pushReplacementNamed(Routes.register);
+                              },
+                            ),
                           ),
                         ],
                       ),

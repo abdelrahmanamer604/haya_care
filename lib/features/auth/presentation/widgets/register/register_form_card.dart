@@ -11,6 +11,7 @@ import 'package:haya_care/features/auth/presentation/widgets/register/register_u
 
 class RegisterFormCard extends StatelessWidget {
   final bool isDoctor;
+  final bool isLoading;
   final ValueChanged<bool> onTypeChanged;
   final VoidCallback onRegisterPressed;
   final TextEditingController nameController;
@@ -28,6 +29,7 @@ class RegisterFormCard extends StatelessWidget {
   const RegisterFormCard({
     super.key,
     required this.isDoctor,
+    this.isLoading = false,
     required this.onTypeChanged,
     required this.onRegisterPressed,
     required this.nameController,
@@ -131,6 +133,7 @@ class RegisterFormCard extends StatelessWidget {
           SizedBox(height: 22.h),
           RegisterActions(
             isDoctor: isDoctor,
+            isLoading: isLoading,
             onRegisterPressed: onRegisterPressed,
             onLoginPressed: () =>
                 Navigator.of(context).pushReplacementNamed(Routes.login),

@@ -10,12 +10,14 @@ class LoginButtons extends StatelessWidget {
   final VoidCallback onLoginPressed;
   final VoidCallback onRegisterPressed;
   final VoidCallback? onGoogleSignInPressed;
+  final bool isLoading;
 
   const LoginButtons({
     super.key,
     required this.onLoginPressed,
     required this.onRegisterPressed,
     this.onGoogleSignInPressed,
+    this.isLoading = false,
   });
 
   @override
@@ -29,6 +31,7 @@ class LoginButtons extends StatelessWidget {
         AppButton(
           text: s.login,
           useAutoChevron: true,
+          isLoading: isLoading,
           onPressed: onLoginPressed,
         ),
         SizedBox(height: 14.h),
