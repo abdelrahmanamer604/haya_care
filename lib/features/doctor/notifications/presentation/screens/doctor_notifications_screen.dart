@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/theme/app_colors.dart';
 import 'package:haya_care/core/utils/extensions.dart';
 import 'package:haya_care/core/utils/responsive.dart';
@@ -58,7 +59,7 @@ class DoctorNotificationsScreen extends StatelessWidget {
                 ),
                 Expanded(
                   child: state.items.isEmpty
-                      ? EmptyStateWidget(icon: Icons.notifications_off_outlined, title: s.doctorNotifEmptyTitle, subtitle: s.doctorNotifEmptySubtitle)
+                      ? EmptyStateWidget(icon: Icons.notifications_off_outlined, lottieAsset: AppAssets.animEmptyNotifications, title: s.doctorNotifEmptyTitle, subtitle: s.doctorNotifEmptySubtitle)
                       : ListView.builder(
                           physics: const BouncingScrollPhysics(),
                           padding: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 24.h),
