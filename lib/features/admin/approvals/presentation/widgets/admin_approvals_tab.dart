@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:haya_care/core/constants/app_assets.dart';
 import 'package:haya_care/core/utils/app_feedback.dart';
+import 'package:haya_care/core/widgets/app_loading_indicator.dart';
 import 'package:haya_care/core/widgets/empty_state_widget.dart';
 import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_approvals_cubit.dart';
 import 'package:haya_care/features/admin/approvals/presentation/cubit/admin_approvals_state.dart';
@@ -22,12 +24,13 @@ class AdminApprovalsTab extends StatelessWidget {
       bloc: cubit,
       builder: (context, state) {
         if (state.isLoading && state.doctors.isEmpty) {
-          return const Center(child: CircularProgressIndicator());
+          return const AppLoadingIndicator();
         }
         if (state.doctors.isEmpty) {
           return Center(
             child: EmptyStateWidget(
               icon: Icons.medical_services_outlined,
+              lottieAsset: AppAssets.animEmptyRequests,
               title: s.adminNoDoctorsMsg,
               subtitle: s.adminPanelSubtitle,
             ),
